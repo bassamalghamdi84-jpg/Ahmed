@@ -3,32 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>عليم - شركة عليم العقارية | Aleem Real Estate Company</title>
+  <title>لوحة التحكم - شركة عليم العقارية | Admin</title>
 
-  <!-- خط القاهرة وتجوال من Google Fonts لدعم النصوص العربية الفاخرة -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
-
-  <!-- أيقونات Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
-    :root {
-      --emerald-deep: #041d14;
-      --emerald-main: #072c1e;
-      --emerald-mid: #0c3d2a;
-      --emerald-light: #13573d;
-      --gold-light: #f7de9c;
-      --gold-mid: #d7a64b;
-      --gold-dark: #946517;
-      --cream-bg: #f6f2e6;
-      --cream-card: #fffdf7;
-    }
-
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -43,27 +26,20 @@
       overflow-x: hidden;
     }
 
-    /* إطار الجوال المركزي ليعطي نفس تجربة الموبايل بدقة على كل الشاشات */
     .mobile-shell {
       width: 100%;
       max-width: 480px;
       min-height: 100vh;
       margin: 0 auto;
-      background: linear-gradient(180deg, #06281c 0%, #083323 35%, #052217 72%, #041b12 100%);
+      background: linear-gradient(180deg, #06281c 0%, #083323 40%, #052217 80%, #041b12 100%);
       position: relative;
       box-shadow: 0 0 60px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(215, 166, 75, 0.25);
-      padding-bottom: 84px;
+      padding-bottom: 36px;
     }
 
-    /* التدرجات الذهبية الفاخرة */
     .gold-gradient {
       background: linear-gradient(135deg, #f5d88e 0%, #dca94c 45%, #a6741e 85%, #e6be6a 100%);
       color: #161004;
-    }
-
-    .gold-gradient-soft {
-      background: linear-gradient(180deg, #f3d58d 0%, #cf9d42 55%, #9e6d1b 100%);
-      color: #181105;
     }
 
     .gold-text {
@@ -72,609 +48,181 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .gold-border {
-      border: 1.5px solid rgba(227, 184, 96, 0.72);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 243, 196, 0.55);
-    }
-
     .cream-surface {
       background: linear-gradient(180deg, #fffdf8 0%, #f4efe1 100%);
       color: #122119;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
-    .service-card {
+    .admin-card {
       background: linear-gradient(180deg, rgba(16, 68, 48, 0.88) 0%, rgba(5, 31, 21, 0.95) 100%);
-      border: 1.4px solid rgba(224, 178, 86, 0.72);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 232, 166, 0.35);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .service-card:active {
-      transform: scale(0.97);
-      border-color: #f7df9f;
-    }
-
-    /* أفق المدينة السفلي باللون الأخضر الداكن */
-    .city-skyline {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 140' preserveAspectRatio='none'%3E%3Cpath fill='%2302120c' d='M0,140 L0,95 L35,95 L35,70 L65,70 L65,105 L95,105 L95,55 L115,55 L115,40 L125,40 L125,55 L145,55 L145,100 L185,100 L185,65 L220,65 L220,88 L260,88 L260,48 L295,48 L295,82 L335,82 L335,60 L370,60 L370,95 L410,95 L410,35 L425,35 L425,20 L435,20 L435,35 L450,35 L450,92 L495,92 L495,68 L535,68 L535,102 L580,102 L580,52 L615,52 L615,85 L660,85 L660,62 L695,62 L695,98 L740,98 L740,42 L775,42 L775,80 L820,80 L820,58 L860,58 L860,95 L905,95 L905,66 L945,66 L945,100 L995,100 L995,50 L1035,50 L1035,88 L1080,88 L1080,72 L1120,72 L1120,96 L1160,96 L1160,64 L1200,64 L1200,140 Z'/%3E%3C/svg%3E");
-      background-size: cover;
-      background-position: bottom center;
-      background-repeat: no-repeat;
-    }
-
-    /* إخفاء شريط التمرير مع بقاء الوظيفة */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    /* حركة ناعمة للنوافذ المنبثقة */
-    @keyframes popIn {
-      from {
-        opacity: 0;
-        transform: translateY(14px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-    .animate-pop {
-      animation: popIn 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      border: 1.4px solid rgba(224, 178, 86, 0.65);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
     }
   </style>
 </head>
 <body>
-  <!-- حاوية التطبيق الرئيسية (بشكل جوال متقن) -->
-  <div id="app" class="mobile-shell flex flex-col">
-
-    <!-- 1. الشريط العلوي: القائمة، لوحة التحكم، وشعار شركة عليم العقارية -->
-    <header class="relative z-20 pt-2.5 pb-2 px-3 bg-gradient-to-b from-[#062b1e] via-[#093827] to-[#efe9d8] border-b border-[#d7a64b]/40">
+  <div class="mobile-shell flex flex-col">
+    <!-- الشريط العلوي -->
+    <header class="pt-3 pb-2.5 px-3 bg-gradient-to-b from-[#062b1e] via-[#093827] to-[#efe9d8] border-b border-[#d7a64b]/50">
       <div class="flex items-center justify-between gap-2">
-        <!-- الجانب الأيمن في RTL: زر القائمة + زر لوحة التحكم -->
-        <div class="flex items-center gap-2 shrink-0">
-          <!-- زر القائمة الجانبية -->
-          <button
-            id="menuBtn"
-            type="button"
-            aria-label="القائمة الرئيسية"
-            class="w-11 h-10 rounded-xl bg-[#073122] text-[#f3d58d] border border-[#d7a64b]/70 flex flex-col items-center justify-center gap-1.5 shadow-md active:scale-95 transition"
-          >
-            <span class="w-5 h-0.5 bg-[#f3d58d] rounded-full"></span>
-            <span class="w-5 h-0.5 bg-[#f3d58d] rounded-full"></span>
-            <span class="w-5 h-0.5 bg-[#f3d58d] rounded-full"></span>
-          </button>
+        <a
+          href="index.html"
+          class="h-10 px-3 rounded-xl bg-gradient-to-b from-[#0b3d2b] to-[#052116] border border-[#e3b860] text-[#f7e2a6] flex items-center gap-1.5 text-xs font-extrabold shadow active:scale-95 transition"
+        >
+          <i class="fa-solid fa-house text-[#f3d58d]"></i>
+          <span>العودة للموقع</span>
+        </a>
 
-          <!-- زر لوحة التحكم -->
-          <button
-            id="controlPanelBtn"
-            type="button"
-            class="h-10 px-3 rounded-xl bg-gradient-to-b from-[#0b3d2b] to-[#052116] border border-[#e3b860] text-[#f7e2a6] flex items-center gap-1.5 text-xs font-extrabold shadow-md active:scale-95 transition"
-          >
-            <i class="fa-solid fa-gear text-[#f3d58d] text-sm"></i>
-            <span>لوحة التحكم</span>
-          </button>
-        </div>
-
-        <!-- الجانب الأيسر في RTL: شعار عليم وشركة عليم العقارية -->
-        <div class="flex flex-col items-end leading-none select-none">
-          <div class="flex items-center justify-end">
-            <!-- شعار عليم بخط عربي عريض أخضر مع لمسة ذهبية -->
-            <span class="text-[36px] font-black tracking-tight text-[#075838] leading-none" style="font-family: 'Cairo', sans-serif; text-shadow: 0 1px 0 rgba(255,255,255,0.7);">
-              عليم
-            </span>
-          </div>
-          <p class="text-[11px] font-extrabold text-[#0b261b] mt-0.5 tracking-tight">
-            شركة عليم العقارية
-          </p>
-          <p class="text-[8.5px] font-bold text-[#2b4238] tracking-wide">
-            Aleem Real Estate Company
-          </p>
+        <div class="flex flex-col items-end leading-none">
+          <span class="text-[28px] font-black text-[#075838] leading-none">لوحة التحكم</span>
+          <span class="text-[10.5px] font-extrabold text-[#0b261b] mt-0.5">شركة عليم العقارية</span>
         </div>
       </div>
-
-      <!-- شريط ذهبي مائل خفيف لربط الهوية العلوية بالبانر -->
-      <div class="mt-2 h-1 w-full rounded-full bg-gradient-to-l from-[#e7be69] via-[#a77520] to-transparent opacity-85"></div>
     </header>
 
-    <!-- 2. بانر العرض الرئيسي (Hero Banner) -->
-    <section class="relative w-full h-[215px] overflow-hidden bg-[#041d14] select-none">
-      <!-- صورة السلايدر -->
-      <img
-        id="heroImage"
-        src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80"
-        onerror="this.src='https://placehold.co/800x450/083826/f3d58d?text=Aleem+Real+Estate'"
-        alt="استثمر بذكاء مع شركة عليم العقارية"
-        class="w-full h-full object-cover object-center transition-all duration-500"
-      />
-
-      <!-- تدرج لوني يمنح النصوص على اليمين وضوحاً فائقاً مع إبقاء الفيلا والنخيل واضحة -->
-      <div class="absolute inset-0 bg-gradient-to-l from-[#041d14]/95 via-[#06291c]/70 to-transparent"></div>
-      <div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-[#052015] to-transparent"></div>
-
-      <!-- المحتوى النصي وزر الاتصال/الواتساب على اليمين -->
-      <div class="relative z-10 h-full flex flex-col justify-center items-start pr-4 pl-12 text-right">
-        <h1 class="text-[20px] sm:text-[22px] font-black text-[#f7e1a3] leading-tight drop-shadow">
-          استثمر بذكاء ..
-        </h1>
-        <p class="text-[13.5px] font-extrabold text-white mt-0.5 drop-shadow">
-          مع شركة عليم العقارية
-        </p>
-        <p class="text-[10.5px] font-semibold text-[#d8e8e0] mt-1">
-          أراضي .. مخططات .. فرص استثمارية واعدة
-        </p>
-
-        <!-- زر الرقم الذهبي واتصال مباشر / واتساب -->
-        <div class="mt-2.5 flex flex-col items-center">
-          <a
-            href="https://wa.me/966554265116?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B4%D8%B1%D9%83%D8%A9%20%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%A9%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%A9."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="gold-gradient px-4 py-1.5 rounded-full flex items-center gap-2 shadow-lg border border-[#fff2c2]/80 active:scale-95 transition"
-          >
-            <i class="fa-solid fa-phone-volume text-xs text-[#171104]"></i>
-            <i class="fa-brands fa-whatsapp text-sm text-[#0d5c36]"></i>
-            <span class="text-[14px] font-black tracking-wider text-[#140f03]" dir="ltr">0554265116</span>
-          </a>
-          <span class="text-[9.5px] font-bold text-[#f3dc9e] mt-1 drop-shadow">
-            اتصال مباشر • واتساب برساالة جاهزة
-          </span>
-        </div>
+    <!-- إحصائيات سريعة -->
+    <section class="px-3 pt-3 grid grid-cols-3 gap-2 text-center">
+      <div class="admin-card rounded-xl p-2.5">
+        <div id="statTotal" class="text-lg font-black text-[#f7e1a3]">0</div>
+        <div class="text-[10.5px] font-bold text-[#d2e4dc]">إجمالي القطع</div>
       </div>
+      <div class="admin-card rounded-xl p-2.5">
+        <div id="statAvailable" class="text-lg font-black text-emerald-300">0</div>
+        <div class="text-[10.5px] font-bold text-[#d2e4dc]">متاحة</div>
+      </div>
+      <div class="admin-card rounded-xl p-2.5">
+        <div id="statReserved" class="text-lg font-black text-amber-300">0</div>
+        <div class="text-[10.5px] font-bold text-[#d2e4dc]">محجوزة</div>
+      </div>
+    </section>
 
-      <!-- سهم التنقل الأيسر كما في التصميم -->
+    <!-- أزرار أدوات النسخ والتصدير والاستيراد -->
+    <section class="px-3 pt-2.5 grid grid-cols-3 gap-2">
       <button
-        id="heroPrevBtn"
         type="button"
-        aria-label="الشريحة السابقة"
-        class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-[#06281b]/75 border border-[#f3d58d]/70 text-white flex items-center justify-center shadow-lg active:scale-90 transition"
+        onclick="copyPlotsArrayCode()"
+        class="gold-gradient py-2 px-2 rounded-xl text-[11px] font-black flex items-center justify-center gap-1 shadow active:scale-95 transition"
       >
-        <i class="fa-solid fa-chevron-right text-sm"></i>
+        <i class="fa-solid fa-code"></i>
+        <span>نسخ كود القطع</span>
       </button>
 
-      <!-- نقاط التنقل السفلية للبانر -->
-      <div id="heroDots" class="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5">
-        <button type="button" data-hero="0" class="hero-dot w-2.5 h-2.5 rounded-full bg-[#f3d58d] transition"></button>
-        <button type="button" data-hero="1" class="hero-dot w-2 h-2 rounded-full bg-white/45 transition"></button>
-        <button type="button" data-hero="2" class="hero-dot w-2 h-2 rounded-full bg-white/45 transition"></button>
-        <button type="button" data-hero="3" class="hero-dot w-2 h-2 rounded-full bg-white/45 transition"></button>
-      </div>
-    </section>
-
-    <!-- 3. شريط المعلومات السريعة (الموقع - رخصة الإعلان - المساحات - الأسعار تبدأ من) -->
-    <section class="px-2.5 py-2 bg-[#052116] border-y border-[#d7a64b]/35">
-      <div class="grid grid-cols-3 divide-x divide-x-reverse divide-[#d7a64b]/35 text-center items-center">
-        <!-- العمود الأول: الموقع -->
-        <div class="px-1.5 py-1 flex flex-col items-center">
-          <div class="flex items-center gap-1 text-[10.5px] font-bold text-[#d2e4dc]">
-            <i class="fa-solid fa-location-dot text-[#e5b95c] text-xs"></i>
-            <span>الموقع</span>
-          </div>
-          <span class="text-[11.5px] font-extrabold text-white mt-0.5 leading-tight">
-            الرياض - حي العارض
-          </span>
-        </div>
-
-        <!-- العمود الثاني: رخصة الإعلان + المساحات -->
-        <div class="px-1.5 py-1 flex flex-col items-center">
-          <div class="flex items-center justify-center gap-2 w-full">
-            <div class="flex flex-col items-center">
-              <div class="flex items-center gap-1 text-[10px] font-bold text-[#d2e4dc]">
-                <i class="fa-solid fa-file-shield text-[#e5b95c] text-[11px]"></i>
-                <span>رخصة الإعلان</span>
-              </div>
-              <span class="text-[10.5px] font-extrabold text-[#f7df9f] mt-0.5 tracking-tight" dir="ltr">
-                7200473315
-              </span>
-            </div>
-            <div class="h-7 w-[1px] bg-[#d7a64b]/30"></div>
-            <div class="flex flex-col items-center">
-              <div class="flex items-center gap-1 text-[10px] font-bold text-[#d2e4dc]">
-                <i class="fa-solid fa-expand text-[#e5b95c] text-[11px]"></i>
-                <span>المساحات</span>
-              </div>
-              <span class="text-[10.5px] font-extrabold text-white mt-0.5 whitespace-nowrap">
-                300 - 1,200 م²
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <!-- العمود الثالث: الأسعار تبدأ من -->
-        <div class="px-1.5 py-1 flex flex-col items-center">
-          <div class="flex items-center gap-1 text-[10.5px] font-bold text-[#d2e4dc]">
-            <i class="fa-solid fa-coins text-[#e5b95c] text-xs"></i>
-            <span>الأسعار تبدأ من</span>
-          </div>
-          <span class="text-[11.5px] font-extrabold text-[#f7df9f] mt-0.5 whitespace-nowrap">
-            1,250,000 ريال
-          </span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. شريط البحث وأزرار العرض والفلترة -->
-    <section class="px-3 pt-2.5 pb-2 space-y-2">
-      <!-- حقل البحث -->
-      <div class="cream-surface rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 border border-[#d7a64b]/50">
-        <input
-          id="searchInput"
-          type="text"
-          placeholder="ابحث برقم القطعة أو الموقع..."
-          class="w-full bg-transparent text-[13px] font-bold text-[#14241c] placeholder-[#6b7871] focus:outline-none"
-        />
-        <i class="fa-solid fa-magnifying-glass text-[#13291f] text-sm shrink-0"></i>
-      </div>
-
-      <!-- أزرار تبديل العرض: بطاقات / جدول / مخطط تفاعلي -->
-      <div class="grid grid-cols-3 gap-2">
-        <button
-          type="button"
-          data-view="cards"
-          class="view-tab gold-gradient py-2 px-2 rounded-xl text-[12.5px] font-extrabold flex items-center justify-center gap-1.5 border border-[#fff0bd]/70 shadow transition active:scale-95"
-        >
-          <i class="fa-solid fa-border-all text-xs"></i>
-          <span>بطاقات</span>
-        </button>
-
-        <button
-          type="button"
-          data-view="table"
-          class="view-tab cream-surface py-2 px-2 rounded-xl text-[12.5px] font-extrabold flex items-center justify-center gap-1.5 border border-[#d7a64b]/40 transition active:scale-95"
-        >
-          <i class="fa-solid fa-table-cells text-xs text-[#162920]"></i>
-          <span>جدول</span>
-        </button>
-
-        <button
-          type="button"
-          data-view="map"
-          class="view-tab cream-surface py-2 px-2 rounded-xl text-[12.5px] font-extrabold flex items-center justify-center gap-1.5 border border-[#d7a64b]/40 transition active:scale-95"
-        >
-          <i class="fa-solid fa-map-location-dot text-xs text-[#162920]"></i>
-          <span>مخطط تفاعلي</span>
-        </button>
-      </div>
-
-      <!-- قوائم الفلترة والترتيب الثلاث -->
-      <div class="grid grid-cols-3 gap-2">
-        <!-- نوع الإستخدام -->
-        <div class="cream-surface rounded-xl px-2.5 py-1.5 border border-[#d7a64b]/40 relative">
-          <label for="usageFilter" class="block text-[9.5px] font-bold text-[#52635a] text-center">
-            نوع الإستخدام
-          </label>
-          <select
-            id="usageFilter"
-            class="w-full bg-transparent text-center text-[12px] font-black text-[#12221a] focus:outline-none cursor-pointer appearance-none pr-1"
-          >
-            <option value="الكل">الكل</option>
-            <option value="سكني">سكني</option>
-            <option value="تجاري">تجاري</option>
-          </select>
-          <i class="fa-solid fa-chevron-down text-[10px] text-[#12221a] absolute left-2 bottom-2 pointer-events-none"></i>
-        </div>
-
-        <!-- الحالة -->
-        <div class="cream-surface rounded-xl px-2.5 py-1.5 border border-[#d7a64b]/40 relative">
-          <label for="statusFilter" class="block text-[9.5px] font-bold text-[#52635a] text-center">
-            الحالة
-          </label>
-          <select
-            id="statusFilter"
-            class="w-full bg-transparent text-center text-[12px] font-black text-[#12221a] focus:outline-none cursor-pointer appearance-none pr-1"
-          >
-            <option value="الكل">الكل</option>
-            <option value="متاح">متاح</option>
-            <option value="محجوز">محجوز</option>
-          </select>
-          <i class="fa-solid fa-chevron-down text-[10px] text-[#12221a] absolute left-2 bottom-2 pointer-events-none"></i>
-        </div>
-
-        <!-- الترتيب حسب -->
-        <div class="cream-surface rounded-xl px-2.5 py-1.5 border border-[#d7a64b]/40 relative">
-          <label for="sortFilter" class="block text-[9.5px] font-bold text-[#52635a] text-center">
-            الترتيب حسب
-          </label>
-          <select
-            id="sortFilter"
-            class="w-full bg-transparent text-center text-[12px] font-black text-[#12221a] focus:outline-none cursor-pointer appearance-none pr-1"
-          >
-            <option value="price-asc">السعر</option>
-            <option value="price-desc">السعر (الأعلى)</option>
-            <option value="area-desc">المساحة</option>
-          </select>
-          <i class="fa-solid fa-chevron-down text-[10px] text-[#12221a] absolute left-2 bottom-2 pointer-events-none"></i>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. قسم عرض القطع العقارية (بطاقات / جدول / مخطط تفاعلي) -->
-    <section id="plotsSection" class="px-3 pt-1 pb-2">
-      <!-- حاوية عرض البطاقات (الوضع الافتراضي المطابق للصورة: قطعة رقم 287) -->
-      <div id="cardsViewContainer" class="space-y-3"></div>
-
-      <!-- حاوية عرض الجدول -->
-      <div id="tableViewContainer" class="hidden cream-surface rounded-2xl p-2.5 border border-[#d7a64b]/60 overflow-x-auto">
-        <table class="w-full text-right border-collapse text-[11px]">
-          <thead>
-            <tr class="bg-[#083323] text-[#f7e1a3]">
-              <th class="py-2 px-2 rounded-tr-lg font-extrabold">القطعة</th>
-              <th class="py-2 px-2 font-extrabold">المساحة</th>
-              <th class="py-2 px-2 font-extrabold">سعر المتر</th>
-              <th class="py-2 px-2 font-extrabold">الإجمالي</th>
-              <th class="py-2 px-2 font-extrabold">الحالة</th>
-              <th class="py-2 px-2 rounded-tl-lg font-extrabold">إجراء</th>
-            </tr>
-          </thead>
-          <tbody id="plotsTableBody" class="divide-y divide-[#ddd3bc] text-[#14251d] font-bold"></tbody>
-        </table>
-      </div>
-
-      <!-- حاوية عرض المخطط التفاعلي -->
-      <div id="mapViewContainer" class="hidden cream-surface rounded-2xl p-3 border border-[#d7a64b]/70">
-        <div class="flex items-center justify-between mb-2">
-          <div>
-            <h3 class="text-xs font-black text-[#083323]">مخطط حي العارض التفاعلي - شمال الرياض</h3>
-            <p class="text-[10px] font-bold text-[#53645b]">اضغط على أي قطعة لاستعراض تفاصيلها وحجزها</p>
-          </div>
-          <span class="px-2 py-0.5 rounded-full bg-[#0d6e3f] text-white text-[10px] font-bold">مخطط معتمد</span>
-        </div>
-        <div id="interactiveMapGrid" class="grid grid-cols-3 gap-2 mt-2"></div>
-      </div>
-
-      <!-- نقاط التنقل بين القطع كما في الصورة -->
-      <div id="plotDots" class="flex items-center justify-center gap-1.5 mt-2.5"></div>
-    </section>
-
-    <!-- 6. قسم خدماتنا العقارية المتكاملة -->
-    <section id="servicesSection" class="relative px-3 pt-2 pb-10 overflow-hidden">
-      <h2 class="text-center text-[17px] font-black gold-text mb-2.5 tracking-tight">
-        خدماتنا العقارية المتكاملة
-      </h2>
-
-      <!-- شبكة 2x3 للخدمات الست -->
-      <div class="grid grid-cols-3 gap-2 relative z-10">
-        <!-- الخدمة 1: البيع والشراء -->
-        <button
-          type="button"
-          onclick="openServiceModal('البيع والشراء')"
-          class="service-card rounded-xl py-2.5 px-1.5 flex flex-col items-center justify-center gap-1.5 text-center"
-        >
-          <i class="fa-solid fa-house-chimney text-xl text-[#f3d58d]"></i>
-          <span class="text-[11px] font-extrabold text-white leading-tight">البيع والشراء</span>
-        </button>
-
-        <!-- الخدمة 2: التسويق العقاري -->
-        <button
-          type="button"
-          onclick="openServiceModal('التسويق العقاري')"
-          class="service-card rounded-xl py-2.5 px-1.5 flex flex-col items-center justify-center gap-1.5 text-center"
-        >
-          <i class="fa-solid fa-bullhorn text-xl text-[#f3d58d]"></i>
-          <span class="text-[11px] font-extrabold text-white leading-tight">التسويق العقاري</span>
-        </button>
-
-        <!-- الخدمة 3: إدارة الأملاك -->
-        <button
-          type="button"
-          onclick="openServiceModal('إدارة الأملاك')"
-          class="service-card rounded-xl py-2.5 px-1.5 flex flex-col items-center justify-center gap-1.5 text-center"
-        >
-          <i class="fa-solid fa-building text-xl text-[#f3d58d]"></i>
-          <span class="text-[11px] font-extrabold text-white leading-tight">إدارة الأملاك</span>
-        </button>
-
-        <!-- الخدمة 4: التقييم العقاري -->
-        <button
-          type="button"
-          onclick="openServiceModal('التقييم العقاري')"
-          class="service-card rounded-xl py-2.5 px-1.5 flex flex-col items-center justify-center gap-1.5 text-center"
-        >
-          <i class="fa-solid fa-arrow-trend-up text-xl text-[#f3d58d]"></i>
-          <span class="text-[11px] font-extrabold text-white leading-tight">التقييم العقاري</span>
-        </button>
-
-        <!-- الخدمة 5: الإستشارات الإستثمارية -->
-        <button
-          type="button"
-          onclick="openServiceModal('الإستشارات الإستثمارية')"
-          class="service-card rounded-xl py-2.5 px-1.5 flex flex-col items-center justify-center gap-1.5 text-center"
-        >
-          <i class="fa-solid fa-handshake text-xl text-[#f3d58d]"></i>
-          <span class="text-[10.5px] font-extrabold text-white leading-tight">الإستشارات الإستثمارية</span>
-        </button>
-
-        <!-- الخدمة 6: تطوير المخططات -->
-        <button
-          type="button"
-          onclick="openServiceModal('تطوير المخططات')"
-          class="service-card rounded-xl py-2.5 px-1.5 flex flex-col items-center justify-center gap-1.5 text-center"
-        >
-          <i class="fa-solid fa-map text-xl text-[#f3d58d]"></i>
-          <span class="text-[11px] font-extrabold text-white leading-tight">تطوير المخططات</span>
-        </button>
-      </div>
-
-      <!-- زر طلب الخدمة عبر واتساب بعرض كامل -->
-      <a
-        href="https://wa.me/966554265116?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B4%D8%B1%D9%83%D8%A9%20%D8%B9%D9%84%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%A9%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B9%D9%82%D8%A7%D8%B1%D9%8A%D8%A9."
-        target="_blank"
-        rel="noopener noreferrer"
-        class="relative z-10 mt-3 w-full gold-gradient py-2.5 px-4 rounded-full flex items-center justify-center gap-2 border border-[#fff2c2]/85 shadow-xl active:scale-[0.98] transition"
+      <button
+        type="button"
+        onclick="exportJson()"
+        class="cream-surface py-2 px-2 rounded-xl text-[11px] font-black flex items-center justify-center gap-1 border border-[#d7a64b]/50 active:scale-95 transition"
       >
-        <i class="fa-brands fa-whatsapp text-lg text-[#0f683d]"></i>
-        <span class="text-[13px] font-black text-[#151003]">اطلب الخدمة عبر واتساب</span>
-        <span class="text-[13.5px] font-black text-[#151003]" dir="ltr">0554265116</span>
-      </a>
+        <i class="fa-solid fa-download"></i>
+        <span>تصدير JSON</span>
+      </button>
 
-      <!-- صورة ظلية للمدينة في أسفل القسم كما في التصميم -->
-      <div class="city-skyline absolute inset-x-0 bottom-0 h-16 opacity-80 pointer-events-none"></div>
+      <label class="cream-surface py-2 px-2 rounded-xl text-[11px] font-black flex items-center justify-center gap-1 border border-[#d7a64b]/50 cursor-pointer active:scale-95 transition">
+        <i class="fa-solid fa-upload"></i>
+        <span>استيراد JSON</span>
+        <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importJson(event)" />
+      </label>
     </section>
 
-    <!-- 7. شريط التنقل السفلي الثابت (Bottom Navigation Bar) -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 bg-gradient-to-b from-[#072e20] to-[#03170f] border-t border-[#d7a64b]/45 shadow-[0_-6px_24px_rgba(0,0,0,0.75)]">
-      <div class="grid grid-cols-5 items-end px-1 pt-1 pb-1.5 text-center">
-        <!-- الرئيسية (نشط ومضيء بالذهبي كما في الصورة) -->
-        <button
-          type="button"
-          data-nav="home"
-          onclick="setActiveNav('home')"
-          class="nav-item relative flex flex-col items-center justify-center py-1 rounded-t-xl bg-gradient-to-b from-[#e8c170]/30 via-[#a67520]/15 to-transparent border-t-2 border-[#f5d88e]"
-        >
-          <i class="fa-solid fa-house text-base text-[#f5d88e]"></i>
-          <span class="text-[10px] font-extrabold text-[#f7e1a3] mt-0.5">الرئيسية</span>
-        </button>
-
-        <!-- المشاريع -->
-        <button
-          type="button"
-          data-nav="projects"
-          onclick="setActiveNav('projects')"
-          class="nav-item flex flex-col items-center justify-center py-1 text-[#d2e4dc] hover:text-[#f5d88e] transition"
-        >
-          <i class="fa-solid fa-file-lines text-base"></i>
-          <span class="text-[10px] font-bold mt-0.5">المشاريع</span>
-        </button>
-
-        <!-- الخدمات -->
-        <button
-          type="button"
-          data-nav="services"
-          onclick="setActiveNav('services')"
-          class="nav-item flex flex-col items-center justify-center py-1 text-[#d2e4dc] hover:text-[#f5d88e] transition"
-        >
-          <i class="fa-solid fa-briefcase text-base"></i>
-          <span class="text-[10px] font-bold mt-0.5">الخدمات</span>
-        </button>
-
-        <!-- اتصل بنا -->
-        <button
-          type="button"
-          data-nav="contact"
-          onclick="setActiveNav('contact')"
-          class="nav-item flex flex-col items-center justify-center py-1 text-[#d2e4dc] hover:text-[#f5d88e] transition"
-        >
-          <i class="fa-solid fa-phone text-base"></i>
-          <span class="text-[10px] font-bold mt-0.5">اتصل بنا</span>
-        </button>
-
-        <!-- المزيد -->
-        <button
-          type="button"
-          data-nav="more"
-          onclick="setActiveNav('more')"
-          class="nav-item flex flex-col items-center justify-center py-1 text-[#d2e4dc] hover:text-[#f5d88e] transition"
-        >
-          <i class="fa-solid fa-ellipsis text-base"></i>
-          <span class="text-[10px] font-bold mt-0.5">المزيد</span>
-        </button>
-      </div>
-    </nav>
-  </div>
-
-  <!-- القائمة الجانبية المنزلقة (Drawer) -->
-  <div id="drawerOverlay" class="fixed inset-0 z-50 bg-black/75 hidden justify-start">
-    <aside id="drawerPanel" class="w-72 max-w-[82vw] h-full bg-gradient-to-b from-[#072f21] to-[#03170f] border-l border-[#d7a64b]/50 p-4 flex flex-col justify-between text-white shadow-2xl animate-pop">
-      <div>
-        <div class="flex items-center justify-between pb-3 border-b border-[#d7a64b]/30">
-          <div>
-            <div class="text-2xl font-black gold-text leading-none">عليم</div>
-            <div class="text-[11px] text-[#cfe2d9] font-bold mt-1">شركة عليم العقارية</div>
-          </div>
-          <button id="closeDrawerBtn" type="button" class="w-8 h-8 rounded-lg bg-white/10 text-[#f5d88e] flex items-center justify-center">
-            <i class="fa-solid fa-xmark"></i>
+    <!-- نموذج إضافة / تعديل قطعة -->
+    <section class="px-3 pt-3">
+      <div class="cream-surface rounded-2xl p-3 border border-[#d7a64b]/75 space-y-2.5">
+        <div class="flex items-center justify-between border-b border-[#dfd5be] pb-2">
+          <h2 id="formHeading" class="text-sm font-black text-[#083323]">إضافة قطعة عقارية جديدة</h2>
+          <button type="button" onclick="resetForm()" class="text-[11px] font-extrabold text-[#8a5b11] underline">
+            تفريغ النموذج
           </button>
         </div>
 
-        <ul class="mt-4 space-y-2 text-sm font-bold">
-          <li>
-            <button type="button" onclick="closeDrawer(); scrollToTop();" class="w-full text-right px-3 py-2.5 rounded-xl bg-white/5 hover:bg-[#d7a64b]/20 flex items-center gap-2.5">
-              <i class="fa-solid fa-house text-[#f5d88e] w-4"></i>
-              <span>الصفحة الرئيسية</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" onclick="closeDrawer(); document.getElementById('plotsSection').scrollIntoView({behavior:'smooth'});" class="w-full text-right px-3 py-2.5 rounded-xl bg-white/5 hover:bg-[#d7a64b]/20 flex items-center gap-2.5">
-              <i class="fa-solid fa-map-pin text-[#f5d88e] w-4"></i>
-              <span>القطع والأراضي المتاحة</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" onclick="closeDrawer(); document.getElementById('servicesSection').scrollIntoView({behavior:'smooth'});" class="w-full text-right px-3 py-2.5 rounded-xl bg-white/5 hover:bg-[#d7a64b]/20 flex items-center gap-2.5">
-              <i class="fa-solid fa-gem text-[#f5d88e] w-4"></i>
-              <span>خدماتنا العقارية</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" onclick="closeDrawer(); openControlPanelModal();" class="w-full text-right px-3 py-2.5 rounded-xl bg-white/5 hover:bg-[#d7a64b]/20 flex items-center gap-2.5">
-              <i class="fa-solid fa-gear text-[#f5d88e] w-4"></i>
-              <span>لوحة التحكم وإدارة العروض</span>
-            </button>
-          </li>
-        </ul>
-      </div>
+        <input type="hidden" id="editIndex" value="-1" />
 
-      <div class="pt-3 border-t border-[#d7a64b]/30 text-center space-y-2">
-        <p class="text-[11px] text-[#b9d0c5]">رخصة إعلان: <span class="text-[#f5d88e] font-bold">7200473315</span></p>
-        <a href="tel:0554265116" class="block w-full gold-gradient py-2 rounded-xl text-xs font-black">
-          اتصال مباشر: 0554265116
-        </a>
-      </div>
-    </aside>
-  </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10.5px] font-extrabold mb-1">رقم القطعة</label>
+            <input id="plotNumber" type="text" placeholder="مثال: 289" class="w-full rounded-xl border border-[#c8bc9d] bg-white px-2.5 py-1.5 text-xs font-bold focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[10.5px] font-extrabold mb-1">الموقع / الحي</label>
+            <input id="plotDistrict" type="text" value="الرياض - حي العارض" class="w-full rounded-xl border border-[#c8bc9d] bg-white px-2.5 py-1.5 text-xs font-bold focus:outline-none" />
+          </div>
+        </div>
 
-  <!-- نافذة منبثقة عامة للتفاصيل والمخططات والخدمات ولوحة التحكم -->
-  <div id="modalBackdrop" class="fixed inset-0 z-50 bg-black/80 hidden items-center justify-center p-3">
-    <div id="modalCard" class="w-full max-w-[430px] cream-surface rounded-2xl p-4 border-2 border-[#d7a64b] text-[#13231b] relative max-h-[88vh] overflow-y-auto animate-pop">
-      <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-[#dfd5be]">
-        <h3 id="modalTitle" class="text-base font-black text-[#083323]">تفاصيل</h3>
-        <button id="closeModalBtn" type="button" class="w-8 h-8 rounded-full bg-[#083323] text-[#f5d88e] flex items-center justify-center text-sm shadow">
-          <i class="fa-solid fa-xmark"></i>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[10.5px] font-extrabold mb-1">المساحة (م²)</label>
+            <input id="plotArea" type="number" oninput="calculateTotal()" placeholder="450" class="w-full rounded-xl border border-[#c8bc9d] bg-white px-2 py-1.5 text-xs font-bold focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[10.5px] font-extrabold mb-1">سعر المتر</label>
+            <input id="plotPricePerMeter" type="number" oninput="calculateTotal()" placeholder="2200" class="w-full rounded-xl border border-[#c8bc9d] bg-white px-2 py-1.5 text-xs font-bold focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[10.5px] font-extrabold mb-1">الإجمالي (ريال)</label>
+            <input id="plotTotalPrice" type="number" placeholder="990000" class="w-full rounded-xl border border-[#c8bc9d] bg-white px-2 py-1.5 text-xs font-black text-[#083323] focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10.5px] font-extrabold mb-1">الواجهة</label>
+            <input id="plotFacing" type="text" placeholder="شمالية" class="w-full rounded-xl border border-[#c8bc9d] bg-white px-2.5 py-1.5 text-xs font-bold focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-[10.5px] font-extrabold mb-1">عرض الشارع</label>
+            <input id="plotStreet" type="text" placeholder="15 م" class="w-full rounded-xl border border-[#c8bc9d] bg-white px-2.5 py-1.5 text-xs font-bold focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10.5px] font-extrabold mb-1">نوع الاستخدام</label>
+            <select id="plotUsage" class="w-full rounded-xl border border-[#c8bc9d] bg-white px-2.5 py-1.5 text-xs font-extrabold focus:outline-none">
+              <option value="سكني">سكني</option>
+              <option value="تجاري">تجاري</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10.5px] font-extrabold mb-1">الحالة</label>
+            <select id="plotStatus" class="w-full rounded-xl border border-[#c8bc9d] bg-white px-2.5 py-1.5 text-xs font-extrabold focus:outline-none">
+              <option value="متاح">متاح</option>
+              <option value="محجوز">محجوز</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[10.5px] font-extrabold mb-1">رابط صورة القطعة</label>
+          <input id="plotImage" type="text" value="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" class="w-full rounded-xl border border-[#c8bc9d] bg-white px-2.5 py-1.5 text-xs font-bold focus:outline-none" dir="ltr" />
+        </div>
+
+        <div>
+          <label class="block text-[10.5px] font-extrabold mb-1">ملاحظات إضافية</label>
+          <textarea id="plotNotes" rows="2" placeholder="وصف مختصر للقطعة..." class="w-full rounded-xl border border-[#c8bc9d] bg-white px-2.5 py-1.5 text-xs font-bold focus:outline-none"></textarea>
+        </div>
+
+        <button
+          type="button"
+          onclick="savePlot()"
+          class="w-full gold-gradient py-2.5 rounded-xl text-xs font-black shadow active:scale-[0.99] transition"
+        >
+          <i class="fa-solid fa-floppy-disk ml-1"></i>
+          <span id="saveBtnLabel">حفظ القطعة</span>
         </button>
       </div>
-      <div id="modalBody" class="space-y-3 text-xs font-bold"></div>
-    </div>
+    </section>
+
+    <!-- قائمة القطع الحالية -->
+    <section class="px-3 pt-3 space-y-2.5">
+      <h3 class="text-sm font-black gold-text">القطع المسجلة حالياً</h3>
+      <div id="adminPlotsList" class="space-y-2"></div>
+    </section>
   </div>
 
   <script>
-    /**
-     * بيانات الشرائح الرئيسية للبانر (Hero Slides)
-     */
-    const heroSlides = [
-      {
-        title: "استثمر بذكاء ..",
-        subtitle: "مع شركة عليم العقارية",
-        desc: "أراضي .. مخططات .. فرص استثمارية واعدة",
-        image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1000&q=80"
-      },
-      {
-        title: "مخططات نموذجية ..",
-        subtitle: "في أرقى أحياء شمال الرياض",
-        desc: "بنية تحتية متكاملة وشوارع واسعة بمواصفات حديثة",
-        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80"
-      },
-      {
-        title: "فرص عقارية مختارة ..",
-        subtitle: "بعوائد استثمارية مجزية",
-        desc: "تقييم دقيق واستشارات عقارية موثوقة",
-        image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80"
-      },
-      {
-        title: "تطوير وإدارة أملاك ..",
-        subtitle: "بمعايير احترافية عالية",
-        desc: "شراكة مستدامة مع نخبة المستثمرين والملاك",
-        image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80"
-      }
-    ];
+    const STORAGE_KEY = "aleem_plots_data_v1";
+    const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("aleem_real_estate_sync") : null;
 
-    /**
-     * بيانات القطع العقارية (مع جعل قطعة رقم 287 في المقدمة تماماً كالصورة المرفقة)
-     */
-    const plotsData = [
+    const defaultPlots = [
       {
         id: "287",
         number: "287",
@@ -733,551 +281,60 @@
       }
     ];
 
-    // حالة التطبيق الحالية
-    const state = {
-      heroIndex: 0,
-      currentView: "cards",
-      activePlotIndex: 0,
-      searchQuery: "",
-      usage: "الكل",
-      status: "الكل",
-      sort: "price-asc"
-    };
+    function loadPlots() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultPlots));
+          return [...defaultPlots];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...defaultPlots];
+      } catch {
+        return [...defaultPlots];
+      }
+    }
 
-    // تنسيق الأرقام بالفاصلة العربية/الدولية
+    let plots = loadPlots();
+
+    function persistAndSync() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(plots));
+      if (channel) {
+        channel.postMessage({ type: "PLOTS_UPDATED", plots });
+      }
+      renderAdmin();
+    }
+
     function formatNum(n) {
-      return Number(n).toLocaleString("en-US");
+      return Number(n || 0).toLocaleString("en-US");
     }
 
-    // تحديث شرائح البانر الرئيسي
-    function renderHero() {
-      const slide = heroSlides[state.heroIndex];
-      document.getElementById("heroImage").src = slide.image;
-      const dots = document.querySelectorAll(".hero-dot");
-      dots.forEach((dot, idx) => {
-        if (idx === state.heroIndex) {
-          dot.className = "hero-dot w-2.5 h-2.5 rounded-full bg-[#f3d58d] transition";
-        } else {
-          dot.className = "hero-dot w-2 h-2 rounded-full bg-white/45 transition";
-        }
-      });
-    }
-
-    // الحصول على القطع المفلترة والمرتبة
-    function getFilteredPlots() {
-      const q = state.searchQuery.trim().toLowerCase();
-
-      let filtered = plotsData.filter((plot) => {
-        const matchesSearch =
-          !q ||
-          plot.number.toLowerCase().includes(q) ||
-          plot.district.toLowerCase().includes(q) ||
-          plot.facing.toLowerCase().includes(q);
-
-        const matchesUsage = state.usage === "الكل" || plot.usage === state.usage;
-        const matchesStatus = state.status === "الكل" || plot.status === state.status;
-
-        return matchesSearch && matchesUsage && matchesStatus;
-      });
-
-      if (state.sort === "price-asc") {
-        filtered.sort((a, b) => a.totalPrice - b.totalPrice);
-      } else if (state.sort === "price-desc") {
-        filtered.sort((a, b) => b.totalPrice - a.totalPrice);
-      } else if (state.sort === "area-desc") {
-        filtered.sort((a, b) => b.area - a.area);
-      }
-
-      return filtered;
-    }
-
-    // إنشاء رابط واتساب مخصص للقطعة
-    function getPlotWhatsAppUrl(plot) {
-      const msg = `مرحباً شركة عليم العقارية، أرغب بالاستفسار والحجز بخصوص قطعة رقم ${plot.number} (${plot.district}) بمساحة ${plot.area} م² وإجمالي ${formatNum(plot.totalPrice)} ريال.`;
-      return `https://wa.me/966554265116?text=${encodeURIComponent(msg)}`;
-    }
-
-    // رسم عرض البطاقات (مطابق لتصميم الصورة بدقة)
-    function renderCardsView(list) {
-      const container = document.getElementById("cardsViewContainer");
-      if (!list.length) {
-        container.innerHTML = `
-          <div class="cream-surface rounded-2xl p-6 text-center border border-[#d7a64b]/60">
-            <i class="fa-solid fa-circle-info text-2xl text-[#083323] mb-2"></i>
-            <p class="text-sm font-black text-[#083323]">لا توجد قطع مطابقة لخيارات البحث الحالية</p>
-            <button type="button" onclick="resetFilters()" class="mt-3 gold-gradient px-4 py-1.5 rounded-xl text-xs font-black">
-              إعادة ضبط الفلاتر
-            </button>
-          </div>
-        `;
-        return;
-      }
-
-      if (state.activePlotIndex >= list.length) {
-        state.activePlotIndex = 0;
-      }
-
-      const plot = list[state.activePlotIndex];
-      const badgeColor = plot.status === "متاح" ? "bg-[#0e7a46] text-white" : "bg-[#9c6514] text-white";
-
-      container.innerHTML = `
-        <div class="cream-surface rounded-2xl p-2.5 border border-[#d7a64b]/75 shadow-xl">
-          <!-- الصف العلوي: صورة القطعة على اليمين + تفاصيل القطعة والسعر على اليسار (حسب RTL) -->
-          <div class="grid grid-cols-12 gap-2.5 items-stretch">
-            <!-- صورة القطعة وشارة متاح وزر عرض المخطط -->
-            <div class="col-span-6 relative rounded-xl overflow-hidden min-h-[168px] border border-[#cbbd9b]">
-              <img
-                src="${plot.image}"
-                onerror="this.src='https://placehold.co/400x320/2f4f3e/f7e1a3?text=Plot+${plot.number}'"
-                alt="قطعة رقم ${plot.number}"
-                class="w-full h-full object-cover"
-              />
-              <!-- شارة الحالة في الزاوية العلوية -->
-              <span class="absolute top-2 right-2 ${badgeColor} text-[11px] font-extrabold px-2.5 py-0.5 rounded-md shadow">
-                ${plot.status}
-              </span>
-
-              <!-- زر عرض المخطط في الأسفل -->
-              <button
-                type="button"
-                onclick="openLayoutModal('${plot.id}')"
-                class="absolute bottom-2 right-2 bg-[#161c19]/85 hover:bg-[#083323] text-white text-[11px] font-extrabold px-2.5 py-1 rounded-lg flex items-center gap-1.5 backdrop-blur-xs border border-white/25 shadow transition active:scale-95"
-              >
-                <i class="fa-regular fa-map text-[#f5d88e] text-xs"></i>
-                <span>عرض المخطط</span>
-              </button>
-            </div>
-
-            <!-- بيانات القطعة والسعر الذهبي -->
-            <div class="col-span-6 flex flex-col justify-between py-0.5 pr-0.5">
-              <div>
-                <h3 class="text-[17px] font-black text-[#0b1c14] leading-tight">
-                  قطعة رقم ${plot.number}
-                </h3>
-
-                <div class="mt-1.5 space-y-1 text-[12px] font-bold text-[#1f3329]">
-                  <div class="flex items-center gap-1.5">
-                    <i class="fa-solid fa-expand text-[11px] text-[#284537]"></i>
-                    <span>المساحة: <strong class="font-black text-[#0a1a12]">${formatNum(plot.area)} م²</strong></span>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    <i class="fa-solid fa-coins text-[11px] text-[#8d6116]"></i>
-                    <span>سعر المتر: <strong class="font-black text-[#0a1a12]">${formatNum(plot.pricePerMeter)} ريال</strong></span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- شريط الإجمالي الذهبي -->
-              <div class="my-1.5 gold-gradient-soft rounded-xl py-1.5 px-2 text-center border border-[#fff2c2]/80 shadow-sm">
-                <span class="text-[13.5px] font-black text-[#140f03]">
-                  الإجمالي: ${formatNum(plot.totalPrice)} ريال
-                </span>
-              </div>
-
-              <!-- الواجهة وعرض الشارع -->
-              <div class="flex items-center gap-1.5 text-[11px] font-extrabold text-[#16271f] leading-snug">
-                <i class="fa-solid fa-road text-xs text-[#2b4739] shrink-0"></i>
-                <span>الواجهة: ${plot.facing} | عرض الشارع: ${plot.streetWidth}</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- صف أزرار الإجراء السفلي: تفاصيل القطعة > + احجز الآن عبر واتساب -->
-          <div class="grid grid-cols-12 gap-2 mt-2.5">
-            <button
-              type="button"
-              onclick="openPlotDetailsModal('${plot.id}')"
-              class="col-span-5 bg-[#f7f3e8] hover:bg-[#ede6d3] text-[#112219] border border-[#bfb292] rounded-xl py-2 px-2.5 text-[12px] font-extrabold flex items-center justify-center gap-1.5 shadow-xs transition active:scale-95"
-            >
-              <span>تفاصيل القطعة</span>
-              <i class="fa-solid fa-chevron-left text-[10px]"></i>
-            </button>
-
-            <a
-              href="${getPlotWhatsAppUrl(plot)}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="col-span-7 bg-gradient-to-b from-[#137a47] to-[#0a5430] hover:from-[#168d52] hover:to-[#0c6338] text-white rounded-xl py-2 px-2.5 text-[12px] font-extrabold flex items-center justify-center gap-1.5 border border-[#42b37b]/50 shadow transition active:scale-95"
-            >
-              <i class="fa-brands fa-whatsapp text-base text-[#8ff5be]"></i>
-              <span>احجز الآن عبر واتساب</span>
-            </a>
-          </div>
-        </div>
-      `;
-    }
-
-    // رسم عرض الجدول
-    function renderTableView(list) {
-      const tbody = document.getElementById("plotsTableBody");
-      if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-4 text-center">لا توجد بيانات مطابقة</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = list.map((plot) => `
-        <tr class="hover:bg-[#f2ecdc]">
-          <td class="py-2 px-2 font-black text-[#083323]">#${plot.number}</td>
-          <td class="py-2 px-2">${plot.area} م²</td>
-          <td class="py-2 px-2">${formatNum(plot.pricePerMeter)}</td>
-          <td class="py-2 px-2 font-black text-[#8a5b11]">${formatNum(plot.totalPrice)}</td>
-          <td class="py-2 px-2">
-            <span class="px-1.5 py-0.5 rounded text-[10px] ${plot.status === 'متاح' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
-              ${plot.status}
-            </span>
-          </td>
-          <td class="py-2 px-2">
-            <button type="button" onclick="openPlotDetailsModal('${plot.id}')" class="px-2 py-1 rounded bg-[#083323] text-[#f5d88e] text-[10px] font-extrabold">
-              عرض
-            </button>
-          </td>
-        </tr>
-      `).join("");
-    }
-
-    // رسم عرض المخطط التفاعلي
-    function renderMapView(list) {
-      const grid = document.getElementById("interactiveMapGrid");
-      const allMapPlots = [...plotsData,
-        { id: "285", number: "285", area: 420, totalPrice: 924000, status: "متاح", usage: "سكني", district: "الرياض - حي العارض", pricePerMeter: 2200, facing: "جنوبية", streetWidth: "15 م", image: plotsData[0].image, notes: "قطعة قريبة من المسجد والحديقة." },
-        { id: "286", number: "286", area: 440, totalPrice: 968000, status: "متاح", usage: "سكني", district: "الرياض - حي العارض", pricePerMeter: 2200, facing: "جنوبية", streetWidth: "15 م", image: plotsData[0].image, notes: "مجاورة للقطعة رقم 287." }
-      ].sort((a, b) => Number(a.number) - Number(b.number));
-
-      grid.innerHTML = allMapPlots.map((p) => {
-        const isHighlighted = list.some((item) => item.id === p.id);
-        const isAvailable = p.status === "متاح";
-        return `
-          <button
-            type="button"
-            onclick="openPlotDetailsModal('${p.id}')"
-            class="p-2 rounded-xl border text-right transition active:scale-95 ${
-              p.number === "287"
-                ? "gold-gradient border-[#9c6d1d] shadow-md"
-                : isAvailable
-                ? "bg-[#e8f5ee] border-[#137a47]/50 text-[#083323]"
-                : "bg-[#f8ebd9] border-[#b7791f]/50 text-[#74480b]"
-            } ${!isHighlighted ? "opacity-45" : ""}"
-          >
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-black">قطعة ${p.number}</span>
-              <span class="w-2 h-2 rounded-full ${isAvailable ? "bg-emerald-600" : "bg-amber-600"}"></span>
-            </div>
-            <div class="text-[10px] font-bold mt-1">${p.area} م²</div>
-            <div class="text-[9.5px] font-extrabold opacity-85">${formatNum(p.totalPrice)} ر.س</div>
-          </button>
-        `;
-      }).join("");
-    }
-
-    // تحديث نقاط التنقل أسفل القطع
-    function renderPlotDots(list) {
-      const dotsWrap = document.getElementById("plotDots");
-      if (state.currentView !== "cards" || list.length <= 1) {
-        dotsWrap.innerHTML = "";
-        return;
-      }
-
-      dotsWrap.innerHTML = list.map((_, idx) => `
-        <button
-          type="button"
-          onclick="selectPlotByIndex(${idx})"
-          aria-label="القطعة ${idx + 1}"
-          class="h-2 rounded-full transition-all ${
-            idx === state.activePlotIndex ? "w-3 bg-[#f3d58d]" : "w-2 bg-[#4a6b5c]"
-          }"
-        ></button>
-      `).join("");
-    }
-
-    function selectPlotByIndex(idx) {
-      state.activePlotIndex = idx;
-      renderPlotsSection();
-    }
-
-    // تحديث قسم القطع بالكامل
-    function renderPlotsSection() {
-      const filtered = getFilteredPlots();
-
-      const cardsEl = document.getElementById("cardsViewContainer");
-      const tableEl = document.getElementById("tableViewContainer");
-      const mapEl = document.getElementById("mapViewContainer");
-
-      cardsEl.classList.toggle("hidden", state.currentView !== "cards");
-      tableEl.classList.toggle("hidden", state.currentView !== "table");
-      mapEl.classList.toggle("hidden", state.currentView !== "map");
-
-      renderCardsView(filtered);
-      renderTableView(filtered);
-      renderMapView(filtered);
-      renderPlotDots(filtered);
-    }
-
-    // تبديل تبويبات العرض (بطاقات / جدول / مخطط تفاعلي)
-    function setViewMode(mode) {
-      state.currentView = mode;
-      document.querySelectorAll(".view-tab").forEach((btn) => {
-        const isTarget = btn.dataset.view === mode;
-        if (isTarget) {
-          btn.className = "view-tab gold-gradient py-2 px-2 rounded-xl text-[12.5px] font-extrabold flex items-center justify-center gap-1.5 border border-[#fff0bd]/70 shadow transition active:scale-95";
-        } else {
-          btn.className = "view-tab cream-surface py-2 px-2 rounded-xl text-[12.5px] font-extrabold flex items-center justify-center gap-1.5 border border-[#d7a64b]/40 transition active:scale-95";
-        }
-      });
-      renderPlotsSection();
-    }
-
-    // إعادة ضبط الفلاتر
-    function resetFilters() {
-      state.searchQuery = "";
-      state.usage = "الكل";
-      state.status = "الكل";
-      state.sort = "price-asc";
-      state.activePlotIndex = 0;
-
-      document.getElementById("searchInput").value = "";
-      document.getElementById("usageFilter").value = "الكل";
-      document.getElementById("statusFilter").value = "الكل";
-      document.getElementById("sortFilter").value = "price-asc";
-
-      renderPlotsSection();
-    }
-
-    // فتح النوافذ المنبثقة
-    function openModal(title, htmlContent) {
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalBody").innerHTML = htmlContent;
-      const backdrop = document.getElementById("modalBackdrop");
-      backdrop.classList.remove("hidden");
-      backdrop.classList.add("flex");
-    }
-
-    function closeModal() {
-      const backdrop = document.getElementById("modalBackdrop");
-      backdrop.classList.add("hidden");
-      backdrop.classList.remove("flex");
-    }
-
-    // نافذة تفاصيل القطعة
-    function openPlotDetailsModal(plotId) {
-      const all = [...plotsData];
-      const plot = all.find((p) => p.id === plotId) || plotsData[0];
-      openModal(
-        `تفاصيل قطعة رقم ${plot.number}`,
-        `
-          <img src="${plot.image}" alt="قطعة ${plot.number}" class="w-full h-36 object-cover rounded-xl border border-[#cbbd9b]" />
-          <div class="grid grid-cols-2 gap-2 bg-[#f3eee0] p-2.5 rounded-xl">
-            <div>الموقع: <span class="text-[#083323]">${plot.district}</span></div>
-            <div>الحالة: <span class="text-[#0e7a46]">${plot.status}</span></div>
-            <div>المساحة: <span class="text-[#083323]">${formatNum(plot.area)} م²</span></div>
-            <div>الاستخدام: <span class="text-[#083323]">${plot.usage}</span></div>
-            <div>سعر المتر: <span class="text-[#083323]">${formatNum(plot.pricePerMeter)} ريال</span></div>
-            <div>الواجهة: <span class="text-[#083323]">${plot.facing} (${plot.streetWidth})</span></div>
-          </div>
-          <div class="gold-gradient py-2 px-3 rounded-xl text-center text-sm font-black">
-            الإجمالي: ${formatNum(plot.totalPrice)} ريال
-          </div>
-          <p class="text-[#374a40] leading-relaxed">${plot.notes}</p>
-          <a href="${getPlotWhatsAppUrl(plot)}" target="_blank" rel="noopener noreferrer" class="block w-full bg-[#0e7a46] text-white text-center py-2.5 rounded-xl font-black">
-            <i class="fa-brands fa-whatsapp ml-1"></i> احجز الآن عبر واتساب
-          </a>
-        `
-      );
-    }
-
-    // نافذة عرض المخطط
-    function openLayoutModal(plotId) {
-      const plot = plotsData.find((p) => p.id === plotId) || plotsData[0];
-      openModal(
-        `مخطط قطعة رقم ${plot.number} - حي العارض`,
-        `
-          <div class="bg-[#083323] text-[#f7e1a3] p-3 rounded-xl">
-            <div class="flex items-center justify-between text-xs">
-              <span>رخصة الإعلان: 7200473315</span>
-              <span>مساحة: ${plot.area} م²</span>
-            </div>
-            <div class="mt-3 border-2 border-dashed border-[#f3d58d] rounded-xl p-4 text-center bg-[#052116]">
-              <div class="text-[11px] text-[#cfe2d9] mb-1">الحد الشمالي — شارع ${plot.streetWidth}</div>
-              <div class="gold-gradient py-3 px-4 rounded-lg text-sm font-black inline-block shadow">
-                قطعة رقم ${plot.number} (${plot.area} م²)
-              </div>
-              <div class="text-[11px] text-[#cfe2d9] mt-2">الواجهة: ${plot.facing} • ${plot.usage}</div>
-            </div>
-          </div>
-          <a href="${getPlotWhatsAppUrl(plot)}" target="_blank" rel="noopener noreferrer" class="block w-full gold-gradient text-center py-2.5 rounded-xl font-black">
-            طلب ملف المخطط الكامل عبر واتساب
-          </a>
-        `
-      );
-    }
-
-    // نافذة طلب خدمة عقارية
-    function openServiceModal(serviceName) {
-      const msg = `مرحباً شركة عليم العقارية، أرغب بطلب خدمة: ${serviceName}`;
-      const waUrl = `https://wa.me/966554265116?text=${encodeURIComponent(msg)}`;
-      openModal(
-        `خدمة ${serviceName}`,
-        `
-          <p class="text-[#23362c] leading-relaxed">
-            تقدم <strong class="text-[#083323]">شركة عليم العقارية</strong> خدمة <strong>${serviceName}</strong> وفق أعلى المعايير المهنية في الرياض، مع متابعة مباشرة من فريقنا المختص.
-          </p>
-          <div class="bg-[#f3eee0] p-3 rounded-xl space-y-1 text-[#172920]">
-            <div>• الموقع: الرياض - حي العارض</div>
-            <div>• رخصة الإعلان: 7200473315</div>
-            <div>• هاتف / واتساب: <span dir="ltr">0554265116</span></div>
-          </div>
-          <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="block w-full gold-gradient text-center py-2.5 rounded-xl font-black">
-            <i class="fa-brands fa-whatsapp ml-1"></i> اطلب ${serviceName} عبر واتساب
-          </a>
-        `
-      );
-    }
-
-    // نافذة لوحة التحكم
-    function openControlPanelModal() {
-      openModal(
-        "لوحة التحكم - شركة عليم العقارية",
-        `
-          <div class="grid grid-cols-2 gap-2 text-center">
-            <div class="bg-[#083323] text-[#f7e1a3] p-3 rounded-xl">
-              <div class="text-lg font-black">${plotsData.length}</div>
-              <div class="text-[11px] text-white/80">القطع المسجلة</div>
-            </div>
-            <div class="bg-[#0e7a46] text-white p-3 rounded-xl">
-              <div class="text-lg font-black">${plotsData.filter(p => p.status === "متاح").length}</div>
-              <div class="text-[11px] text-white/90">القطع المتاحة</div>
-            </div>
-          </div>
-          <p class="text-[#374a40] text-[11.5px]">
-            يمكنك تبديل نمط العرض السريع أو الانتقال لإدارة العروض والتواصل المباشر:
-          </p>
-          <div class="grid grid-cols-3 gap-1.5">
-            <button type="button" onclick="setViewMode('cards'); closeModal();" class="gold-gradient py-2 rounded-lg text-[11px] font-black">بطاقات</button>
-            <button type="button" onclick="setViewMode('table'); closeModal();" class="bg-[#083323] text-[#f5d88e] py-2 rounded-lg text-[11px] font-black">جدول</button>
-            <button type="button" onclick="setViewMode('map'); closeModal();" class="bg-[#083323] text-[#f5d88e] py-2 rounded-lg text-[11px] font-black">مخطط</button>
-          </div>
-        `
-      );
-    }
-
-    // التحكم بالقائمة الجانبية
-    function openDrawer() {
-      const overlay = document.getElementById("drawerOverlay");
-      overlay.classList.remove("hidden");
-      overlay.classList.add("flex");
-    }
-
-    function closeDrawer() {
-      const overlay = document.getElementById("drawerOverlay");
-      overlay.classList.add("hidden");
-      overlay.classList.remove("flex");
-    }
-
-    function scrollToTop() {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    // تفعيل عنصر الشريط السفلي
-    function setActiveNav(navKey) {
-      document.querySelectorAll(".nav-item").forEach((item) => {
-        const active = item.dataset.nav === navKey;
-        item.className = active
-          ? "nav-item relative flex flex-col items-center justify-center py-1 rounded-t-xl bg-gradient-to-b from-[#e8c170]/30 via-[#a67520]/15 to-transparent border-t-2 border-[#f5d88e]"
-          : "nav-item flex flex-col items-center justify-center py-1 text-[#d2e4dc] hover:text-[#f5d88e] transition";
-        const icon = item.querySelector("i");
-        const label = item.querySelector("span");
-        if (icon) icon.className = active ? "fa-solid fa-house text-base text-[#f5d88e]" : icon.className.replace("text-[#f5d88e]", "");
-        if (label) label.className = active ? "text-[10px] font-extrabold text-[#f7e1a3] mt-0.5" : "text-[10px] font-bold mt-0.5";
-      });
-
-      if (navKey === "home") {
-        scrollToTop();
-      } else if (navKey === "projects") {
-        document.getElementById("plotsSection").scrollIntoView({ behavior: "smooth" });
-      } else if (navKey === "services") {
-        document.getElementById("servicesSection").scrollIntoView({ behavior: "smooth" });
-      } else if (navKey === "contact") {
-        openModal(
-          "اتصل بشركة عليم العقارية",
-          `
-            <div class="space-y-2 text-[#16271f]">
-              <p>نسعد بخدمتكم وتواصلكم المباشر:</p>
-              <div class="bg-[#f3eee0] p-3 rounded-xl space-y-1.5">
-                <div><i class="fa-solid fa-phone text-[#083323] ml-1.5"></i> الجوال: <strong dir="ltr">0554265116</strong></div>
-                <div><i class="fa-solid fa-location-dot text-[#083323] ml-1.5"></i> العنوان: <strong>الرياض - حي العارض</strong></div>
-                <div><i class="fa-solid fa-file-shield text-[#083323] ml-1.5"></i> رخصة الإعلان: <strong>7200473315</strong></div>
-              </div>
-              <a href="https://wa.me/966554265116" target="_blank" rel="noopener noreferrer" class="block w-full gold-gradient text-center py-2.5 rounded-xl font-black">
-                مراسلة عبر واتساب
-              </a>
-            </div>
-          `
-        );
-      } else if (navKey === "more") {
-        openDrawer();
+    function calculateTotal() {
+      const area = Number(document.getElementById("plotArea").value) || 0;
+      const ppm = Number(document.getElementById("plotPricePerMeter").value) || 0;
+      if (area && ppm) {
+        document.getElementById("plotTotalPrice").value = area * ppm;
       }
     }
 
-    // ربط الأحداث عند تحميل الصفحة
-    document.addEventListener("DOMContentLoaded", () => {
-      renderHero();
-      renderPlotsSection();
+    function resetForm() {
+      document.getElementById("editIndex").value = "-1";
+      document.getElementById("formHeading").textContent = "إضافة قطعة عقارية جديدة";
+      document.getElementById("saveBtnLabel").textContent = "حفظ القطعة";
+      document.getElementById("plotNumber").value = "";
+      document.getElementById("plotDistrict").value = "الرياض - حي العارض";
+      document.getElementById("plotArea").value = "";
+      document.getElementById("plotPricePerMeter").value = "";
+      document.getElementById("plotTotalPrice").value = "";
+      document.getElementById("plotFacing").value = "";
+      document.getElementById("plotStreet").value = "";
+      document.getElementById("plotUsage").value = "سكني";
+      document.getElementById("plotStatus").value = "متاح";
+      document.getElementById("plotImage").value = "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80";
+      document.getElementById("plotNotes").value = "";
+    }
 
-      // أزرار البانر
-      document.getElementById("heroPrevBtn").addEventListener("click", () => {
-        state.heroIndex = (state.heroIndex - 1 + heroSlides.length) % heroSlides.length;
-        renderHero();
-      });
-
-      document.querySelectorAll(".hero-dot").forEach((dot) => {
-        dot.addEventListener("click", () => {
-          state.heroIndex = Number(dot.dataset.hero);
-          renderHero();
-        });
-      });
-
-      // البحث والفلترة والترتيب
-      document.getElementById("searchInput").addEventListener("input", (e) => {
-        state.searchQuery = e.target.value;
-        state.activePlotIndex = 0;
-        renderPlotsSection();
-      });
-
-      document.getElementById("usageFilter").addEventListener("change", (e) => {
-        state.usage = e.target.value;
-        state.activePlotIndex = 0;
-        renderPlotsSection();
-      });
-
-      document.getElementById("statusFilter").addEventListener("change", (e) => {
-        state.status = e.target.value;
-        state.activePlotIndex = 0;
-        renderPlotsSection();
-      });
-
-      document.getElementById("sortFilter").addEventListener("change", (e) => {
-        state.sort = e.target.value;
-        state.activePlotIndex = 0;
-        renderPlotsSection();
-      });
-
-      // أزرار التبديل بين بطاقات / جدول / مخطط تفاعلي
-      document.querySelectorAll(".view-tab").forEach((btn) => {
-        btn.addEventListener("click", () => setViewMode(btn.dataset.view));
-      });
-
-      // القائمة الجانبية ولوحة التحكم والنوافذ المنبثقة
-      document.getElementById("menuBtn").addEventListener("click", openDrawer);
-      document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
-      document.getElementById("drawerOverlay").addEventListener("click", (e) => {
-        if (e.target.id === "drawerOverlay") closeDrawer();
-      });
-
-      document.getElementById("controlPanelBtn").addEventListener("click", openControlPanelModal);
-      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
-      document.getElementById("modalBackdrop").addEventListener("click", (e) => {
-        if (e.target.id === "modalBackdrop") closeModal();
-      });
-    });
-  </script>
-</body>
-</html>
+    function savePlot() {
+      const idx = Number(document.getElementById("editIndex").value);
+      const number = document.getElementById("plotNumber").value.trim();
+      const district = document.getElementById("plotDistrict").value.trim
