@@ -1,1988 +1,625 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark">
+<!doctype html>
+<html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smarters Pro IPTV</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- HLS.js for .m3u8 Streams -->
-    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-    <!-- mpegts.js for Raw .ts Live Streams -->
-    <script src="https://cdn.jsdelivr.net/npm/mpegts.js@1.7.3/dist/mpegts.min.js"></script>
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Google Fonts: Cairo & Tajawal -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: {
-                            950: '#060913',
-                            900: '#0b1121',
-                            800: '#121c35',
-                            700: '#1a2849',
-                        },
-                        neonCyan: '#00e5ff',
-                        emeraldGlow: '#10b981',
-                        goldGlow: '#f59e0b',
-                    }
-                }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>مشغل البث المباشر</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#07111f',
+              900: '#0d1929',
+              850: '#101d2e',
+              800: '#14243a',
+              750: '#15243a',
+            },
+            burgundy: {
+              900: '#2d0d18',
+              800: '#461325',
+            },
+            goldAccent: {
+              DEFAULT: '#e7c268',
+              dark: '#c49d45',
+            },
+            emeraldAccent: {
+              DEFAULT: '#39d6a3',
+              dark: '#1fae83',
+              ink: '#052017'
             }
+          }
         }
-    </script>
-
-    <style>
-        body {
-            font-family: 'Cairo', 'Tajawal', sans-serif;
-            background-color: #060913;
-            color: #f8fafc;
-            overflow-x: hidden;
-            user-select: none;
-        }
-
-        /* Glassmorphism Surfaces */
-        .glass-panel {
-            background: rgba(18, 28, 53, 0.72);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .glass-card {
-            background: linear-gradient(145deg, rgba(26, 40, 73, 0.8) 0%, rgba(11, 17, 33, 0.94) 100%);
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .glass-card:hover {
-            transform: translateY(-6px) scale(1.015);
-        }
-
-        /* Signature Smarters Cards */
-        .card-live {
-            background: linear-gradient(135deg, rgba(0, 229, 255, 0.16) 0%, rgba(16, 185, 129, 0.12) 50%, rgba(11, 17, 33, 0.95) 100%);
-            border: 1.5px solid rgba(0, 229, 255, 0.35);
-        }
-        .card-live:hover {
-            border-color: #00e5ff;
-            box-shadow: 0 18px 40px -12px rgba(0, 229, 255, 0.4);
-        }
-
-        .card-movies {
-            background: linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(239, 68, 68, 0.12) 50%, rgba(11, 17, 33, 0.95) 100%);
-            border: 1.5px solid rgba(245, 158, 11, 0.35);
-        }
-        .card-movies:hover {
-            border-color: #f59e0b;
-            box-shadow: 0 18px 40px -12px rgba(245, 158, 11, 0.4);
-        }
-
-        .card-series {
-            background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(236, 72, 153, 0.12) 50%, rgba(11, 17, 33, 0.95) 100%);
-            border: 1.5px solid rgba(168, 85, 247, 0.35);
-        }
-        .card-series:hover {
-            border-color: #a855f7;
-            box-shadow: 0 18px 40px -12px rgba(168, 85, 247, 0.4);
-        }
-
-        /* Custom Scrollbars */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(6, 9, 19, 0.9);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(148, 163, 184, 0.28);
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(0, 229, 255, 0.65);
-        }
-
-        /* Ambient Background */
-        .ambient-bg {
-            background-image: 
-                radial-gradient(circle at 12% 18%, rgba(0, 229, 255, 0.1) 0%, transparent 42%),
-                radial-gradient(circle at 88% 25%, rgba(16, 185, 129, 0.09) 0%, transparent 42%),
-                radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.07) 0%, transparent 45%);
-        }
-
-        @keyframes pulseGlow {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.35; }
-        }
-        .live-dot {
-            animation: pulseGlow 1.6s infinite ease-in-out;
-        }
-    </style>
+      }
+    }
+  </script>
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 15% 0%, rgba(70, 19, 37, 0.42) 0%, transparent 45%),
+        radial-gradient(ellipse at 50% -15%, #183451 0%, #07111f 62%);
+      color-scheme: dark;
+    }
+    .glass-surface {
+      background: linear-gradient(145deg, rgba(20, 36, 58, 0.88) 0%, rgba(13, 25, 41, 0.92) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+    }
+    .emerald-glow {
+      box-shadow: 0 8px 30px rgba(57, 214, 163, 0.28);
+    }
+    .gold-border {
+      border-color: rgba(231, 194, 104, 0.24);
+    }
+    .btn-hover {
+      transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn-hover:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .btn-hover:active {
+      transform: translateY(0);
+    }
+  </style>
 </head>
-<body class="ambient-bg min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-navy-950">
+<body class="min-h-screen bg-navy-950 text-slate-100 font-sans antialiased py-7 px-4 sm:py-10">
 
-    <!-- Toast Notifications -->
-    <div id="toast-container" class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 pointer-events-none w-11/12 max-w-md"></div>
-
-    <!-- Clean Loading Spinner Overlay -->
-    <div id="global-loader" class="hidden fixed inset-0 z-[90] bg-navy-950/85 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
-        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-cyan-500 to-emerald-500 p-0.5 mb-4">
-            <div class="w-full h-full bg-navy-950 rounded-[14px] flex items-center justify-center">
-                <i class="fa-solid fa-circle-notch fa-spin text-2xl text-cyan-400"></i>
-            </div>
-        </div>
-        <h3 id="loader-title" class="text-lg font-black text-white mb-1">جاري تحميل الاشتراك...</h3>
-        <p id="loader-sub" class="text-xs sm:text-sm text-slate-400 max-w-md">يتم الآن تجهيز القنوات والأفلام والمسلسلات</p>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- TOP HEADER BAR                                                        -->
-    <!-- ===================================================================== -->
-    <header class="glass-panel sticky top-0 z-30 px-4 sm:px-8 py-3 flex items-center justify-between border-b border-white/10">
-        <!-- Brand Logo & Back Button -->
-        <div class="flex items-center gap-3 sm:gap-4">
-            <button id="btn-back-home" onclick="navigateTo('home')" class="hidden items-center justify-center w-10 h-10 rounded-xl bg-white/5 hover:bg-cyan-500/20 border border-white/10 text-cyan-400 transition cursor-pointer" title="الرئيسية">
-                <i class="fa-solid fa-arrow-right text-lg"></i>
-            </button>
-
-            <div onclick="navigateTo('home')" class="flex items-center gap-3 cursor-pointer group">
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-400 via-emerald-500 to-amber-500 p-0.5 shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition">
-                    <div class="w-full h-full bg-navy-950 rounded-[14px] flex items-center justify-center">
-                        <i class="fa-solid fa-tv text-transparent bg-clip-text bg-gradient-to-tr from-cyan-400 to-emerald-400 text-xl"></i>
-                    </div>
-                </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <h1 class="text-base sm:text-xl font-black tracking-wide bg-gradient-to-l from-white via-cyan-100 to-emerald-300 bg-clip-text text-transparent">
-                            SMARTERS PRO
-                        </h1>
-                        <span id="connection-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30">
-                            وضع التجربة
-                        </span>
-                    </div>
-                    <p id="active-playlist-label" class="text-xs text-slate-400 truncate max-w-[160px] sm:max-w-xs">
-                        أضف اشتراكك لبدء المشاهدة
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Center Clock & Date -->
-        <div class="hidden lg:flex flex-col items-center justify-center bg-navy-950/70 px-5 py-1.5 rounded-2xl border border-white/5">
-            <span id="live-clock" class="text-base font-bold text-white tracking-wider font-mono">00:00:00</span>
-            <span id="live-date" class="text-[11px] text-cyan-400">...</span>
-        </div>
-
-        <!-- Right Action Controls -->
-        <div class="flex items-center gap-2 sm:gap-2.5">
-            <!-- Subscription Button -->
-            <button onclick="openModal('login-modal')" class="flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl bg-gradient-to-l from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-navy-950 text-xs sm:text-sm font-black shadow-lg shadow-cyan-500/20 transition cursor-pointer">
-                <i class="fa-solid fa-key"></i>
-                <span>الاشتراك</span>
-            </button>
-
-            <!-- Global Search -->
-            <button onclick="openGlobalSearch()" class="w-10 h-10 rounded-xl glass-panel hover:bg-white/10 flex items-center justify-center text-slate-300 hover:text-cyan-400 transition cursor-pointer" title="بحث">
-                <i class="fa-solid fa-magnifying-glass"></i>
-            </button>
-
-            <!-- Refresh Subscription Data -->
-            <button onclick="refreshActiveSubscription()" class="w-10 h-10 rounded-xl glass-panel hover:bg-white/10 flex items-center justify-center text-slate-300 hover:text-cyan-400 transition cursor-pointer" title="تحديث القنوات">
-                <i class="fa-solid fa-rotate"></i>
-            </button>
-
-            <!-- Account Info Button -->
-            <button onclick="openModal('account-modal')" class="w-10 h-10 rounded-xl glass-panel hover:bg-white/10 flex items-center justify-center text-slate-300 hover:text-emerald-400 transition cursor-pointer" title="معلومات الحساب">
-                <i class="fa-solid fa-user-check"></i>
-            </button>
-        </div>
+  <main class="w-full max-w-[900px] mx-auto">
+    <!-- الترويسة -->
+    <header class="text-center mb-6 sm:mb-8 relative">
+      <div class="flex justify-end mb-2">
+        <button id="toggleAdminBtn" type="button" class="btn-hover inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800/90 hover:bg-navy-750 text-slate-200 border gold-border text-xs font-bold cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-goldAccent">
+          <span class="w-2 h-2 rounded-full bg-goldAccent"></span>
+          <span>لوحة الأدمن</span>
+        </button>
+      </div>
+      <div class="w-14 h-14 mx-auto mb-3.5 rounded-2xl bg-gradient-to-br from-emeraldAccent to-emeraldAccent-dark text-emeraldAccent-ink grid place-items-center text-2xl font-black emerald-glow select-none ring-1 ring-goldAccent/40" aria-hidden="true">
+        ▶
+      </div>
+      <!-- 1. العنوان الرئيسي -->
+      <h1 id="displayMainTitle" class="text-2xl sm:text-4xl font-black tracking-tight text-white">
+        مشغل البث المباشر
+      </h1>
+      <!-- 2. الوصف الفرعي تحت العنوان -->
+      <p id="displaySubTitle" class="mt-2 text-sm sm:text-base text-slate-300/85">
+        اضغط على زر التشغيل أدناه لبدء مشاهدة البث المباشر بجودة عالية
+      </p>
     </header>
 
-    <!-- ===================================================================== -->
-    <!-- VIEW 1: MAIN SMARTERS DASHBOARD (HOME)                                -->
-    <!-- ===================================================================== -->
-    <main id="view-home" class="flex-1 flex flex-col justify-center max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-8 gap-6">
-        
-        <!-- Subscription Status Bar -->
-        <div class="glass-panel rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4 border border-white/10">
-            <div class="flex items-center gap-3.5 w-full sm:w-auto">
-                <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
-                    <i class="fa-solid fa-shield-halved text-lg"></i>
-                </div>
-                <div>
-                    <h2 id="home-account-title" class="text-sm sm:text-base font-extrabold text-white">حساب تجريبي</h2>
-                    <p id="home-account-expiry" class="text-xs text-slate-400">حالة الاشتراك: نشط • ينتهي: غير محدود</p>
-                </div>
-            </div>
-            <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
-                <button onclick="openModal('login-modal')" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-xs font-extrabold transition cursor-pointer">
-                    <i class="fa-solid fa-plus me-1.5"></i>إضافة / تغيير الاشتراك
-                </button>
-            </div>
-        </div>
-
-        <!-- Three Signature Interactive Cards (Live TV, Movies, Series) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 my-auto">
-            
-            <!-- Card 1: Live TV -->
-            <div onclick="navigateTo('live')" class="glass-card card-live rounded-3xl p-7 sm:p-8 flex flex-col items-center justify-between text-center cursor-pointer relative overflow-hidden group min-h-[260px] sm:min-h-[320px]">
-                <div class="absolute -top-12 -left-12 w-36 h-36 bg-cyan-400/20 rounded-full blur-2xl group-hover:bg-cyan-400/30 transition"></div>
-                
-                <div class="w-full flex justify-between items-center text-xs font-bold">
-                    <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-cyan-400 live-dot"></span> مباشر
-                    </span>
-                    <span id="live-count-badge" class="text-slate-200 bg-white/10 px-3 py-1 rounded-full font-extrabold">0 قناة</span>
-                </div>
-
-                <div class="my-5 relative">
-                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-br from-cyan-400 to-emerald-500 p-0.5 shadow-2xl shadow-cyan-500/30 group-hover:scale-110 transition duration-300">
-                        <div class="w-full h-full bg-navy-900/90 rounded-[22px] flex items-center justify-center">
-                            <i class="fa-solid fa-satellite-dish text-4xl sm:text-5xl text-cyan-400"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <h3 class="text-2xl sm:text-3xl font-black text-white mb-1 group-hover:text-cyan-300 transition">البث المباشر</h3>
-                    <p class="text-xs sm:text-sm text-slate-400">القنوات التلفزيونية المباشرة ودليل البرامج EPG</p>
-                </div>
-            </div>
-
-            <!-- Card 2: Movies (VOD) -->
-            <div onclick="navigateTo('movies')" class="glass-card card-movies rounded-3xl p-7 sm:p-8 flex flex-col items-center justify-between text-center cursor-pointer relative overflow-hidden group min-h-[260px] sm:min-h-[320px]">
-                <div class="absolute -top-12 -left-12 w-36 h-36 bg-amber-500/20 rounded-full blur-2xl group-hover:bg-amber-500/30 transition"></div>
-                
-                <div class="w-full flex justify-between items-center text-xs font-bold">
-                    <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                        <i class="fa-solid fa-film me-1"></i> VOD
-                    </span>
-                    <span id="movies-count-badge" class="text-slate-200 bg-white/10 px-3 py-1 rounded-full font-extrabold">0 فيلم</span>
-                </div>
-
-                <div class="my-5 relative">
-                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-br from-amber-400 to-red-500 p-0.5 shadow-2xl shadow-amber-500/30 group-hover:scale-110 transition duration-300">
-                        <div class="w-full h-full bg-navy-900/90 rounded-[22px] flex items-center justify-center">
-                            <i class="fa-solid fa-film text-4xl sm:text-5xl text-amber-400"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <h3 class="text-2xl sm:text-3xl font-black text-white mb-1 group-hover:text-amber-300 transition">الأفلام</h3>
-                    <p class="text-xs sm:text-sm text-slate-400">مكتبة الأفلام الكاملة المصنفة حسب الباقات</p>
-                </div>
-            </div>
-
-            <!-- Card 3: Series -->
-            <div onclick="navigateTo('series')" class="glass-card card-series rounded-3xl p-7 sm:p-8 flex flex-col items-center justify-between text-center cursor-pointer relative overflow-hidden group min-h-[260px] sm:min-h-[320px]">
-                <div class="absolute -top-12 -left-12 w-36 h-36 bg-purple-500/20 rounded-full blur-2xl group-hover:bg-purple-400/30 transition"></div>
-                
-                <div class="w-full flex justify-between items-center text-xs font-bold">
-                    <span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">
-                        <i class="fa-solid fa-layer-group me-1"></i> مواسم وحلقات
-                    </span>
-                    <span id="series-count-badge" class="text-slate-200 bg-white/10 px-3 py-1 rounded-full font-extrabold">0 مسلسل</span>
-                </div>
-
-                <div class="my-5 relative">
-                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-br from-purple-400 to-pink-500 p-0.5 shadow-2xl shadow-purple-500/30 group-hover:scale-110 transition duration-300">
-                        <div class="w-full h-full bg-navy-900/90 rounded-[22px] flex items-center justify-center">
-                            <i class="fa-solid fa-clapperboard text-4xl sm:text-5xl text-purple-400"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <div>
-                    <h3 class="text-2xl sm:text-3xl font-black text-white mb-1 group-hover:text-purple-300 transition">المسلسلات</h3>
-                    <p class="text-xs sm:text-sm text-slate-400">جميع المواسم والحلقات المتوفرة في اشتراكك</p>
-                </div>
-            </div>
-
-        </div>
-
-        <!-- Bottom Quick-Access Bar -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-            <button onclick="navigateTo('multiscreen')" class="glass-panel hover:bg-white/10 rounded-2xl p-4 flex items-center justify-center gap-3 border border-white/10 hover:border-emerald-400/50 transition cursor-pointer group">
-                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center group-hover:scale-110 transition">
-                    <i class="fa-solid fa-table-cells-large text-lg"></i>
-                </div>
-                <div class="text-right">
-                    <span class="block text-sm font-bold text-white">Multi-Screen</span>
-                    <span class="block text-[11px] text-slate-400">4 شاشات معاً</span>
-                </div>
-            </button>
-
-            <button onclick="openFavoritesDirect()" class="glass-panel hover:bg-white/10 rounded-2xl p-4 flex items-center justify-center gap-3 border border-white/10 hover:border-amber-400/50 transition cursor-pointer group">
-                <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center group-hover:scale-110 transition">
-                    <i class="fa-solid fa-star text-lg"></i>
-                </div>
-                <div class="text-right">
-                    <span class="block text-sm font-bold text-white">المفضلة</span>
-                    <span id="fav-count-label" class="block text-[11px] text-slate-400">0 محفوظة</span>
-                </div>
-            </button>
-
-            <button onclick="openModal('account-modal')" class="glass-panel hover:bg-white/10 rounded-2xl p-4 flex items-center justify-center gap-3 border border-white/10 hover:border-cyan-400/50 transition cursor-pointer group">
-                <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center group-hover:scale-110 transition">
-                    <i class="fa-solid fa-id-card text-lg"></i>
-                </div>
-                <div class="text-right">
-                    <span class="block text-sm font-bold text-white">معلومات الحساب</span>
-                    <span id="home-expiry-short" class="block text-[11px] text-slate-400">حالة الاشتراك</span>
-                </div>
-            </button>
-
-            <button onclick="openModal('login-modal'); switchLoginTab('saved')" class="glass-panel hover:bg-white/10 rounded-2xl p-4 flex items-center justify-center gap-3 border border-white/10 hover:border-purple-400/50 transition cursor-pointer group">
-                <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center group-hover:scale-110 transition">
-                    <i class="fa-solid fa-users-gear text-lg"></i>
-                </div>
-                <div class="text-right">
-                    <span class="block text-sm font-bold text-white">الحسابات المحفوظة</span>
-                    <span id="saved-accounts-count" class="block text-[11px] text-slate-400">0 حسابات</span>
-                </div>
-            </button>
-        </div>
-    </main>
-
-    <!-- ===================================================================== -->
-    <!-- VIEW 2: LIVE TV PLAYER VIEW (3-COLUMN CLASSIC SMARTERS LAYOUT)        -->
-    <!-- ===================================================================== -->
-    <section id="view-live" class="hidden flex-1 max-w-[1650px] w-full mx-auto p-3 sm:p-5 gap-4 flex-col lg:flex-row">
-        
-        <!-- COLUMN 1 (RIGHT IN RTL): LIVE CATEGORIES -->
-        <aside class="glass-panel rounded-2xl w-full lg:w-64 xl:w-72 flex flex-col shrink-0 overflow-hidden border border-white/10 max-h-[280px] lg:max-h-[calc(100vh-105px)]">
-            <div class="p-3.5 border-b border-white/10 bg-navy-950/60">
-                <h3 class="text-sm font-extrabold text-cyan-400 mb-2 flex items-center justify-between">
-                    <span><i class="fa-solid fa-folder-open me-2"></i>الباقات</span>
-                    <span id="total-cats-count" class="text-xs bg-white/10 px-2 py-0.5 rounded-full text-slate-300">0</span>
-                </h3>
-                <div class="relative">
-                    <input id="category-search" type="text" oninput="renderCategories()" placeholder="ابحث عن باقة..." 
-                        class="w-full bg-navy-900 border border-white/10 focus:border-cyan-400 rounded-xl pe-9 ps-3 py-2 text-xs text-white placeholder-slate-500 outline-none">
-                    <i class="fa-solid fa-magnifying-glass absolute right-3 top-2.5 text-slate-500 text-xs"></i>
-                </div>
-            </div>
-            <div id="categories-list" class="flex-1 overflow-y-auto p-2 space-y-1"></div>
-        </aside>
-
-        <!-- COLUMN 2 (MIDDLE): CHANNELS LIST -->
-        <div class="glass-panel rounded-2xl w-full lg:w-80 xl:w-96 flex flex-col shrink-0 overflow-hidden border border-white/10 max-h-[360px] lg:max-h-[calc(100vh-105px)]">
-            <div class="p-3.5 border-b border-white/10 bg-navy-950/60">
-                <div class="flex items-center justify-between mb-2">
-                    <h3 id="current-category-title" class="text-sm font-extrabold text-white truncate">جميع القنوات</h3>
-                    <span id="filtered-channels-count" class="text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-0.5 rounded-full font-bold">0</span>
-                </div>
-                <div class="relative">
-                    <input id="channel-search" type="text" oninput="renderChannels()" placeholder="ابحث عن قناة..." 
-                        class="w-full bg-navy-900 border border-white/10 focus:border-emerald-400 rounded-xl pe-9 ps-3 py-2 text-xs text-white placeholder-slate-500 outline-none">
-                    <i class="fa-solid fa-magnifying-glass absolute right-3 top-2.5 text-slate-500 text-xs"></i>
-                </div>
-            </div>
-            <div id="channels-list" class="flex-1 overflow-y-auto p-2 space-y-1.5"></div>
-        </div>
-
-        <!-- COLUMN 3 (LEFT IN RTL): VIDEO PLAYER & LIVE EPG -->
-        <div class="flex-1 flex flex-col gap-4 min-w-0">
-            
-            <!-- Video Player Container -->
-            <div id="player-wrapper" class="glass-panel rounded-2xl overflow-hidden border border-white/15 bg-black relative flex flex-col shadow-2xl">
-                <!-- Player Header -->
-                <div class="bg-gradient-to-b from-black/95 to-transparent px-4 py-3 flex items-center justify-between z-10">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <span class="px-2.5 py-1 rounded-lg bg-red-600 text-white text-[11px] font-black tracking-wider flex items-center gap-1.5 shrink-0">
-                            <span class="w-2 h-2 rounded-full bg-white live-dot"></span> LIVE
-                        </span>
-                        <h2 id="player-channel-name" class="text-sm sm:text-base font-extrabold text-white truncate">اختر قناة من القائمة لبدء المشاهدة</h2>
-                    </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <button onclick="togglePiP()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-emerald-500 hover:text-navy-950 text-white flex items-center justify-center transition cursor-pointer" title="صورة داخل صورة">
-                            <i class="fa-solid fa-clone"></i>
-                        </button>
-                        <button onclick="togglePlayerFullscreen()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-cyan-400 hover:text-navy-950 text-white flex items-center justify-center transition cursor-pointer" title="ملء الشاشة">
-                            <i class="fa-solid fa-expand"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- HTML5 Video Element -->
-                <div class="relative aspect-video w-full bg-navy-950 flex items-center justify-center">
-                    <video id="hls-video" class="w-full h-full object-contain bg-black" controls playsinline></video>
-                    
-                    <!-- Clean Minimal Loading Spinner Only -->
-                    <div id="player-status-overlay" class="hidden absolute inset-0 bg-navy-950/75 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center z-20 pointer-events-none">
-                        <i class="fa-solid fa-circle-notch fa-spin text-4xl text-cyan-400"></i>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Real-Time EPG (Electronic Program Guide) -->
-            <div class="glass-panel rounded-2xl p-4 border border-white/10 flex-1 flex flex-col justify-between">
-                <div class="flex items-center justify-between border-b border-white/10 pb-2.5 mb-3">
-                    <div class="flex items-center gap-2">
-                        <i class="fa-solid fa-calendar-check text-amber-400"></i>
-                        <h4 class="text-sm font-extrabold text-white">دليل البرامج (EPG)</h4>
-                    </div>
-                    <span id="epg-source-badge" class="text-[11px] text-slate-400 bg-white/5 px-2.5 py-0.5 rounded-full">مباشر</span>
-                </div>
-
-                <div class="space-y-2.5">
-                    <!-- Now Playing Program -->
-                    <div class="bg-navy-950/75 rounded-xl p-3.5 border border-emerald-500/30">
-                        <div class="flex items-center justify-between text-xs mb-1">
-                            <span class="text-emerald-400 font-bold flex items-center gap-1.5">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span> يعرض الآن
-                            </span>
-                            <span id="epg-now-time" class="font-mono text-slate-400">مباشر</span>
-                        </div>
-                        <p id="epg-now-title" class="text-sm font-extrabold text-white mb-1">بث مباشر متواصل</p>
-                        <p id="epg-now-desc" class="text-xs text-slate-400 line-clamp-2 mb-2">البث المباشر للقناة المختارة</p>
-                        <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-                            <div id="epg-progress-bar" class="h-full bg-gradient-to-l from-emerald-400 to-cyan-400 w-1/2 rounded-full transition-all duration-500"></div>
-                        </div>
-                    </div>
-
-                    <!-- Next Program -->
-                    <div class="bg-navy-950/45 rounded-xl p-3 border border-white/5 flex items-center justify-between gap-3">
-                        <div class="min-w-0">
-                            <span class="text-[11px] text-amber-400 font-bold block">البرنامج التالي</span>
-                            <p id="epg-next-title" class="text-xs sm:text-sm font-bold text-slate-200 truncate">الفقرة التالية حسب جدول القناة</p>
-                        </div>
-                        <span id="epg-next-time" class="font-mono text-xs text-slate-400 bg-white/5 px-2.5 py-1 rounded-lg shrink-0">لاحقاً</span>
-                    </div>
-                </div>
-            </div>
-
-        </div>
+    <!-- مربع الأزرار الإضافية -->
+    <section class="glass-surface border border-white/10 rounded-[22px] p-4 sm:p-6 mb-5" aria-label="روابط البث الإضافية">
+      <h2 class="text-lg font-extrabold text-goldAccent mb-4">قنوات البث</h2>
+      <div id="customButtons" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- VIEW 3: MOVIES & SERIES VIEW (WITH CATEGORY SIDEBAR + POSTERS)        -->
-    <!-- ===================================================================== -->
-    <section id="view-vod" class="hidden flex-1 max-w-[1650px] w-full mx-auto p-3 sm:p-5 gap-4 flex-col lg:flex-row">
+    <!-- بطاقة المشغل الرئيسية (نظيفة وخالية من أي ذكر لـ VLC أو رابط البث) -->
+    <section class="glass-surface border border-white/10 rounded-[22px] overflow-hidden" aria-label="مشغل البث">
+      
+      <!-- شاشة الفيديو بنسبة 16:9 -->
+      <div class="relative bg-black aspect-video w-full overflow-hidden">
+        <video id="video" playsinline preload="none" class="w-full h-full block bg-black" aria-label="فيديو البث المباشر"></video>
         
-        <!-- VOD Category Sidebar -->
-        <aside class="glass-panel rounded-2xl w-full lg:w-64 xl:w-72 flex flex-col shrink-0 overflow-hidden border border-white/10 max-h-[260px] lg:max-h-[calc(100vh-105px)]">
-            <div class="p-3.5 border-b border-white/10 bg-navy-950/60">
-                <h3 id="vod-cat-header" class="text-sm font-extrabold text-amber-400 mb-2 flex items-center justify-between">
-                    <span><i class="fa-solid fa-tags me-2"></i>التصنيفات</span>
-                    <span id="vod-cats-count" class="text-xs bg-white/10 px-2 py-0.5 rounded-full text-slate-300">0</span>
-                </h3>
-                <input id="vod-cat-search" type="text" oninput="renderVodCategories()" placeholder="ابحث في التصنيفات..." 
-                    class="w-full bg-navy-900 border border-white/10 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white outline-none">
-            </div>
-            <div id="vod-categories-list" class="flex-1 overflow-y-auto p-2 space-y-1"></div>
-        </aside>
-
-        <!-- VOD Main Grid Area -->
-        <div class="flex-1 flex flex-col gap-4 min-w-0">
-            <!-- Header & Search -->
-            <div class="glass-panel rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3 border border-white/10">
-                <div class="flex items-center gap-3 w-full sm:w-auto">
-                    <div id="vod-header-icon" class="w-11 h-11 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl shrink-0">
-                        <i class="fa-solid fa-film"></i>
-                    </div>
-                    <div>
-                        <h2 id="vod-page-title" class="text-lg font-black text-white">مكتبة الأفلام</h2>
-                        <p id="vod-page-subtitle" class="text-xs text-slate-400">اختر أي عمل لعرض التفاصيل والتشغيل المباشر</p>
-                    </div>
-                </div>
-                <div class="relative w-full sm:w-72">
-                    <input id="vod-search-input" type="text" oninput="renderVodGrid()" placeholder="ابحث بالاسم..." 
-                        class="w-full bg-navy-950 border border-white/15 focus:border-amber-400 rounded-xl pe-9 ps-3 py-2.5 text-xs text-white outline-none">
-                    <i class="fa-solid fa-magnifying-glass absolute right-3 top-3 text-slate-500 text-xs"></i>
-                </div>
-            </div>
-
-            <!-- Posters Grid -->
-            <div id="vod-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4 overflow-y-auto pb-6"></div>
+        <!-- طبقة التراكب التوضيحية في منتصف الشاشة -->
+        <div id="overlay" class="absolute inset-0 grid place-items-center p-5 text-center pointer-events-none bg-gradient-to-b from-burgundy-900/20 via-black/30 to-black/65">
+          <div class="max-w-lg px-5 py-4 sm:px-7 sm:py-5 rounded-2xl bg-navy-950/80 border gold-border backdrop-blur-md shadow-2xl">
+            <!-- 3. عنوان شاشة العرض في المنتصف -->
+            <strong id="displayScreenTitle" class="block text-base sm:text-lg font-extrabold text-goldAccent mb-1.5">
+              البث المباشر جاهز للتشغيل
+            </strong>
+            <!-- 4. النص الفرعي في وسط شاشة العرض -->
+            <span id="displayScreenSubtitle" class="block text-xs sm:text-sm text-slate-200 leading-relaxed">
+              اضغط على زر «تشغيل البث» بالأسفل لبدء المشاهدة المباشرة فورًا
+            </span>
+          </div>
         </div>
+      </div>
+
+      <!-- قسم الأزرار الرئيسية -->
+      <div class="p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+          <!-- 5. نص زر التشغيل الرئيسي -->
+          <button id="playButton" type="button" class="btn-hover w-full sm:w-auto min-h-[50px] px-8 py-3.5 rounded-xl bg-gradient-to-l from-emeraldAccent to-emeraldAccent-dark text-emeraldAccent-ink font-extrabold text-base cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 shadow-lg shadow-emeraldAccent/20">
+            تشغيل البث
+          </button>
+        </div>
+
+        <!-- 6. النص التوضيحي تحت الزر -->
+        <p id="status" role="status" aria-live="polite" class="min-h-[24px] mt-4 text-xs sm:text-sm text-slate-300/90 font-medium">
+          اضغط على الزر أعلاه لبدء تشغيل البث المباشر تلقائيًا.
+        </p>
+      </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- VIEW 4: MULTI-SCREEN VIEW (4 CHANNELS AT ONCE)                        -->
-    <!-- ===================================================================== -->
-    <section id="view-multiscreen" class="hidden flex-1 max-w-[1650px] w-full mx-auto p-4 sm:p-6 flex-col gap-4">
-        <div class="glass-panel rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 border border-white/10">
-            <div class="flex items-center gap-3">
-                <i class="fa-solid fa-table-cells-large text-emerald-400 text-xl"></i>
-                <div>
-                    <h2 class="text-base sm:text-lg font-extrabold text-white">وضع Multi-Screen</h2>
-                    <p class="text-xs text-slate-400">مشاهدة 4 قنوات في وقت واحد</p>
-                </div>
-            </div>
-            <button onclick="navigateTo('live')" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition cursor-pointer">
-                العودة للشاشة الواحدة
-            </button>
+    <!-- لوحة الأدمن المستقلة (مخفية افتراضيًا عن الزوار) -->
+    <section id="adminPanel" hidden class="mt-6 glass-surface border gold-border rounded-[22px] p-5 sm:p-6 transition-all" aria-label="لوحة الأدمن">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-5 border-b border-white/10">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-goldAccent animate-pulse"></span>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">لوحة الأدمن — التحكم بالرابط والنصوص</h2>
+        </div>
+        <button id="closeAdminBtn" type="button" class="px-3.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 text-xs font-bold cursor-pointer">
+          إغلاق اللوحة
+        </button>
+      </div>
+
+      <!-- قسم رابط البث -->
+      <div class="mb-6 pb-5 border-b border-white/10">
+        <label for="adminStreamUrl" class="block mb-2 text-xs sm:text-sm font-bold text-goldAccent">
+          رابط البث المباشر (HLS / M3U8)
+        </label>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input 
+            id="adminStreamUrl" 
+            type="url" 
+            inputmode="url" 
+            autocomplete="off" 
+            spellcheck="false"
+            dir="ltr"
+            placeholder="https://example.com/live/stream.m3u8"
+            class="w-full min-w-0 flex-1 px-3.5 py-3 rounded-xl bg-[#081321] border border-white/10 text-slate-100 text-left text-xs sm:text-sm font-mono outline-none transition focus:border-emeraldAccent focus:ring-2 focus:ring-emeraldAccent/20"
+          >
+          <button id="copyAdminUrlBtn" type="button" class="btn-hover min-h-[46px] px-4 py-2.5 rounded-xl bg-navy-750 text-slate-100 border border-white/10 font-bold text-xs sm:text-sm cursor-pointer">
+            نسخ الرابط
+          </button>
+        </div>
+      </div>
+
+      <!-- إدارة أزرار القنوات -->
+      <div class="mb-6 pb-5 border-b border-white/10">
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <h3 class="text-sm font-extrabold text-emeraldAccent">إدارة أزرار القنوات</h3>
+          <button id="addStreamButton" type="button" class="btn-hover px-4 py-2 rounded-lg bg-emeraldAccent text-emeraldAccent-ink text-xs font-extrabold">إضافة زر</button>
+        </div>
+        <div id="adminStreamButtons" class="space-y-3"></div>
+        <p class="mt-2 text-xs text-slate-400">يمكنك إضافة أو حذف الأزرار وتحديد اسم ورابط لكل زر.</p>
+      </div>
+
+      <!-- قسم تخصيص نصوص الواجهة السبعة -->
+      <div class="space-y-4">
+        <h3 class="text-sm font-extrabold text-emeraldAccent">تخصيص نصوص الواجهة الرئيسية</h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- 1 -->
+          <div>
+            <label for="inputMainTitle" class="block mb-1.5 text-xs font-bold text-slate-200">
+              1. العنوان الرئيسي
+            </label>
+            <input id="inputMainTitle" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-[#081321] border border-white/10 text-slate-100 text-xs sm:text-sm outline-none transition focus:border-goldAccent focus:ring-2 focus:ring-goldAccent/20">
+          </div>
+
+          <!-- 2 -->
+          <div>
+            <label for="inputSubTitle" class="block mb-1.5 text-xs font-bold text-slate-200">
+              2. الوصف الفرعي تحت العنوان
+            </label>
+            <input id="inputSubTitle" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-[#081321] border border-white/10 text-slate-100 text-xs sm:text-sm outline-none transition focus:border-goldAccent focus:ring-2 focus:ring-goldAccent/20">
+          </div>
+
+          <!-- 3 -->
+          <div>
+            <label for="inputScreenTitle" class="block mb-1.5 text-xs font-bold text-slate-200">
+              3. عنوان شاشة العرض في المنتصف
+            </label>
+            <input id="inputScreenTitle" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-[#081321] border border-white/10 text-slate-100 text-xs sm:text-sm outline-none transition focus:border-goldAccent focus:ring-2 focus:ring-goldAccent/20">
+          </div>
+
+          <!-- 4 -->
+          <div>
+            <label for="inputScreenSubtitle" class="block mb-1.5 text-xs font-bold text-slate-200">
+              4. النص الفرعي في وسط شاشة العرض
+            </label>
+            <input id="inputScreenSubtitle" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-[#081321] border border-white/10 text-slate-100 text-xs sm:text-sm outline-none transition focus:border-goldAccent focus:ring-2 focus:ring-goldAccent/20">
+          </div>
+
+          <!-- 5 -->
+          <div>
+            <label for="inputButtonText" class="block mb-1.5 text-xs font-bold text-slate-200">
+              5. نص زر التشغيل الرئيسي
+            </label>
+            <input id="inputButtonText" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-[#081321] border border-white/10 text-slate-100 text-xs sm:text-sm outline-none transition focus:border-goldAccent focus:ring-2 focus:ring-goldAccent/20">
+          </div>
+
+          <!-- 6 -->
+          <div>
+            <label for="inputHelperText" class="block mb-1.5 text-xs font-bold text-slate-200">
+              6. النص التوضيحي تحت الزر
+            </label>
+            <input id="inputHelperText" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-[#081321] border border-white/10 text-slate-100 text-xs sm:text-sm outline-none transition focus:border-goldAccent focus:ring-2 focus:ring-goldAccent/20">
+          </div>
         </div>
 
-        <div id="multiscreen-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1"></div>
+        <!-- 7 -->
+        <div>
+          <label for="inputFooterText" class="block mb-1.5 text-xs font-bold text-slate-200">
+            7. نص التذييل في نهاية التصميم
+          </label>
+          <input id="inputFooterText" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-[#081321] border border-white/10 text-slate-100 text-xs sm:text-sm outline-none transition focus:border-goldAccent focus:ring-2 focus:ring-goldAccent/20">
+        </div>
+      </div>
+
+      <!-- أزرار الحفظ والاستعادة -->
+      <div class="mt-6 flex flex-col sm:flex-row gap-3">
+        <button id="saveAllAdminBtn" type="button" class="btn-hover flex-1 min-h-[48px] px-6 py-3 rounded-xl bg-emeraldAccent text-emeraldAccent-ink font-extrabold text-xs sm:text-sm cursor-pointer shadow-lg shadow-emeraldAccent/15">
+          حفظ الرابط وجميع النصوص
+        </button>
+        <button id="restoreDefaultsBtn" type="button" class="btn-hover sm:w-auto min-h-[48px] px-5 py-3 rounded-xl bg-burgundy-800/90 hover:bg-burgundy-800 text-amber-100 border gold-border font-bold text-xs sm:text-sm cursor-pointer">
+          استعادة النصوص الافتراضية
+        </button>
+      </div>
+
+      <p id="adminStatus" role="status" aria-live="polite" class="min-h-[20px] mt-3.5 text-xs text-emeraldAccent font-semibold"></p>
+
+      <div class="mt-3 p-3.5 rounded-xl border border-goldAccent/25 bg-goldAccent/[0.05] text-amber-200/90 text-xs leading-relaxed">
+        ملاحظة للأدمن: يتم حفظ رابط البث وجميع التعديلات النصية في المتصفح وتنعكس فورًا على شاشة الزوار دون إظهار الرابط لهم.
+      </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- MODAL 1: XTREAM CODES & M3U SUBSCRIPTION MODAL                        -->
-    <!-- ===================================================================== -->
-    <div id="login-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-        <div class="glass-panel bg-navy-900 rounded-3xl max-w-xl w-full border border-white/15 shadow-2xl overflow-hidden my-auto">
-            
-            <!-- Modal Header -->
-            <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-navy-950/70">
-                <div class="flex items-center gap-2.5">
-                    <i class="fa-solid fa-server text-cyan-400 text-lg"></i>
-                    <h3 class="text-base sm:text-lg font-black text-white">إدارة الاشتراك</h3>
-                </div>
-                <button onclick="closeModal('login-modal')" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-red-500/20 text-slate-400 hover:text-red-400 flex items-center justify-center transition cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
+    <!-- 7. نص التذييل في نهاية التصميم -->
+    <footer id="displayFooterText" class="mt-5 text-center text-xs sm:text-sm text-slate-400 px-2 leading-relaxed">
+      مشاهدة ممتعة ومستقرة للبث المباشر على جميع الأجهزة.
+    </footer>
+  </main>
 
-            <!-- Tabs Navigation -->
-            <div class="grid grid-cols-3 gap-1.5 p-2 bg-navy-950 border-b border-white/10 text-xs sm:text-sm font-extrabold">
-                <button id="tab-btn-xtream" onclick="switchLoginTab('xtream')" class="py-2.5 rounded-xl bg-cyan-400 text-navy-950 transition cursor-pointer">
-                    Xtream Codes
-                </button>
-                <button id="tab-btn-m3u" onclick="switchLoginTab('m3u')" class="py-2.5 rounded-xl text-slate-400 hover:text-white transition cursor-pointer">
-                    قائمة M3U
-                </button>
-                <button id="tab-btn-saved" onclick="switchLoginTab('saved')" class="py-2.5 rounded-xl text-slate-400 hover:text-white transition cursor-pointer">
-                    المحفوظة
-                </button>
-            </div>
+  <script>
+    (() => {
+      const URL_STORAGE_KEY = 'live_stream_admin_url_v3';
+      const TEXTS_STORAGE_KEY = 'live_stream_admin_texts_v3';
+      const BUTTONS_STORAGE_KEY = 'live_stream_custom_buttons_v1';
+      const ADMIN_PASSWORD = '2121';
 
-            <!-- TAB 1: XTREAM CODES LOGIN -->
-            <div id="tab-content-xtream" class="p-6 space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-1">اسم القائمة (اختياري)</label>
-                    <input id="xt-name" type="text" placeholder="مثال: اشتراكي" 
-                        class="w-full bg-navy-950 border border-white/15 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-1">رابط السيرفر (Server URL)</label>
-                    <input id="xt-server" type="url" dir="ltr" placeholder="http://example.com:8080" 
-                        class="w-full bg-navy-950 border border-white/15 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1">اسم المستخدم (Username)</label>
-                        <input id="xt-user" type="text" dir="ltr" placeholder="Username" 
-                            class="w-full bg-navy-950 border border-white/15 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1">كلمة المرور (Password)</label>
-                        <input id="xt-pass" type="password" dir="ltr" placeholder="••••••••" 
-                            class="w-full bg-navy-950 border border-white/15 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
-                    </div>
-                </div>
+      const DEFAULT_STREAM_URL = 'http://78.159.122.201/live/play/WkdWYVdWaExlV2hqYkZOVWREQTRjVVZoY1ZwNWVGWjJUa1phYTI5cVdrd3JWRGhaWkdWTFFtMWtORDA9/677026';
 
-                <button onclick="loginWithXtream()" class="w-full py-3.5 rounded-xl bg-gradient-to-l from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-navy-950 font-black text-sm shadow-lg shadow-cyan-500/20 transition cursor-pointer">
-                    <i class="fa-solid fa-plug-circle-check me-2"></i>تسجيل الدخول
-                </button>
-            </div>
+      const DEFAULT_TEXTS = {
+        mainTitle: 'مشغل البث المباشر',
+        subTitle: 'اضغط على زر التشغيل أدناه لبدء مشاهدة البث المباشر بجودة عالية',
+        screenTitle: 'البث المباشر جاهز للتشغيل',
+        screenSubtitle: 'اضغط على زر «تشغيل البث» بالأسفل لبدء المشاهدة المباشرة فورًا',
+        buttonText: 'تشغيل البث',
+        helperText: 'اضغط على الزر أعلاه لبدء تشغيل البث المباشر تلقائيًا.',
+        footerText: 'مشاهدة ممتعة ومستقرة للبث المباشر على جميع الأجهزة.'
+      };
 
-            <!-- TAB 2: M3U URL OR FILE UPLOAD -->
-            <div id="tab-content-m3u" class="hidden p-6 space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-1">اسم القائمة</label>
-                    <input id="m3u-name-input" type="text" placeholder="مثال: قنواتي" 
-                        class="w-full bg-navy-950 border border-white/15 focus:border-emerald-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
-                </div>
+      // عناصر العرض في الواجهة
+      const displayMainTitle = document.getElementById('displayMainTitle');
+      const displaySubTitle = document.getElementById('displaySubTitle');
+      const displayScreenTitle = document.getElementById('displayScreenTitle');
+      const displayScreenSubtitle = document.getElementById('displayScreenSubtitle');
+      const playButton = document.getElementById('playButton');
+      const status = document.getElementById('status');
+      const displayFooterText = document.getElementById('displayFooterText');
+      const customButtons = document.getElementById('customButtons');
+      const adminStreamButtons = document.getElementById('adminStreamButtons');
+      const addStreamButton = document.getElementById('addStreamButton');
 
-                <div>
-                    <label class="block text-xs font-bold text-slate-300 mb-1">رابط M3U</label>
-                    <input id="m3u-url-input" type="url" dir="ltr" placeholder="http://example.com/get.php?username=..." 
-                        class="w-full bg-navy-950 border border-white/15 focus:border-emerald-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
-                </div>
+      // عناصر لوحة الأدمن
+      const adminPanel = document.getElementById('adminPanel');
+      const toggleAdminBtn = document.getElementById('toggleAdminBtn');
+      const closeAdminBtn = document.getElementById('closeAdminBtn');
+      const adminStreamUrl = document.getElementById('adminStreamUrl');
+      const copyAdminUrlBtn = document.getElementById('copyAdminUrlBtn');
+      const saveAllAdminBtn = document.getElementById('saveAllAdminBtn');
+      const restoreDefaultsBtn = document.getElementById('restoreDefaultsBtn');
+      const adminStatus = document.getElementById('adminStatus');
 
-                <button onclick="loginWithM3uUrl()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-black text-sm shadow-lg transition cursor-pointer">
-                    <i class="fa-solid fa-play me-2"></i>تحميل الرابط
-                </button>
+      const inputMainTitle = document.getElementById('inputMainTitle');
+      const inputSubTitle = document.getElementById('inputSubTitle');
+      const inputScreenTitle = document.getElementById('inputScreenTitle');
+      const inputScreenSubtitle = document.getElementById('inputScreenSubtitle');
+      const inputButtonText = document.getElementById('inputButtonText');
+      const inputHelperText = document.getElementById('inputHelperText');
+      const inputFooterText = document.getElementById('inputFooterText');
 
-                <div class="relative flex py-0.5 items-center">
-                    <div class="flex-grow border-t border-white/10"></div>
-                    <span class="flex-shrink mx-3 text-[11px] text-slate-500">أو</span>
-                    <div class="flex-grow border-t border-white/10"></div>
-                </div>
+      /**
+       * جلب رابط البث المحفوظ في التخزين المحلي
+       */
+      function loadSavedUrl() {
+        try {
+          const saved = localStorage.getItem(URL_STORAGE_KEY);
+          return saved && saved.trim() ? saved.trim() : DEFAULT_STREAM_URL;
+        } catch {
+          return DEFAULT_STREAM_URL;
+        }
+      }
 
-                <label class="w-full py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-center block text-xs font-extrabold text-emerald-300 cursor-pointer transition">
-                    <i class="fa-solid fa-folder-open me-2"></i>اختيار ملف M3U من الجهاز
-                    <input type="file" accept=".m3u,.m3u8,.txt" onchange="handleM3uFileUpload(event)" class="hidden">
-                </label>
-            </div>
+      /**
+       * جلب النصوص السبعة المحفوظة أو القيم الافتراضية
+       */
+      function loadSavedTexts() {
+        try {
+          const raw = localStorage.getItem(TEXTS_STORAGE_KEY);
+          if (!raw) return { ...DEFAULT_TEXTS };
+          const parsed = JSON.parse(raw);
+          return {
+            mainTitle: parsed.mainTitle?.trim() || DEFAULT_TEXTS.mainTitle,
+            subTitle: parsed.subTitle?.trim() || DEFAULT_TEXTS.subTitle,
+            screenTitle: parsed.screenTitle?.trim() || DEFAULT_TEXTS.screenTitle,
+            screenSubtitle: parsed.screenSubtitle?.trim() || DEFAULT_TEXTS.screenSubtitle,
+            buttonText: parsed.buttonText?.trim() || DEFAULT_TEXTS.buttonText,
+            helperText: parsed.helperText?.trim() || DEFAULT_TEXTS.helperText,
+            footerText: parsed.footerText?.trim() || DEFAULT_TEXTS.footerText
+          };
+        } catch {
+          return { ...DEFAULT_TEXTS };
+        }
+      }
 
-            <!-- TAB 3: SAVED SUBSCRIPTIONS -->
-            <div id="tab-content-saved" class="hidden p-6 space-y-3 max-h-96 overflow-y-auto">
-                <div id="saved-accounts-list" class="space-y-2.5"></div>
-            </div>
+      /**
+       * تطبيق النصوص على الواجهة الرئيسية وتعبئة حقول لوحة الأدمن
+       */
+      function applyTextsToUI(texts) {
+        displayMainTitle.textContent = texts.mainTitle;
+        document.title = texts.mainTitle;
+        displaySubTitle.textContent = texts.subTitle;
+        displayScreenTitle.textContent = texts.screenTitle;
+        displayScreenSubtitle.textContent = texts.screenSubtitle;
+        playButton.textContent = texts.buttonText;
+        setStatus(texts.helperText, false);
+        displayFooterText.textContent = texts.footerText;
 
-        </div>
-    </div>
+        inputMainTitle.value = texts.mainTitle;
+        inputSubTitle.value = texts.subTitle;
+        inputScreenTitle.value = texts.screenTitle;
+        inputScreenSubtitle.value = texts.screenSubtitle;
+        inputButtonText.value = texts.buttonText;
+        inputHelperText.value = texts.helperText;
+        inputFooterText.value = texts.footerText;
+      }
 
-    <!-- ===================================================================== -->
-    <!-- MODAL 2: VOD (MOVIE / SERIES + EPISODES) DETAILS & PLAYER MODAL       -->
-    <!-- ===================================================================== -->
-    <div id="vod-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-        <div class="glass-panel bg-navy-900 rounded-3xl max-w-3xl w-full border border-white/15 shadow-2xl overflow-hidden my-auto">
-            <div class="relative h-52 sm:h-64 bg-navy-950">
-                <img id="vod-modal-backdrop" src="" alt="Backdrop" class="w-full h-full object-cover opacity-45">
-                <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/60 to-transparent"></div>
-                <button onclick="closeModal('vod-modal')" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-black/70 text-white hover:bg-red-500 flex items-center justify-center transition cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-                <div class="absolute bottom-4 right-6 left-6 flex items-end gap-4">
-                    <img id="vod-modal-poster" src="" alt="Poster" onerror="this.style.display='none'" class="w-24 h-36 rounded-xl object-cover border-2 border-white/20 shadow-xl hidden sm:block">
-                    <div class="min-w-0">
-                        <span id="vod-modal-badge" class="px-2.5 py-0.5 rounded-md bg-amber-500 text-navy-950 text-xs font-black">HD</span>
-                        <h3 id="vod-modal-title" class="text-xl sm:text-2xl font-black text-white mt-1 truncate">عنوان العمل</h3>
-                        <p id="vod-modal-meta" class="text-xs text-slate-300 mt-1">التفاصيل والتقييم</p>
-                    </div>
-                </div>
-            </div>
+      /**
+       * تحديث نص الحالة أسفل زر التشغيل
+       */
+      function setStatus(message, isError = false) {
+        status.textContent = message;
+        if (isError) {
+          status.classList.remove('text-slate-300/90');
+          status.classList.add('text-rose-300');
+        } else {
+          status.classList.remove('text-rose-300');
+          status.classList.add('text-slate-300/90');
+        }
+      }
 
-            <div class="p-6 space-y-4">
-                <p id="vod-modal-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-h-24 overflow-y-auto"></p>
+      /**
+       * تحديث رسالة الحالة داخل لوحة الأدمن
+       */
+      function setAdminStatus(message, isError = false) {
+        adminStatus.textContent = message;
+        if (isError) {
+          adminStatus.classList.remove('text-emeraldAccent');
+          adminStatus.classList.add('text-rose-300');
+        } else {
+          adminStatus.classList.remove('text-rose-300');
+          adminStatus.classList.add('text-emeraldAccent');
+        }
+      }
 
-                <!-- Movie Play Action -->
-                <div id="vod-movie-actions" class="flex flex-wrap gap-3">
-                    <button id="vod-modal-play-btn" class="flex-1 py-3.5 px-6 rounded-xl bg-gradient-to-l from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-navy-950 font-black text-sm flex items-center justify-center gap-2 shadow-lg transition cursor-pointer">
-                        <i class="fa-solid fa-play"></i>
-                        <span>مشاهدة الآن</span>
-                    </button>
-                </div>
+      /**
+       * التحقق من صلاحية رابط البث
+       */
+      function validateUrl(rawValue) {
+        const value = (rawValue || '').trim();
+        try {
+          const url = new URL(value);
+          if (!['http:', 'https:'].includes(url.protocol)) {
+            throw new Error('Invalid protocol');
+          }
+          return url.href;
+        } catch {
+          return null;
+        }
+      }
 
-                <!-- Series Seasons & Episodes Selector -->
-                <div id="vod-series-container" class="hidden space-y-3 border-t border-white/10 pt-4">
-                    <div class="flex items-center justify-between">
-                        <h4 class="text-sm font-extrabold text-purple-300">
-                            <i class="fa-solid fa-list-ol me-1.5"></i>المواسم والحلقات
-                        </h4>
-                        <div id="series-seasons-tabs" class="flex items-center gap-1.5 overflow-x-auto"></div>
-                    </div>
-                    <div id="series-episodes-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1"></div>
-                </div>
-            </div>
-        </div>
-    </div>
+      /**
+       * فتح رابط البث في تبويب جديد بالمتصفح
+       */
+      function launchSilentVlcStream() {
+        const currentStored = loadSavedUrl();
+        const url = validateUrl(currentStored);
 
-    <!-- ===================================================================== -->
-    <!-- MODAL 3: ACCOUNT INFO & EXPIRATION DETAILS MODAL                      -->
-    <!-- ===================================================================== -->
-    <div id="account-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-        <div class="glass-panel bg-navy-900 rounded-3xl max-w-md w-full border border-white/15 p-6 space-y-4">
-            <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                <h3 class="text-base font-black text-white flex items-center gap-2">
-                    <i class="fa-solid fa-user-shield text-emerald-400"></i> معلومات الحساب
-                </h3>
-                <button onclick="closeModal('account-modal')" class="text-slate-400 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
-            </div>
-            <div class="space-y-2.5 text-xs sm:text-sm">
-                <div class="flex justify-between p-3 rounded-xl bg-navy-950/80">
-                    <span class="text-slate-400">اسم الحساب:</span>
-                    <span id="acc-username" class="font-bold text-white">حساب تجريبي</span>
-                </div>
-                <div class="flex justify-between p-3 rounded-xl bg-navy-950/80">
-                    <span class="text-slate-400">حالة الاشتراك:</span>
-                    <span id="acc-status" class="font-black text-emerald-400">نشط</span>
-                </div>
-                <div class="flex justify-between p-3 rounded-xl bg-navy-950/80">
-                    <span class="text-slate-400">تاريخ الانتهاء:</span>
-                    <span id="acc-exp-date" class="font-bold text-amber-400">غير محدود</span>
-                </div>
-                <div class="flex justify-between p-3 rounded-xl bg-navy-950/80">
-                    <span class="text-slate-400">الاتصالات المسموحة:</span>
-                    <span id="acc-connections" class="font-bold text-cyan-400">1 / 1</span>
-                </div>
-                <div class="flex justify-between p-3 rounded-xl bg-navy-950/80">
-                    <span class="text-slate-400">المحتوى:</span>
-                    <span id="acc-content-summary" class="font-bold text-slate-200">0 قناة • 0 فيلم</span>
-                </div>
-            </div>
-            <button onclick="closeModal('account-modal')" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm cursor-pointer">إغلاق</button>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- JAVASCRIPT ENGINE: SILENT MULTI-FALLBACK STREAM & API ENGINE          -->
-    <!-- ===================================================================== -->
-    <script>
-        // ---------------------------------------------------------------------
-        // 1. DEFAULT DEMO CONTENT
-        // ---------------------------------------------------------------------
-        const DEMO_DATA = {
-            liveCategories: [
-                { category_id: 'all', category_name: 'جميع القنوات' },
-                { category_id: 'fav', category_name: 'المفضلة' },
-                { category_id: 'demo-live', category_name: 'قنوات تجريبية' }
-            ],
-            liveStreams: [
-                {
-                    stream_id: 'demo-1',
-                    num: 1,
-                    name: 'بث مباشر 4K Ultra HD',
-                    category_id: 'demo-live',
-                    stream_icon: '',
-                    direct_url: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'
-                },
-                {
-                    stream_id: 'demo-2',
-                    num: 2,
-                    name: 'سينما Sintel HD',
-                    category_id: 'demo-live',
-                    stream_icon: '',
-                    direct_url: 'https://bitdash-a.akamaihd.net/content/sintel/hls/playlist.m3u8'
-                },
-                {
-                    stream_id: 'demo-3',
-                    num: 3,
-                    name: 'Tears of Steel HD',
-                    category_id: 'demo-live',
-                    stream_icon: '',
-                    direct_url: 'https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8'
-                }
-            ],
-            vodCategories: [
-                { category_id: 'all', category_name: 'جميع الأفلام' },
-                { category_id: 'demo-vod', category_name: 'أفلام مختارة' }
-            ],
-            vodStreams: [
-                {
-                    stream_id: 'vod-1',
-                    name: 'Sintel HD',
-                    category_id: 'demo-vod',
-                    stream_icon: 'https://placehold.co/400x600/0f172a/38bdf8?text=Sintel+HD',
-                    rating: '9.2',
-                    direct_url: 'https://bitdash-a.akamaihd.net/content/sintel/hls/playlist.m3u8'
-                },
-                {
-                    stream_id: 'vod-2',
-                    name: 'Tears of Steel',
-                    category_id: 'demo-vod',
-                    stream_icon: 'https://placehold.co/400x600/1e1b4b/f59e0b?text=Tears+Of+Steel',
-                    rating: '8.8',
-                    direct_url: 'https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8'
-                }
-            ],
-            seriesCategories: [
-                { category_id: 'all', category_name: 'جميع المسلسلات' },
-                { category_id: 'demo-ser', category_name: 'مسلسلات مختارة' }
-            ],
-            seriesList: [
-                {
-                    series_id: 'ser-1',
-                    name: 'مغامرات الفضاء',
-                    category_id: 'demo-ser',
-                    cover: 'https://placehold.co/400x600/1e1b4b/a855f7?text=Space+Series',
-                    rating: '9.0',
-                    plot: 'أضف اشتراكك لعرض جميع المسلسلات والحلقات.',
-                    direct_url: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8'
-                }
-            ]
-        };
-
-        // ---------------------------------------------------------------------
-        // 2. APPLICATION STATE
-        // ---------------------------------------------------------------------
-        let appState = {
-            mode: 'demo',
-            credentials: null,
-            accountInfo: {
-                username: 'حساب تجريبي',
-                status: 'نشط',
-                expDate: 'غير محدود',
-                activeCons: '0',
-                maxCons: '1'
-            },
-            liveCategories: [...DEMO_DATA.liveCategories],
-            liveStreams: [...DEMO_DATA.liveStreams],
-            vodCategories: [...DEMO_DATA.vodCategories],
-            vodStreams: [...DEMO_DATA.vodStreams],
-            seriesCategories: [...DEMO_DATA.seriesCategories],
-            seriesList: [...DEMO_DATA.seriesList],
-
-            selectedLiveCat: 'all',
-            selectedVodCat: 'all',
-            vodViewType: 'movies',
-            activeChannel: null,
-            favorites: JSON.parse(localStorage.getItem('smarters_favs_v3') || '[]'),
-            savedAccounts: JSON.parse(localStorage.getItem('smarters_accounts_v3') || '[]'),
-            hls: null,
-            mpegtsPlayer: null,
-            playSessionId: 0,
-            multiPlayers: []
-        };
-
-        // ---------------------------------------------------------------------
-        // 3. SILENT MULTI-RELAY API & PLAYLIST FETCHER
-        // ---------------------------------------------------------------------
-        function getProxyEndpoints(targetUrl) {
-            const encoded = encodeURIComponent(targetUrl);
-            const list = [];
-            if (window.location.protocol === 'file:' || targetUrl.startsWith(window.location.protocol)) {
-                list.push(targetUrl);
-            }
-            list.push(`https://api.allorigins.win/raw?url=${encoded}`);
-            list.push(`https://corsproxy.io/?${encoded}`);
-            list.push(`https://api.codetabs.com/v1/proxy?quest=${encoded}`);
-            if (!list.includes(targetUrl)) {
-                list.push(targetUrl);
-            }
-            return list;
+        if (!url) {
+          setStatus('تعذّر بدء البث حاليًا، يرجى المحاولة لاحقًا.', true);
+          return;
         }
 
-        async function silentFetchJson(targetUrl) {
-            const endpoints = getProxyEndpoints(targetUrl);
-            for (const url of endpoints) {
-                try {
-                    const controller = new AbortController();
-                    const timer = setTimeout(() => controller.abort(), 16000);
-                    const res = await fetch(url, { signal: controller.signal });
-                    clearTimeout(timer);
-                    if (!res.ok) continue;
-                    const text = await res.text();
-                    const parsed = JSON.parse(text);
-                    if (parsed && typeof parsed === 'object') {
-                        return parsed;
-                    }
-                } catch (e) {
-                    // Silent fallback to next relay
-                }
-            }
-            throw new Error('CONNECTION_FAILED');
+        const streamTab = window.open(url, '_blank', 'noopener,noreferrer');
+        if (streamTab) {
+          setStatus('تم فتح البث في تبويب جديد.');
+        } else {
+          setStatus('تعذّر فتح تبويب جديد؛ يرجى السماح بالنوافذ المنبثقة والمحاولة مجددًا.', true);
         }
-
-        async function silentFetchText(targetUrl) {
-            const endpoints = getProxyEndpoints(targetUrl);
-            for (const url of endpoints) {
-                try {
-                    const controller = new AbortController();
-                    const timer = setTimeout(() => controller.abort(), 20000);
-                    const res = await fetch(url, { signal: controller.signal });
-                    clearTimeout(timer);
-                    if (!res.ok) continue;
-                    const text = await res.text();
-                    if (text && text.length > 10) return text;
-                } catch (e) {
-                    // Silent fallback
-                }
-            }
-            throw new Error('PLAYLIST_FAILED');
-        }
-
-        // ---------------------------------------------------------------------
-        // 4. XTREAM CODES API LOGIN & LOADER
-        // ---------------------------------------------------------------------
-        async function loginWithXtream() {
-            const customName = document.getElementById('xt-name').value.trim();
-            let server = document.getElementById('xt-server').value.trim();
-            const user = document.getElementById('xt-user').value.trim();
-            const pass = document.getElementById('xt-pass').value.trim();
-
-            if (!server || !user || !pass) {
-                showToast('يرجى إدخال جميع بيانات الاشتراك', 'error');
-                return;
-            }
-
-            if (!/^https?:\/\//i.test(server)) {
-                server = 'http://' + server;
-            }
-            server = server.replace(/\/+$/, '');
-
-            const creds = {
-                id: 'acc-' + Date.now(),
-                type: 'xtream',
-                name: customName || `${user} (${new URL(server).hostname})`,
-                server,
-                user,
-                pass
-            };
-
-            await connectXtreamAccount(creds, true);
-        }
-
-        async function connectXtreamAccount(creds, saveToStorage = false) {
-            showLoader('جاري تسجيل الدخول...', 'يتم الآن تحميل باقاتك وقنواتك');
-
-            const baseApi = `${creds.server}/player_api.php?username=${encodeURIComponent(creds.user)}&password=${encodeURIComponent(creds.pass)}`;
-
-            try {
-                const authData = await silentFetchJson(baseApi);
-
-                if (!authData || !authData.user_info || authData.user_info.auth === 0) {
-                    hideLoader();
-                    showToast('بيانات الاشتراك غير صحيحة أو منتهية', 'error');
-                    return;
-                }
-
-                const uInfo = authData.user_info;
-                const expTimestamp = uInfo.exp_date ? parseInt(uInfo.exp_date, 10) * 1000 : null;
-                const expFormatted = expTimestamp
-                    ? new Date(expTimestamp).toLocaleDateString('ar-SA', { year: 'numeric', month: 'long', day: 'numeric' })
-                    : 'غير محدود';
-
-                appState.accountInfo = {
-                    username: uInfo.username || creds.user,
-                    status: uInfo.status === 'Active' ? 'نشط' : (uInfo.status || 'نشط'),
-                    expDate: expFormatted,
-                    activeCons: uInfo.active_cons || '0',
-                    maxCons: uInfo.max_connections || '1'
-                };
-
-                showLoader('جاري تجهيز البث المباشر والأفلام...', 'يرجى الانتظار لحظات');
-                const [liveCatsRaw, liveStreamsRaw, vodCatsRaw, vodStreamsRaw, serCatsRaw, serListRaw] = await Promise.all([
-                    silentFetchJson(`${baseApi}&action=get_live_categories`).catch(() => []),
-                    silentFetchJson(`${baseApi}&action=get_live_streams`).catch(() => []),
-                    silentFetchJson(`${baseApi}&action=get_vod_categories`).catch(() => []),
-                    silentFetchJson(`${baseApi}&action=get_vod_streams`).catch(() => []),
-                    silentFetchJson(`${baseApi}&action=get_series_categories`).catch(() => []),
-                    silentFetchJson(`${baseApi}&action=get_series`).catch(() => [])
-                ]);
-
-                appState.liveCategories = [
-                    { category_id: 'all', category_name: 'جميع القنوات' },
-                    { category_id: 'fav', category_name: 'المفضلة' },
-                    ...(Array.isArray(liveCatsRaw) ? liveCatsRaw : [])
-                ];
-
-                appState.liveStreams = (Array.isArray(liveStreamsRaw) ? liveStreamsRaw : []).map((st, idx) => ({
-                    stream_id: String(st.stream_id),
-                    num: st.num || idx + 1,
-                    name: st.name || `قناة ${idx + 1}`,
-                    category_id: String(st.category_id || ''),
-                    stream_icon: st.stream_icon || '',
-                    epg_channel_id: st.epg_channel_id || ''
-                }));
-
-                appState.vodCategories = [
-                    { category_id: 'all', category_name: 'جميع الأفلام' },
-                    ...(Array.isArray(vodCatsRaw) ? vodCatsRaw : [])
-                ];
-                appState.vodStreams = Array.isArray(vodStreamsRaw) ? vodStreamsRaw : [];
-
-                appState.seriesCategories = [
-                    { category_id: 'all', category_name: 'جميع المسلسلات' },
-                    ...(Array.isArray(serCatsRaw) ? serCatsRaw : [])
-                ];
-                appState.seriesList = Array.isArray(serListRaw) ? serListRaw : [];
-
-                appState.mode = 'xtream';
-                appState.credentials = creds;
-                appState.selectedLiveCat = 'all';
-                appState.selectedVodCat = 'all';
-
-                if (saveToStorage) {
-                    appState.savedAccounts = appState.savedAccounts.filter(
-                        a => !(a.server === creds.server && a.user === creds.user)
-                    );
-                    appState.savedAccounts.unshift(creds);
-                    localStorage.setItem('smarters_accounts_v3', JSON.stringify(appState.savedAccounts));
-                }
-                localStorage.setItem('smarters_active_account_v3', JSON.stringify(creds));
-
-                updateAllUIStats();
-                hideLoader();
-                closeModal('login-modal');
-
-                showToast('تم تفعيل اشتراكك بنجاح', 'success');
-
-                if (document.getElementById('view-live').classList.contains('flex')) {
-                    renderCategories();
-                    renderChannels();
-                }
-            } catch (err) {
-                hideLoader();
-                showToast('تعذر الاتصال بالسيرفر، تأكد من البيانات والمحاولة مرة أخرى', 'error');
-            }
-        }
-
-        // ---------------------------------------------------------------------
-        // 5. M3U URL & FILE PARSER
-        // ---------------------------------------------------------------------
-        function handleM3uFileUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const name = document.getElementById('m3u-name-input').value.trim() || file.name.replace(/\.[^/.]+$/, '');
-            showLoader('جاري تحميل القائمة...', 'يرجى الانتظار');
-
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                processParsedM3u(name, e.target.result);
-                hideLoader();
-            };
-            reader.onerror = function () {
-                hideLoader();
-                showToast('تعذر قراءة الملف', 'error');
-            };
-            reader.readAsText(file);
-        }
-
-        async function loginWithM3uUrl() {
-            const name = document.getElementById('m3u-name-input').value.trim() || 'قائمة M3U';
-            const url = document.getElementById('m3u-url-input').value.trim();
-
-            if (!url) {
-                showToast('يرجى إدخال رابط M3U', 'error');
-                return;
-            }
-
-            showLoader('جاري تحميل القائمة...', 'يرجى الانتظار');
-            try {
-                const text = await silentFetchText(url);
-                processParsedM3u(name, text);
-                hideLoader();
-            } catch (err) {
-                hideLoader();
-                showToast('تعذر تحميل القائمة، تأكد من صحة الرابط', 'error');
-            }
-        }
-
-        function processParsedM3u(playlistName, rawText) {
-            const lines = rawText.split(/\r?\n/);
-            const channels = [];
-            const catMap = new Map();
-            let currentMeta = null;
-
-            for (let i = 0; i < lines.length; i++) {
-                const line = lines[i].trim();
-                if (!line) continue;
-
-                if (line.startsWith('#EXTINF:')) {
-                    const groupMatch = line.match(/group-title="([^"]*)"/i);
-                    const logoMatch = line.match(/tvg-logo="([^"]*)"/i);
-                    const commaIdx = line.lastIndexOf(',');
-                    const title = commaIdx !== -1 ? line.substring(commaIdx + 1).trim() : `قناة ${channels.length + 1}`;
-                    const group = groupMatch && groupMatch[1] ? groupMatch[1].trim() : 'قنوات عامة';
-                    const logo = logoMatch && logoMatch[1] ? logoMatch[1].trim() : '';
-
-                    currentMeta = { title, group, logo };
-                } else if (!line.startsWith('#') && /^https?:\/\//i.test(line)) {
-                    const catName = currentMeta ? currentMeta.group : 'قنوات عامة';
-                    const catId = 'm3u-cat-' + catName;
-                    if (!catMap.has(catId)) {
-                        catMap.set(catId, { category_id: catId, category_name: catName });
-                    }
-
-                    channels.push({
-                        stream_id: 'm3u-' + channels.length,
-                        num: channels.length + 1,
-                        name: currentMeta ? currentMeta.title : `قناة ${channels.length + 1}`,
-                        category_id: catId,
-                        stream_icon: currentMeta ? currentMeta.logo : '',
-                        direct_url: line
-                    });
-                    currentMeta = null;
-                }
-            }
-
-            if (channels.length === 0) {
-                showToast('القائمة فارغة أو غير صالحة', 'error');
-                return;
-            }
-
-            appState.mode = 'm3u';
-            appState.credentials = { name: playlistName, type: 'm3u' };
-            appState.accountInfo = {
-                username: playlistName,
-                status: 'نشط',
-                expDate: 'غير محدود',
-                activeCons: '1',
-                maxCons: '1'
-            };
-
-            appState.liveCategories = [
-                { category_id: 'all', category_name: 'جميع القنوات' },
-                { category_id: 'fav', category_name: 'المفضلة' },
-                ...Array.from(catMap.values())
-            ];
-            appState.liveStreams = channels;
-            appState.vodCategories = [{ category_id: 'all', category_name: 'جميع الأفلام' }];
-            appState.vodStreams = [];
-            appState.seriesCategories = [{ category_id: 'all', category_name: 'جميع المسلسلات' }];
-            appState.seriesList = [];
-            appState.selectedLiveCat = 'all';
-
-            updateAllUIStats();
-            closeModal('login-modal');
-            showToast(`تم تحميل ${channels.length} قناة بنجاح`, 'success');
-        }
-
-        // ---------------------------------------------------------------------
-        // 6. SILENT MULTI-FALLBACK STREAM ENGINE (HLS.JS + MPEGTS.JS + PROXY)
-        // ---------------------------------------------------------------------
-        function buildLiveCandidatePipeline(channel) {
-            const candidates = [];
-
-            if (channel.direct_url) {
-                const raw = channel.direct_url;
-                const isTs = /\.ts(\?.*)?$/i.test(raw);
-                const m3u8Variant = raw.replace(/\.ts(\?.*)?$/i, '.m3u8$1');
-
-                if (isTs) {
-                    candidates.push({ url: m3u8Variant, engine: 'hls' });
-                    candidates.push({ url: raw, engine: 'mpegts' });
-                    candidates.push({ url: `https://corsproxy.io/?${encodeURIComponent(m3u8Variant)}`, engine: 'hls' });
-                    candidates.push({ url: `https://corsproxy.io/?${encodeURIComponent(raw)}`, engine: 'mpegts' });
-                } else {
-                    candidates.push({ url: raw, engine: 'hls' });
-                    candidates.push({ url: `https://corsproxy.io/?${encodeURIComponent(raw)}`, engine: 'hls' });
-                    candidates.push({ url: raw, engine: 'mpegts' });
-                    candidates.push({ url: raw, engine: 'native' });
-                }
-                return candidates;
-            }
-
-            if (appState.mode === 'xtream' && appState.credentials) {
-                const { server, user, pass } = appState.credentials;
-                const base = `${server}/live/${encodeURIComponent(user)}/${encodeURIComponent(pass)}/${channel.stream_id}`;
-                const m3u8Url = `${base}.m3u8`;
-                const tsUrl = `${base}.ts`;
-
-                // 1. Direct HLS (.m3u8)
-                candidates.push({ url: m3u8Url, engine: 'hls' });
-                // 2. Direct MPEG-TS (.ts) via mpegts.js
-                candidates.push({ url: tsUrl, engine: 'mpegts' });
-                // 3. Relayed HLS (.m3u8) for HTTP/CORS bypass
-                candidates.push({ url: `https://corsproxy.io/?${encodeURIComponent(m3u8Url)}`, engine: 'hls' });
-                // 4. Relayed MPEG-TS (.ts) via mpegts.js
-                candidates.push({ url: `https://corsproxy.io/?${encodeURIComponent(tsUrl)}`, engine: 'mpegts' });
-                // 5. Secondary relay HLS
-                candidates.push({ url: `https://api.allorigins.win/raw?url=${encodeURIComponent(m3u8Url)}`, engine: 'hls' });
-                // 6. Native fallback
-                candidates.push({ url: m3u8Url, engine: 'native' });
-            }
-
-            return candidates;
-        }
-
-        function buildVodCandidatePipeline(rawUrl) {
-            const candidates = [];
-            const isHls = /\.m3u8(\?.*)?$/i.test(rawUrl);
-
-            if (isHls) {
-                candidates.push({ url: rawUrl, engine: 'hls' });
-                candidates.push({ url: `https://corsproxy.io/?${encodeURIComponent(rawUrl)}`, engine: 'hls' });
-            } else {
-                candidates.push({ url: rawUrl, engine: 'native' });
-                candidates.push({ url: `https://corsproxy.io/?${encodeURIComponent(rawUrl)}`, engine: 'native' });
-                candidates.push({ url: rawUrl, engine: 'mpegts' });
-            }
-            return candidates;
-        }
-
-        function destroyActivePlayers() {
-            if (appState.hls) {
-                try { appState.hls.destroy(); } catch (e) {}
-                appState.hls = null;
-            }
-            if (appState.mpegtsPlayer) {
-                try {
-                    appState.mpegtsPlayer.pause();
-                    appState.mpegtsPlayer.unload();
-                    appState.mpegtsPlayer.detachMediaElement();
-                    appState.mpegtsPlayer.destroy();
-                } catch (e) {}
-                appState.mpegtsPlayer = null;
-            }
-        }
-
-        function playChannel(channel) {
-            appState.activeChannel = channel;
-            document.getElementById('player-channel-name').textContent = `${channel.num}. ${channel.name}`;
-            renderChannels();
-
-            const pipeline = buildLiveCandidatePipeline(channel);
-            runSilentStreamPipeline(pipeline, true);
-
-            if (appState.mode === 'xtream' && appState.credentials) {
-                fetchRealChannelEpg(channel.stream_id);
-            } else {
-                document.getElementById('epg-now-title').textContent = `بث مباشر - ${channel.name}`;
-                document.getElementById('epg-now-desc').textContent = 'البث المباشر للقناة المختارة';
-                document.getElementById('epg-next-title').textContent = 'البث المباشر المستمر';
-            }
-        }
-
-        function runSilentStreamPipeline(candidates, isLive = true) {
-            const sessionId = ++appState.playSessionId;
-            const video = document.getElementById('hls-video');
-            const overlay = document.getElementById('player-status-overlay');
-
-            overlay.classList.remove('hidden');
-            destroyActivePlayers();
-            video.pause();
-            video.removeAttribute('src');
-            video.load();
-
-            let index = 0;
-
-            const tryNextCandidate = () => {
-                if (sessionId !== appState.playSessionId) return;
-                if (index >= candidates.length) {
-                    // Loop silently once or keep minimal spinner
-                    overlay.classList.add('hidden');
-                    return;
-                }
-
-                const current = candidates[index++];
-                destroyActivePlayers();
-
-                let settled = false;
-                const failAndAdvance = () => {
-                    if (settled || sessionId !== appState.playSessionId) return;
-                    settled = true;
-                    clearTimeout(watchdog);
-                    tryNextCandidate();
-                };
-
-                const succeed = () => {
-                    if (settled || sessionId !== appState.playSessionId) return;
-                    settled = true;
-                    clearTimeout(watchdog);
-                    overlay.classList.add('hidden');
-                    video.play().catch(() => {});
-                };
-
-                // Watchdog timeout per candidate so it switches rapidly and silently if stalled
-                const watchdog = setTimeout(() => {
-                    if (!settled && video.readyState < 2) {
-                        failAndAdvance();
-                    }
-                }, 6500);
-
-                if (current.engine === 'hls' && typeof Hls !== 'undefined' && Hls.isSupported()) {
-                    const hls = new Hls({
-                        enableWorker: true,
-                        lowLatencyMode: isLive,
-                        maxBufferLength: 25,
-                        manifestLoadingTimeOut: 6000,
-                        levelLoadingTimeOut: 6000
-                    });
-                    appState.hls = hls;
-                    hls.loadSource(current.url);
-                    hls.attachMedia(video);
-
-                    hls.on(Hls.Events.MANIFEST_PARSED, succeed);
-                    hls.on(Hls.Events.ERROR, (event, data) => {
-                        if (data.fatal) {
-                            failAndAdvance();
-                        }
-                    });
-                } else if (current.engine === 'mpegts' && typeof mpegts !== 'undefined' && mpegts.getFeatureList().mseLivePlayback) {
-                    try {
-                        const player = mpegts.createPlayer({
-                            type: 'mpegts',
-                            isLive: isLive,
-                            url: current.url
-                        }, {
-                            enableWorker: true,
-                            enableStashBuffer: false,
-                            stashInitialSize: 128
-                        });
-                        appState.mpegtsPlayer = player;
-                        player.attachMediaElement(video);
-                        player.load();
-
-                        video.onplaying = succeed;
-                        video.onloadeddata = succeed;
-                        player.on(mpegts.Events.ERROR, failAndAdvance);
-                        player.play().catch(() => {});
-                    } catch (e) {
-                        failAndAdvance();
-                    }
-                } else {
-                    // Native HTML5 Video
-                    video.src = current.url;
-                    video.onloadeddata = succeed;
-                    video.onplaying = succeed;
-                    video.onerror = failAndAdvance;
-                    video.play().catch(() => {});
-                }
-            };
-
-            tryNextCandidate();
-        }
-
-        // Decode UTF-8 Base64 EPG text cleanly
-        function decodeBase64Utf8(base64Str) {
-            if (!base64Str) return '';
-            try {
-                const binary = atob(base64Str);
-                const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
-                return new TextDecoder('utf-8').decode(bytes);
-            } catch (e) {
-                return base64Str;
-            }
-        }
-
-        async function fetchRealChannelEpg(streamId) {
-            if (!appState.credentials) return;
-            const { server, user, pass } = appState.credentials;
-            const epgUrl = `${server}/player_api.php?username=${encodeURIComponent(user)}&password=${encodeURIComponent(pass)}&action=get_short_epg&stream_id=${streamId}&limit=2`;
-
-            try {
-                const data = await silentFetchJson(epgUrl);
-                const listings = data && data.epg_listings ? data.epg_listings : [];
-
-                if (listings.length > 0) {
-                    const nowProg = listings[0];
-                    document.getElementById('epg-now-title').textContent = decodeBase64Utf8(nowProg.title) || 'بث مباشر';
-                    document.getElementById('epg-now-desc').textContent = decodeBase64Utf8(nowProg.description) || 'البث المباشر للقناة المختارة';
-                    document.getElementById('epg-now-time').textContent = `${(nowProg.start || '').slice(11, 16)} - ${(nowProg.end || '').slice(11, 16)}`;
-                    document.getElementById('epg-source-badge').textContent = 'متصل';
-                } else {
-                    document.getElementById('epg-now-title').textContent = `بث مباشر - ${appState.activeChannel.name}`;
-                    document.getElementById('epg-now-desc').textContent = 'البث المباشر للقناة المختارة';
-                }
-
-                if (listings.length > 1) {
-                    const nextProg = listings[1];
-                    document.getElementById('epg-next-title').textContent = decodeBase64Utf8(nextProg.title) || 'البرنامج التالي';
-                    document.getElementById('epg-next-time').textContent = `${(nextProg.start || '').slice(11, 16)} - ${(nextProg.end || '').slice(11, 16)}`;
-                } else {
-                    document.getElementById('epg-next-title').textContent = 'البث المباشر المستمر';
-                    document.getElementById('epg-next-time').textContent = 'لاحقاً';
-                }
-            } catch (e) {}
-        }
-
-        // ---------------------------------------------------------------------
-        // 7. LIVE CATEGORIES & CHANNELS RENDERING
-        // ---------------------------------------------------------------------
-        function renderCategories() {
-            const container = document.getElementById('categories-list');
-            const search = document.getElementById('category-search').value.trim().toLowerCase();
-
-            const countsMap = {};
-            appState.liveStreams.forEach(ch => {
-                countsMap[ch.category_id] = (countsMap[ch.category_id] || 0) + 1;
-            });
-
-            const filteredCats = appState.liveCategories.filter(c =>
-                (c.category_name || '').toLowerCase().includes(search)
-            );
-
-            document.getElementById('total-cats-count').textContent = filteredCats.length;
-            container.innerHTML = '';
-
-            filteredCats.forEach(cat => {
-                let count = 0;
-                if (cat.category_id === 'all') count = appState.liveStreams.length;
-                else if (cat.category_id === 'fav') count = appState.liveStreams.filter(c => appState.favorites.includes(c.stream_id)).length;
-                else count = countsMap[cat.category_id] || 0;
-
-                const isActive = appState.selectedLiveCat === cat.category_id;
-                const btn = document.createElement('button');
-                btn.onclick = () => {
-                    appState.selectedLiveCat = cat.category_id;
-                    renderCategories();
-                    renderChannels();
-                };
-
-                btn.className = `w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                    isActive
-                        ? 'bg-gradient-to-l from-cyan-500/25 to-emerald-500/20 text-white border border-cyan-400/50 shadow-md'
-                        : 'text-slate-300 hover:bg-white/5 border border-transparent'
-                }`;
-
-                const icon = cat.category_id === 'fav' ? 'fa-star text-amber-400' : 'fa-tv text-cyan-400';
-
-                btn.innerHTML = `
-                    <span class="flex items-center gap-2.5 truncate">
-                        <i class="fa-solid ${icon} w-4 text-center"></i>
-                        <span class="truncate">${cat.category_name}</span>
-                    </span>
-                    <span class="px-2 py-0.5 rounded-md text-[11px] ${isActive ? 'bg-cyan-400 text-navy-950 font-black' : 'bg-white/5 text-slate-400'}">${count}</span>
-                `;
-                container.appendChild(btn);
-            });
-        }
-
-        function renderChannels() {
-            const container = document.getElementById('channels-list');
-            const search = document.getElementById('channel-search').value.trim().toLowerCase();
-
-            const activeCatObj = appState.liveCategories.find(c => c.category_id === appState.selectedLiveCat);
-            document.getElementById('current-category-title').textContent = activeCatObj ? activeCatObj.category_name : 'القنوات';
-
-            let list = appState.liveStreams;
-            if (appState.selectedLiveCat === 'fav') {
-                list = list.filter(c => appState.favorites.includes(c.stream_id));
-            } else if (appState.selectedLiveCat !== 'all') {
-                list = list.filter(c => String(c.category_id) === String(appState.selectedLiveCat));
-            }
-
-            if (search) {
-                list = list.filter(c => (c.name || '').toLowerCase().includes(search) || String(c.num).includes(search));
-            }
-
-            document.getElementById('filtered-channels-count').textContent = list.length;
-            container.innerHTML = '';
-
-            const displayList = list.slice(0, 300);
-
-            if (displayList.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-10 px-4 text-slate-400 text-xs">
-                        <i class="fa-solid fa-satellite text-3xl mb-2 opacity-40 block"></i>
-                        لا توجد قنوات مطابقة
-                    </div>`;
-                return;
-            }
-
-            const fragment = document.createDocumentFragment();
-            displayList.forEach(ch => {
-                const isPlaying = appState.activeChannel && appState.activeChannel.stream_id === ch.stream_id;
-                const isFav = appState.favorites.includes(ch.stream_id);
-
-                const row = document.createElement('div');
-                row.onclick = () => playChannel(ch);
-                row.className = `flex items-center justify-between p-2.5 rounded-xl border transition cursor-pointer group ${
-                    isPlaying
-                        ? 'bg-gradient-to-l from-emerald-500/25 to-cyan-500/15 border-emerald-400/60 shadow-lg'
-                        : 'bg-navy-950/60 hover:bg-white/5 border-white/5'
-                }`;
-
-                const logoHtml = ch.stream_icon
-                    ? `<img src="${ch.stream_icon}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-9 h-9 rounded-lg object-contain bg-black/40 p-0.5 shrink-0">
-                       <div class="hidden w-9 h-9 rounded-lg bg-navy-900 border border-white/10 items-center justify-center shrink-0"><i class="fa-solid fa-tv text-cyan-400 text-xs"></i></div>`
-                    : `<div class="w-9 h-9 rounded-lg bg-navy-900 border border-white/10 flex items-center justify-center shrink-0"><i class="fa-solid fa-tv text-cyan-400 text-xs"></i></div>`;
-
-                row.innerHTML = `
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <span class="text-[11px] font-mono font-bold w-6 text-center ${isPlaying ? 'text-emerald-400' : 'text-slate-500'}">${ch.num}</span>
-                        ${logoHtml}
-                        <div class="min-w-0">
-                            <h4 class="text-xs sm:text-sm font-bold truncate ${isPlaying ? 'text-emerald-300' : 'text-white group-hover:text-cyan-300'}">${ch.name}</h4>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        ${isPlaying ? '<span class="w-2 h-2 rounded-full bg-emerald-400 live-dot"></span>' : ''}
-                        <button onclick="event.stopPropagation(); toggleFavorite('${ch.stream_id}')" class="w-8 h-8 rounded-lg hover:bg-white/10 flex items-center justify-center transition cursor-pointer">
-                            <i class="fa-${isFav ? 'solid text-amber-400' : 'regular text-slate-500 hover:text-amber-300'} fa-star text-xs"></i>
-                        </button>
-                    </div>
-                `;
-                fragment.appendChild(row);
-            });
-
-            container.appendChild(fragment);
-        }
-
-        function toggleFavorite(streamId) {
-            const idx = appState.favorites.indexOf(streamId);
-            if (idx === -1) {
-                appState.favorites.push(streamId);
-                showToast('تمت الإضافة إلى المفضلة', 'success');
-            } else {
-                appState.favorites.splice(idx, 1);
-                showToast('تمت الإزالة من المفضلة', 'info');
-            }
-            localStorage.setItem('smarters_favs_v3', JSON.stringify(appState.favorites));
-            updateAllUIStats();
-            renderCategories();
-            renderChannels();
-        }
-
-        // ---------------------------------------------------------------------
-        // 8. MOVIES (VOD) & SERIES + EPISODES VIEW
-        // ---------------------------------------------------------------------
-        function renderVodCategories() {
-            const isMovies = appState.vodViewType === 'movies';
-            const cats = isMovies ? appState.vodCategories : appState.seriesCategories;
-            const search = document.getElementById('vod-cat-search').value.trim().toLowerCase();
-
-            const filtered = cats.filter(c => (c.category_name || '').toLowerCase().includes(search));
-            document.getElementById('vod-cats-count').textContent = filtered.length;
-
-            const listEl = document.getElementById('vod-categories-list');
-            listEl.innerHTML = '';
-
-            filtered.forEach(cat => {
-                const active = String(appState.selectedVodCat) === String(cat.category_id);
-                const btn = document.createElement('button');
-                btn.onclick = () => {
-                    appState.selectedVodCat = cat.category_id;
-                    renderVodCategories();
-                    renderVodGrid();
-                };
-                btn.className = `w-full text-right px-3.5 py-2.5 rounded-xl text-xs font-bold truncate transition cursor-pointer ${
-                    active
-                        ? (isMovies ? 'bg-amber-500 text-navy-950 font-black' : 'bg-purple-500 text-white font-black')
-                        : 'text-slate-300 hover:bg-white/5'
-                }`;
-                btn.textContent = cat.category_name;
-                listEl.appendChild(btn);
-            });
-        }
-
-        function renderVodGrid() {
-            const isMovies = appState.vodViewType === 'movies';
-            const items = isMovies ? appState.vodStreams : appState.seriesList;
-            const search = document.getElementById('vod-search-input').value.trim().toLowerCase();
-
-            let filtered = items;
-            if (appState.selectedVodCat !== 'all') {
-                filtered = filtered.filter(i => String(i.category_id) === String(appState.selectedVodCat));
-            }
-            if (search) {
-                filtered = filtered.filter(i => (i.name || '').toLowerCase().includes(search));
-            }
-
-            const grid = document.getElementById('vod-grid');
-            grid.innerHTML = '';
-
-            const displayItems = filtered.slice(0, 150);
-            if (displayItems.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full text-center py-16 text-slate-400 text-sm">
-                        <i class="fa-solid fa-film text-4xl mb-3 opacity-30 block"></i>
-                        لا توجد عناصر مطابقة
-                    </div>`;
-                return;
-            }
-
-            const fragment = document.createDocumentFragment();
-            displayItems.forEach(item => {
-                const poster = isMovies ? item.stream_icon : item.cover;
-                const card = document.createElement('div');
-                card.onclick = () => isMovies ? openMovieDetails(item) : openSeriesDetails(item);
-                card.className = 'glass-card rounded-2xl overflow-hidden cursor-pointer group flex flex-col border border-white/10';
-
-                card.innerHTML = `
-                    <div class="relative aspect-[2/3] bg-navy-950 overflow-hidden">
-                        <img src="${poster || 'https://placehold.co/400x600/0c1222/64748b?text=Poster'}" alt="${item.name}" loading="lazy"
-                            onerror="this.src='https://placehold.co/400x600/0c1222/64748b?text=Poster'"
-                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-transparent to-transparent opacity-90"></div>
-                        ${item.rating ? `
-                            <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-black/75 text-[11px] font-bold text-amber-400 flex items-center gap-1">
-                                <i class="fa-solid fa-star text-[10px]"></i> ${item.rating}
-                            </span>` : ''}
-                        <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition bg-black/45">
-                            <div class="w-12 h-12 rounded-full ${isMovies ? 'bg-amber-500 text-navy-950' : 'bg-purple-500 text-white'} flex items-center justify-center shadow-xl">
-                                <i class="fa-solid fa-play text-lg ms-0.5"></i>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-3">
-                        <h3 class="text-xs sm:text-sm font-extrabold text-white truncate">${item.name}</h3>
-                    </div>
-                `;
-                fragment.appendChild(card);
-            });
-            grid.appendChild(fragment);
-        }
-
-        function openMovieDetails(movie) {
-            document.getElementById('vod-modal-title').textContent = movie.name;
-            document.getElementById('vod-modal-badge').textContent = (movie.container_extension || 'HD').toUpperCase();
-            document.getElementById('vod-modal-meta').textContent = movie.rating ? `التقييم: ${movie.rating}` : '';
-            document.getElementById('vod-modal-desc').textContent = movie.plot || '';
-            document.getElementById('vod-modal-poster').src = movie.stream_icon || '';
-            document.getElementById('vod-modal-backdrop').src = movie.stream_icon || '';
-
-            document.getElementById('vod-movie-actions').classList.remove('hidden');
-            document.getElementById('vod-series-container').classList.add('hidden');
-
-            document.getElementById('vod-modal-play-btn').onclick = () => {
-                let movieUrl = movie.direct_url || '';
-                if (!movieUrl && appState.mode === 'xtream' && appState.credentials) {
-                    const { server, user, pass } = appState.credentials;
-                    const ext = movie.container_extension || 'mp4';
-                    movieUrl = `${server}/movie/${encodeURIComponent(user)}/${encodeURIComponent(pass)}/${movie.stream_id}.${ext}`;
-                }
-
-                closeModal('vod-modal');
-                navigateTo('live');
-                document.getElementById('player-channel-name').textContent = movie.name;
-                runSilentStreamPipeline(buildVodCandidatePipeline(movieUrl), false);
-            };
-
-            openModal('vod-modal');
-        }
-
-        async function openSeriesDetails(series) {
-            document.getElementById('vod-modal-title').textContent = series.name;
-            document.getElementById('vod-modal-badge').textContent = 'SERIES';
-            document.getElementById('vod-modal-meta').textContent = series.rating ? `التقييم: ${series.rating}` : '';
-            document.getElementById('vod-modal-desc').textContent = series.plot || '';
-            document.getElementById('vod-modal-poster').src = series.cover || '';
-            document.getElementById('vod-modal-backdrop').src = series.cover || '';
-
-            document.getElementById('vod-movie-actions').classList.add('hidden');
-            document.getElementById('vod-series-container').classList.remove('hidden');
-
-            const seasonsTabs = document.getElementById('series-seasons-tabs');
-            const episodesList = document.getElementById('series-episodes-list');
-            seasonsTabs.innerHTML = '';
-            episodesList.innerHTML = '<p class="text-xs text-slate-400 col-span-full">جاري تحميل الحلقات...</p>';
-
-            openModal('vod-modal');
-
-            if (series.direct_url) {
-                episodesList.innerHTML = `
-                    <button onclick="playSeriesEpisode('${series.direct_url}', '${series.name} - الحلقة 1')" 
-                        class="p-3 rounded-xl bg-navy-950 hover:bg-purple-500/20 border border-white/10 text-right text-xs font-bold text-white cursor-pointer">
-                        <i class="fa-solid fa-play text-purple-400 me-2"></i>الحلقة 1
-                    </button>`;
-                return;
-            }
-
-            if (appState.mode === 'xtream' && appState.credentials) {
-                const { server, user, pass } = appState.credentials;
-                const infoUrl = `${server}/player_api.php?username=${encodeURIComponent(user)}&password=${encodeURIComponent(pass)}&action=get_series_info&series_id=${series.series_id}`;
-
-                try {
-                    const info = await silentFetchJson(infoUrl);
-                    const episodesBySeason = info && info.episodes ? info.episodes : {};
-                    const seasonKeys = Object.keys(episodesBySeason);
-
-                    if (seasonKeys.length === 0) {
-                        episodesList.innerHTML = '<p class="text-xs text-slate-400 col-span-full">لا توجد حلقات متوفرة حالياً</p>';
-                        return;
-                    }
-
-                    const renderSeasonEpisodes = (seasonKey) => {
-                        episodesList.innerHTML = '';
-                        const eps = episodesBySeason[seasonKey] || [];
-                        eps.forEach(ep => {
-                            const ext = ep.container_extension || 'mp4';
-                            const epUrl = `${server}/series/${encodeURIComponent(user)}/${encodeURIComponent(pass)}/${ep.id}.${ext}`;
-                            const btn = document.createElement('button');
-                            btn.onclick = () => playSeriesEpisode(epUrl, `${series.name} - ${ep.title || 'حلقة ' + ep.episode_num}`);
-                            btn.className = 'p-3 rounded-xl bg-navy-950 hover:bg-purple-500/25 border border-white/10 hover:border-purple-400/50 text-right text-xs font-bold text-white transition cursor-pointer flex items-center justify-between gap-2';
-                            btn.innerHTML = `
-                                <span class="truncate"><i class="fa-solid fa-play text-purple-400 me-2"></i>${ep.title || `الحلقة ${ep.episode_num}`}</span>
-                            `;
-                            episodesList.appendChild(btn);
-                        });
-                    };
-
-                    seasonKeys.forEach((sKey, idx) => {
-                        const tab = document.createElement('button');
-                        tab.onclick = () => {
-                            Array.from(seasonsTabs.children).forEach(c => c.className = 'px-3 py-1 rounded-lg bg-white/5 text-slate-300 text-xs font-bold cursor-pointer');
-                            tab.className = 'px-3 py-1 rounded-lg bg-purple-500 text-white text-xs font-black cursor-pointer';
-                            renderSeasonEpisodes(sKey);
-                        };
-                        tab.className = idx === 0
-                            ? 'px-3 py-1 rounded-lg bg-purple-500 text-white text-xs font-black cursor-pointer'
-                            : 'px-3 py-1 rounded-lg bg-white/5 text-slate-300 text-xs font-bold cursor-pointer';
-                        tab.textContent = `موسم ${sKey}`;
-                        seasonsTabs.appendChild(tab);
-                    });
-
-                    renderSeasonEpisodes(seasonKeys[0]);
-                } catch (e) {
-                    episodesList.innerHTML = '<p class="text-xs text-slate-400 col-span-full">تعذر تحميل الحلقات</p>';
-                }
-            }
-        }
-
-        function playSeriesEpisode(url, title) {
-            closeModal('vod-modal');
-            navigateTo('live');
-            document.getElementById('player-channel-name').textContent = title;
-            runSilentStreamPipeline(buildVodCandidatePipeline(url), false);
-        }
-
-        // ---------------------------------------------------------------------
-        // 9. MULTI-SCREEN VIEW (4 SIMULTANEOUS CHANNELS)
-        // ---------------------------------------------------------------------
-        function initMultiScreen() {
-            stopMultiScreen();
-            const grid = document.getElementById('multiscreen-grid');
-            grid.innerHTML = '';
-
-            const optionsHtml = appState.liveStreams.slice(0, 120).map((ch, idx) =>
-                `<option value="${idx}">${ch.num}. ${ch.name}</option>`
-            ).join('');
-
-            for (let slot = 0; slot < 4; slot++) {
-                const defaultIdx = Math.min(slot, Math.max(0, appState.liveStreams.length - 1));
-                const cell = document.createElement('div');
-                cell.className = 'glass-panel rounded-2xl overflow-hidden border border-white/10 flex flex-col bg-black';
-                cell.innerHTML = `
-                    <div class="px-3 py-2 bg-navy-900 flex items-center justify-between gap-2 border-b border-white/10">
-                        <select onchange="loadMultiSlot(${slot}, this.value)" class="bg-navy-950 border border-white/15 rounded-lg px-2.5 py-1 text-xs text-white outline-none flex-1 truncate">
-                            ${optionsHtml}
-                        </select>
-                        <span class="text-[10px] font-bold text-emerald-400 shrink-0">شاشة ${slot + 1}</span>
-                    </div>
-                    <video id="multi-video-${slot}" class="w-full aspect-video object-contain bg-black" muted controls playsinline></video>
-                `;
-                grid.appendChild(cell);
-
-                const selectEl = cell.querySelector('select');
-                if (selectEl && appState.liveStreams[defaultIdx]) {
-                    selectEl.value = defaultIdx;
-                    loadMultiSlot(slot, defaultIdx);
-                }
-            }
-        }
-
-        function loadMultiSlot(slotIndex, channelIndex) {
-            const ch = appState.liveStreams[channelIndex];
-            if (!ch) return;
-            const candidates = buildLiveCandidatePipeline(ch);
-            const video = document.getElementById(`multi-video-${slotIndex}`);
-
-            if (appState.multiPlayers[slotIndex]) {
-                try { appState.multiPlayers[slotIndex].destroy(); } catch (e) {}
-            }
-
-            let cIdx = 0;
-            const trySlot = () => {
-                if (cIdx >= candidates.length) return;
-                const cand = candidates[cIdx++];
-                if (cand.engine === 'hls' && typeof Hls !== 'undefined' && Hls.isSupported()) {
-                    const hls = new Hls({ manifestLoadingTimeOut: 6000 });
-                    appState.multiPlayers[slotIndex] = hls;
-                    hls.loadSource(cand.url);
-                    hls.attachMedia(video);
-                    hls.on(Hls.Events.MANIFEST_PARSED, () => video.play().catch(() => {}));
-                    hls.on(Hls.Events.ERROR, (ev, data) => {
-                        if (data.fatal) {
-                            hls.destroy();
-                            trySlot();
-                        }
-                    });
-                } else if (cand.engine === 'mpegts' && typeof mpegts !== 'undefined' && mpegts.getFeatureList().mseLivePlayback) {
-                    const player = mpegts.createPlayer({ type: 'mpegts', isLive: true, url: cand.url });
-                    appState.multiPlayers[slotIndex] = player;
-                    player.attachMediaElement(video);
-                    player.load();
-                    player.play().catch(() => {});
-                    player.on(mpegts.Events.ERROR, () => {
-                        try { player.destroy(); } catch (e) {}
-                        trySlot();
-                    });
-                } else {
-                    trySlot();
-                }
-            };
-            trySlot();
-        }
-
-        function stopMultiScreen() {
-            appState.multiPlayers.forEach(p => { if (p) { try { p.destroy(); } catch (e) {} } });
-            appState.multiPlayers = [];
-        }
-
-        // ---------------------------------------------------------------------
-        // 10. NAVIGATION, SAVED ACCOUNTS & UI HELPERS
-        // ---------------------------------------------------------------------
-        function navigateTo(view) {
-            ['view-home', 'view-live', 'view-vod', 'view-multiscreen'].forEach(id => {
-                document.getElementById(id).classList.add('hidden');
-            });
-
-            const backBtn = document.getElementById('btn-back-home');
-            if (view === 'home') {
-                document.getElementById('view-home').classList.remove('hidden');
-                backBtn.classList.add('hidden');
-                backBtn.classList.remove('flex');
-                stopMultiScreen();
-                return;
-            }
-
-            backBtn.classList.remove('hidden');
-            backBtn.classList.add('flex');
-
-            if (view === 'live') {
-                document.getElementById('view-live').classList.remove('hidden');
-                document.getElementById('view-live').classList.add('flex');
-                stopMultiScreen();
-                renderCategories();
-                renderChannels();
-            } else if (view === 'movies' || view === 'series') {
-                appState.vodViewType = view;
-                appState.selectedVodCat = 'all';
-                document.getElementById('view-vod').classList.remove('hidden');
-                document.getElementById('view-vod').classList.add('flex');
-                document.getElementById('vod-page-title').textContent = view === 'movies' ? 'مكتبة الأفلام' : 'مكتبة المسلسلات';
-                stopMultiScreen();
-                renderVodCategories();
-                renderVodGrid();
-            } else if (view === 'multiscreen') {
-                document.getElementById('view-multiscreen').classList.remove('hidden');
-                document.getElementById('view-multiscreen').classList.add('flex');
-                initMultiScreen();
-            }
-        }
-
-        function openGlobalSearch() {
-            navigateTo('live');
-            setTimeout(() => {
-                const input = document.getElementById('channel-search');
-                if (input) input.focus();
-            }, 100);
-        }
-
-        function openFavoritesDirect() {
-            appState.selectedLiveCat = 'fav';
-            navigateTo('live');
-        }
-
-        function switchLoginTab(tab) {
-            ['xtream', 'm3u', 'saved'].forEach(t => {
-                document.getElementById(`tab-content-${t}`).classList.add('hidden');
-                document.getElementById(`tab-btn-${t}`).className = 'py-2.5 rounded-xl text-slate-400 hover:text-white transition cursor-pointer';
-            });
-            document.getElementById(`tab-content-${tab}`).classList.remove('hidden');
-            document.getElementById(`tab-btn-${tab}`).className = 'py-2.5 rounded-xl bg-cyan-400 text-navy-950 font-black transition cursor-pointer';
-
-            if (tab === 'saved') renderSavedAccounts();
-        }
-
-        function renderSavedAccounts() {
-            const container = document.getElementById('saved-accounts-list');
-            container.innerHTML = '';
-
-            if (appState.savedAccounts.length === 0) {
-                container.innerHTML = '<p class="text-center text-xs text-slate-400 py-6">لا توجد حسابات محفوظة</p>';
-                return;
-            }
-
-            appState.savedAccounts.forEach((acc, idx) => {
-                const div = document.createElement('div');
-                div.className = 'p-3.5 rounded-2xl bg-navy-950 border border-white/10 flex items-center justify-between gap-2';
-                div.innerHTML = `
-                    <div class="min-w-0">
-                        <h4 class="text-sm font-bold text-white truncate">${acc.name}</h4>
-                        <p class="text-[11px] text-slate-400 truncate" dir="ltr">${acc.user}</p>
-                    </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <button onclick='connectXtreamAccount(${JSON.stringify(acc)}, false)' class="px-3.5 py-1.5 rounded-xl bg-emerald-500 text-navy-950 text-xs font-black cursor-pointer">
-                            دخول
-                        </button>
-                        <button onclick="deleteSavedAccount(${idx})" class="w-8 h-8 rounded-xl bg-red-500/15 text-red-400 hover:bg-red-500 hover:text-white flex items-center justify-center cursor-pointer">
-                            <i class="fa-solid fa-trash text-xs"></i>
-                        </button>
-                    </div>
-                `;
-                container.appendChild(div);
-            });
-        }
-
-        function deleteSavedAccount(idx) {
-            appState.savedAccounts.splice(idx, 1);
-            localStorage.setItem('smarters_accounts_v3', JSON.stringify(appState.savedAccounts));
-            renderSavedAccounts();
-            updateAllUIStats();
-        }
-
-        function refreshActiveSubscription() {
-            if (appState.mode === 'xtream' && appState.credentials) {
-                connectXtreamAccount(appState.credentials, false);
-            } else {
-                openModal('login-modal');
-            }
-        }
-
-        function updateAllUIStats() {
-            document.getElementById('live-count-badge').textContent = `${appState.liveStreams.length} قناة`;
-            document.getElementById('movies-count-badge').textContent = `${appState.vodStreams.length} فيلم`;
-            document.getElementById('series-count-badge').textContent = `${appState.seriesList.length} مسلسل`;
-            document.getElementById('fav-count-label').textContent = `${appState.favorites.length} محفوظة`;
-            document.getElementById('saved-accounts-count').textContent = `${appState.savedAccounts.length} حسابات`;
-
-            const badge = document.getElementById('connection-badge');
-            if (appState.mode === 'xtream' || appState.mode === 'm3u') {
-                badge.textContent = 'متصل';
-                badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
-                document.getElementById('active-playlist-label').textContent = appState.credentials.name;
-            }
-
-            document.getElementById('home-account-title').textContent = appState.accountInfo.username;
-            document.getElementById('home-account-expiry').textContent = `حالة الاشتراك: ${appState.accountInfo.status} • تاريخ الانتهاء: ${appState.accountInfo.expDate}`;
-            document.getElementById('home-expiry-short').textContent = appState.accountInfo.expDate;
-
-            document.getElementById('acc-username').textContent = appState.accountInfo.username;
-            document.getElementById('acc-status').textContent = appState.accountInfo.status;
-            document.getElementById('acc-exp-date').textContent = appState.accountInfo.expDate;
-            document.getElementById('acc-connections').textContent = `${appState.accountInfo.activeCons} / ${appState.accountInfo.maxCons}`;
-            document.getElementById('acc-content-summary').textContent = `${appState.liveStreams.length} قناة • ${appState.vodStreams.length} فيلم • ${appState.seriesList.length} مسلسل`;
-        }
-
-        function togglePlayerFullscreen() {
-            const el = document.getElementById('player-wrapper');
-            if (!document.fullscreenElement) el.requestFullscreen().catch(() => {});
-            else document.exitFullscreen();
-        }
-
-        function togglePiP() {
-            const video = document.getElementById('hls-video');
-            if (document.pictureInPictureElement) document.exitPictureInPicture().catch(() => {});
-            else if (video.requestPictureInPicture) video.requestPictureInPicture().catch(() => {});
-        }
-
-        function showLoader(title, sub) {
-            document.getElementById('loader-title').textContent = title;
-            document.getElementById('loader-sub').textContent = sub;
-            document.getElementById('global-loader').classList.remove('hidden');
-        }
-
-        function hideLoader() {
-            document.getElementById('global-loader').classList.add('hidden');
-        }
-
-        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
-        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
-
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const styles = {
-                success: 'border-emerald-400/60 bg-navy-900/95 text-emerald-300',
-                error: 'border-red-400/60 bg-navy-900/95 text-red-300',
-                info: 'border-cyan-400/60 bg-navy-900/95 text-cyan-200'
-            };
-            const icons = {
-                success: 'fa-circle-check text-emerald-400',
-                error: 'fa-circle-exclamation text-red-400',
-                info: 'fa-circle-info text-cyan-400'
-            };
-            toast.className = `glass-panel px-4 py-3 rounded-2xl border shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-bold transition-all duration-300 ${styles[type]}`;
-            toast.innerHTML = `<i class="fa-solid ${icons[type]} text-base"></i><span>${message}</span>`;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                setTimeout(() => toast.remove(), 300);
-            }, 3000);
-        }
-
-        function updateClock() {
-            const now = new Date();
-            document.getElementById('live-clock').textContent = now.toLocaleTimeString('en-GB');
-            document.getElementById('live-date').textContent = now.toLocaleDateString('ar-SA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            setInterval(updateClock, 1000);
-            updateClock();
-            updateAllUIStats();
-
-            const lastAcc = localStorage.getItem('smarters_active_account_v3');
-            if (lastAcc) {
-                try {
-                    const parsed = JSON.parse(lastAcc);
-                    if (parsed && parsed.server && parsed.user && parsed.pass) {
-                        connectXtreamAccount(parsed, false);
-                    }
-                } catch (e) {}
-            }
+      }
+
+      // تحميل إعدادات أزرار القنوات الإضافية
+      function loadCustomButtons() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(BUTTONS_STORAGE_KEY) || 'null');
+          if (Array.isArray(saved)) return saved.slice(0, 30).map((item, i) => ({
+            label: String(item.label || `القناة ${i + 1}`).slice(0, 40),
+            url: String(item.url || '')
+          }));
+        } catch { /* استخدام الإعدادات الافتراضية */ }
+        return Array.from({ length: 5 }, (_, i) => ({ label: `القناة ${i + 1}`, url: i === 0 ? DEFAULT_STREAM_URL : '' }));
+      }
+
+      let streamButtons = loadCustomButtons();
+
+      function saveCustomButtons() {
+        try { localStorage.setItem(BUTTONS_STORAGE_KEY, JSON.stringify(streamButtons)); }
+        catch { setAdminStatus('تعذّر حفظ إعدادات الأزرار في المتصفح.', true); }
+        renderCustomButtons();
+        renderAdminStreamButtons();
+      }
+
+      function renderCustomButtons() {
+        customButtons.replaceChildren();
+        streamButtons.forEach((item, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'btn-hover min-h-[48px] px-3 py-3 rounded-xl bg-navy-800 border border-white/10 text-slate-100 font-bold text-sm';
+          button.textContent = item.label || `القناة ${index + 1}`;
+          button.addEventListener('click', () => {
+            const url = validateUrl(item.url);
+            if (!url) { setStatus('هذا الزر لا يحتوي على رابط صالح حتى الآن.', true); return; }
+            const tab = window.open(url, '_blank', 'noopener,noreferrer');
+            setStatus(tab ? 'تم فتح البث في تبويب جديد.' : 'تعذّر فتح تبويب جديد؛ اسمح بالنوافذ المنبثقة. ', !tab);
+          });
+          customButtons.appendChild(button);
         });
-    </script>
+      }
+
+      function renderAdminStreamButtons() {
+        adminStreamButtons.replaceChildren();
+        streamButtons.forEach((item, index) => {
+          const row = document.createElement('div');
+          row.className = 'grid grid-cols-1 sm:grid-cols-[1fr_2fr_auto] gap-2';
+          const label = document.createElement('input');
+          label.type = 'text'; label.maxLength = 40; label.value = item.label;
+          label.placeholder = `اسم الزر ${index + 1}`;
+          label.className = 'min-w-0 px-3 py-2.5 rounded-lg bg-[#081321] border border-white/10 text-slate-100 text-sm';
+          label.setAttribute('aria-label', `اسم الزر ${index + 1}`);
+          label.addEventListener('input', () => { streamButtons[index].label = label.value; renderCustomButtons(); });
+          const url = document.createElement('input');
+          url.type = 'url'; url.inputMode = 'url'; url.dir = 'ltr'; url.value = item.url;
+          url.placeholder = 'https://example.com/stream.m3u8';
+          url.className = 'min-w-0 px-3 py-2.5 rounded-lg bg-[#081321] border border-white/10 text-slate-100 text-left text-xs font-mono';
+          url.setAttribute('aria-label', `رابط الزر ${index + 1}`);
+          url.addEventListener('input', () => { streamButtons[index].url = url.value.trim(); });
+          const remove = document.createElement('button');
+          remove.type = 'button'; remove.textContent = 'حذف';
+          remove.className = 'px-4 py-2 rounded-lg bg-burgundy-800 text-amber-100 text-xs font-bold';
+          remove.addEventListener('click', () => { streamButtons.splice(index, 1); saveCustomButtons(); });
+          row.append(label, url, remove);
+          adminStreamButtons.appendChild(row);
+        });
+      }
+
+      /**
+       * حفظ رابط البث وجميع النصوص السبعة في localStorage
+       */
+      function saveAllAdminSettings() {
+        const validUrl = validateUrl(adminStreamUrl.value);
+        if (!validUrl) {
+          setAdminStatus('الرجاء إدخال رابط HTTP أو HTTPS صالح قبل الحفظ.', true);
+          return;
+        }
+
+        const updatedTexts = {
+          mainTitle: inputMainTitle.value.trim() || DEFAULT_TEXTS.mainTitle,
+          subTitle: inputSubTitle.value.trim() || DEFAULT_TEXTS.subTitle,
+          screenTitle: inputScreenTitle.value.trim() || DEFAULT_TEXTS.screenTitle,
+          screenSubtitle: inputScreenSubtitle.value.trim() || DEFAULT_TEXTS.screenSubtitle,
+          buttonText: inputButtonText.value.trim() || DEFAULT_TEXTS.buttonText,
+          helperText: inputHelperText.value.trim() || DEFAULT_TEXTS.helperText,
+          footerText: inputFooterText.value.trim() || DEFAULT_TEXTS.footerText
+        };
+
+        try {
+          localStorage.setItem(URL_STORAGE_KEY, validUrl);
+          localStorage.setItem(TEXTS_STORAGE_KEY, JSON.stringify(updatedTexts));
+          localStorage.setItem(BUTTONS_STORAGE_KEY, JSON.stringify(streamButtons));
+          adminStreamUrl.value = validUrl;
+          applyTextsToUI(updatedTexts);
+          setAdminStatus('تم حفظ رابط البث وجميع النصوص وتحديث الواجهة بنجاح.');
+        } catch {
+          setAdminStatus('تعذّر الحفظ في التخزين المحلي للمتصفح.', true);
+        }
+      }
+
+      /**
+       * استعادة النصوص الافتراضية السبعة وحفظها
+       */
+      function restoreDefaultTexts() {
+        const defaultsCopy = { ...DEFAULT_TEXTS };
+        try {
+          localStorage.setItem(TEXTS_STORAGE_KEY, JSON.stringify(defaultsCopy));
+        } catch {
+          // تجاهل أخطاء التخزين إن وجدت
+        }
+        applyTextsToUI(defaultsCopy);
+        setAdminStatus('تمت استعادة جميع النصوص الافتراضية بنجاح.');
+      }
+
+      /**
+       * نسخ رابط البث من لوحة الأدمن
+       */
+      function copyAdminUrl() {
+        const validUrl = validateUrl(adminStreamUrl.value);
+        if (!validUrl) {
+          setAdminStatus('تحقق من صحة الرابط قبل النسخ.', true);
+          return;
+        }
+
+        adminStreamUrl.focus();
+        adminStreamUrl.select();
+        adminStreamUrl.setSelectionRange(0, adminStreamUrl.value.length);
+
+        try {
+          if (document.execCommand('copy')) {
+            setAdminStatus('تم نسخ رابط البث إلى الحافظة.');
+            return;
+          }
+        } catch {
+          // الانتقال للطريقة البديلة
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(validUrl)
+            .then(() => setAdminStatus('تم نسخ رابط البث إلى الحافظة.'))
+            .catch(() => setAdminStatus('تم تحديد الرابط؛ انسخه يدويًا.', true));
+        } else {
+          setAdminStatus('تم تحديد الرابط؛ انسخه يدويًا.', true);
+        }
+      }
+
+      // تهيئة البيانات المحفوظة عند تحميل الصفحة
+      adminStreamUrl.value = loadSavedUrl();
+      applyTextsToUI(loadSavedTexts());
+      renderCustomButtons();
+
+      // ربط الأحداث
+      toggleAdminBtn.addEventListener('click', () => {
+        const isHidden = adminPanel.hasAttribute('hidden');
+        if (isHidden) {
+          const enteredPassword = window.prompt('أدخل كلمة مرور لوحة التحكم:');
+          if (enteredPassword !== ADMIN_PASSWORD) {
+            if (enteredPassword !== null) window.alert('كلمة المرور غير صحيحة.');
+            return;
+          }
+          adminPanel.removeAttribute('hidden');
+          renderAdminStreamButtons();
+          adminStreamUrl.value = loadSavedUrl();
+          applyTextsToUI(loadSavedTexts());
+          setAdminStatus('');
+        } else {
+          adminPanel.setAttribute('hidden', '');
+        }
+      });
+
+      closeAdminBtn.addEventListener('click', () => {
+        adminPanel.setAttribute('hidden', '');
+      });
+
+      playButton.addEventListener('click', launchSilentVlcStream);
+      addStreamButton.addEventListener('click', () => {
+        if (streamButtons.length >= 30) { setAdminStatus('الحد الأقصى 30 زرًا.', true); return; }
+        streamButtons.push({ label: `القناة ${streamButtons.length + 1}`, url: '' });
+        saveCustomButtons();
+      });
+      saveAllAdminBtn.addEventListener('click', saveAllAdminSettings);
+      restoreDefaultsBtn.addEventListener('click', restoreDefaultTexts);
+      copyAdminUrlBtn.addEventListener('click', copyAdminUrl);
+    })();
+  </script>
 </body>
 </html>
