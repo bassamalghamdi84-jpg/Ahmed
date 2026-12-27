@@ -7,47 +7,37 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2305070f'/><circle cx='50' cy='50' r='20' fill='none' stroke='%2300e5ff' stroke-width='4'/><circle cx='50' cy='50' r='8' fill='%2300e5ff'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&family=Almarai:wght@400;700;800&family=Amiri:wght@400;700&family=Changa:wght@400;600;700;800&family=El+Messiri:wght@400;600;700&family=Lalezar&family=Reem+Kufi:wght@400;600;700&family=Noto+Kufi+Arabic:wght@400;600;700;900&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dashjs@4.7.4/dist/dash.all.min.js"></script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-:root{
-  --bg-0:#02040a;--cyan:#00e5ff;--magenta:#ff2bd6;--violet:#8b5cf6;--lime:#a3ff12;--amber:#ffb020;
-  --accent:#00e5ff;--accent-2:#ff2bd6;
-  --text:#e8f6ff;--text-dim:#7a8ba3;
-  --panel:rgba(8,16,30,.72);--panel-2:rgba(12,22,42,.82);
-  --border:rgba(0,229,255,.22);--border-2:rgba(0,229,255,.45);
-  --glow:rgba(0,229,255,.5);--glow-2:rgba(255,43,214,.5);
-  --font-ar:'Cairo',sans-serif;--font-en:'Orbitron',sans-serif;
-  --title-color:#fff;--subtitle-color:#7a8ba3;--btn-color:#e8f6ff;
-  --scale:1;
-}
+:root{--bg-0:#02040a;--cyan:#00e5ff;--magenta:#ff2bd6;--violet:#8b5cf6;--lime:#a3ff12;--amber:#ffb020;--accent:#00e5ff;--accent-2:#ff2bd6;--text:#e8f6ff;--text-dim:#7a8ba3;--panel:rgba(8,16,30,.72);--panel-2:rgba(12,22,42,.82);--border:rgba(0,229,255,.22);--border-2:rgba(0,229,255,.45);--glow:rgba(0,229,255,.5);--glow-2:rgba(255,43,214,.5);--font-ar:'Cairo',sans-serif;--font-en:'Orbitron',sans-serif;--title-color:#fff;--subtitle-color:#7a8ba3;--btn-color:#e8f6ff;--scale:1}
 *{box-sizing:border-box;font-family:var(--font-ar)}
 html{font-size:calc(16px * var(--scale));scroll-behavior:smooth}
-body{margin:0;min-height:100vh;color:var(--text);overflow-x:hidden;position:relative;background:var(--bg-0);
-  background-image:radial-gradient(circle at 20% 10%,rgba(0,229,255,.12),transparent 45%),radial-gradient(circle at 80% 90%,rgba(255,43,214,.12),transparent 45%)}
+body{margin:0;min-height:100vh;color:var(--text);overflow-x:hidden;position:relative;background:var(--bg-0);background-image:radial-gradient(circle at 20% 10%,rgba(0,229,255,.12),transparent 45%),radial-gradient(circle at 80% 90%,rgba(255,43,214,.12),transparent 45%)}
 #bg-layer{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 #bg-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #bg-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,229,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.08) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(circle at 50% 40%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(circle at 50% 40%,#000 30%,transparent 80%);animation:gridMove 20s linear infinite}
 @keyframes gridMove{0%{background-position:0 0}100%{background-position:44px 44px}}
 #bg-scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,229,255,.03) 0 2px,transparent 2px 4px);pointer-events:none}
-
 .content-layer{position:relative;z-index:10}
 .max-shell{max-width:520px;margin:0 auto;padding:20px 16px 60px}
-
+body.layout-compact .max-shell{max-width:460px}
+body.layout-theater .max-shell{max-width:760px}
+body.layout-list .channels-grid{grid-template-columns:1fr 1fr}
 .hud{position:relative;background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--border);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);transition:border-color .25s,box-shadow .25s}
 .hud::before,.hud::after{content:"";position:absolute;width:14px;height:14px;pointer-events:none;border:2px solid var(--accent)}
 .hud::before{top:0;right:0;border-left:0;border-bottom:0}
 .hud::after{bottom:0;left:0;border-right:0;border-top:0}
 .hud:hover{border-color:var(--border-2);box-shadow:0 0 24px rgba(0,229,255,.15)}
 .hud-card{padding:16px}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 10px;font-weight:800;font-size:11px;cursor:pointer;border:1px solid var(--border);background:var(--panel-2);color:var(--btn-color);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:all .2s;position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
-.btn:hover{border-color:var(--accent);background:rgba(0,229,255,.1);transform:translateY(-1px);box-shadow:0 6px 24px rgba(0,229,255,.25)}
+@keyframes slideInUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 10px;font-weight:800;font-size:11px;cursor:pointer;border:1px solid var(--border);background:var(--panel-2);color:var(--btn-color);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:all .2s;position:relative;overflow:hidden}
+.btn:hover{border-color:var(--accent);background:rgba(0,229,255,.1);transform:translateY(-1px)}
 .btn:active{transform:translateY(0) scale(.97)}
-.btn.primary{background:linear-gradient(135deg,rgba(0,229,255,.9),rgba(139,92,246,.9));border-color:transparent;color:#02040a;font-weight:900;box-shadow:0 6px 28px rgba(0,229,255,.45)}
+.btn.primary{background:linear-gradient(135deg,rgba(0,229,255,.9),rgba(139,92,246,.9));border-color:transparent;color:#02040a;font-weight:900}
 .btn.danger{background:rgba(255,43,214,.15);border-color:rgba(255,43,214,.5);color:#ffb3ee}
 .btn.green{background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.5);color:#6ee7b7}
 .btn.purple{background:rgba(139,92,246,.15);border-color:rgba(139,92,246,.5);color:#c4b5fd}
@@ -55,20 +45,17 @@ body{margin:0;min-height:100vh;color:var(--text);overflow-x:hidden;position:rela
 .btn.xs{padding:4px 6px;font-size:9px;gap:3px}
 .btn-row{display:flex;gap:6px;flex-wrap:nowrap}
 .btn-row > *{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 12px}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}
 .brand-logo{width:48px;height:48px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px;color:#02040a;font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--violet));clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);box-shadow:0 0 24px rgba(0,229,255,.5);overflow:hidden}
-.brand-title{font-family:var(--font-en);font-weight:900;font-size:16px;letter-spacing:1px;color:var(--title-color);line-height:1.1}
+.brand-title{font-family:var(--font-en);font-weight:900;font-size:16px;letter-spacing:1px;color:var(--title-color)}
 .brand-sub{font-size:11px;color:var(--subtitle-color);letter-spacing:2px;margin-top:2px}
-.live-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;font-size:10px;font-weight:800;color:var(--cyan);background:rgba(0,229,255,.1);border:1px solid var(--border-2);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.live-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;font-size:10px;font-weight:800;color:var(--cyan);background:rgba(0,229,255,.1);border:1px solid var(--border-2)}
 .live-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:blink 1.2s infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-
-.kicker{font-family:var(--font-en);font-size:10px;letter-spacing:4px;color:var(--cyan);text-transform:uppercase;font-weight:700;text-align:center;margin-bottom:6px}
+.kicker{font-family:var(--font-en);font-size:10px;letter-spacing:4px;color:var(--cyan);text-align:center;margin-bottom:6px;font-weight:700}
 .h-main{font-family:var(--font-ar);font-size:26px;font-weight:900;color:var(--title-color);text-align:center;line-height:1.2;text-shadow:0 0 30px rgba(0,229,255,.35)}
 .h-sub{text-align:center;font-size:12px;color:var(--subtitle-color);margin-top:4px}
-
 .stage{position:relative;background:#000;border:1px solid var(--border);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);overflow:hidden;aspect-ratio:16/9;min-height:220px}
 .stage-scan{position:absolute;left:0;right:0;top:0;height:2px;z-index:40;pointer-events:none;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 12px var(--cyan);animation:scanLine 4s linear infinite}
 @keyframes scanLine{0%{top:0%}100%{top:100%}}
@@ -78,16 +65,15 @@ body{margin:0;min-height:100vh;color:var(--text);overflow-x:hidden;position:rela
 .stage-corner.bl{bottom:8px;left:8px;border-right:0;border-top:0}
 .stage-corner.br{bottom:8px;right:8px;border-left:0;border-top:0}
 .stage-hud-top{position:absolute;top:0;left:0;right:0;z-index:25;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;pointer-events:none}
-.stage-btn{pointer-events:auto;width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:rgba(0,10,20,.7);border:1px solid var(--border-2);color:var(--cyan);cursor:pointer;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);transition:all .2s;font-size:13px}
-.stage-btn:hover{background:rgba(0,229,255,.2);box-shadow:0 0 16px var(--glow);transform:scale(1.05)}
+.stage-btn{pointer-events:auto;width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:rgba(0,10,20,.7);border:1px solid var(--border-2);color:var(--cyan);cursor:pointer;font-size:13px}
+.stage-btn:hover{background:rgba(0,229,255,.2);transform:scale(1.05)}
 .stage-idle{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
 .stage-idle .ring{width:70px;height:70px;border-radius:50%;border:3px solid var(--cyan);display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--cyan);box-shadow:0 0 24px var(--glow);margin-bottom:12px;animation:pulseRing 2s ease-in-out infinite}
 @keyframes pulseRing{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .stage-idle .t{font-family:var(--font-en);font-weight:900;font-size:16px;color:var(--title-color);letter-spacing:2px;margin-bottom:6px}
 .stage-idle .s{font-size:11px;color:var(--subtitle-color);max-width:280px;line-height:1.6}
 .stage-hud-bottom{position:absolute;bottom:0;left:0;right:0;z-index:25;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;font-size:11px;background:linear-gradient(0deg,rgba(0,0,0,.85),transparent)}
-.src-label{color:var(--cyan);font-family:var(--font-tech);letter-spacing:1px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
-
+.src-label{color:var(--cyan);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
 #stage-watermark{position:absolute;z-index:50;pointer-events:none;display:none;transition:opacity .3s;filter:drop-shadow(0 0 6px rgba(0,229,255,.4))}
 #stage-watermark.pos-tr{top:12px;right:12px}
 #stage-watermark.pos-tl{top:12px;left:12px}
@@ -95,123 +81,102 @@ body{margin:0;min-height:100vh;color:var(--text);overflow-x:hidden;position:rela
 #stage-watermark.pos-bl{bottom:12px;left:12px}
 #stage-watermark.pos-center{top:50%;left:50%;transform:translate(-50%,-50%)}
 #stage-watermark img{display:block;object-fit:contain}
-
-/* زر PiP */
-#pip-btn{position:absolute;bottom:12px;left:12px;z-index:60;width:38px;height:38px;display:none;align-items:center;justify-content:center;background:rgba(0,10,20,.85);border:1px solid var(--border-2);color:var(--cyan);cursor:pointer;font-size:16px;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);transition:all .2s}
-#pip-btn:hover{background:rgba(0,229,255,.25);box-shadow:0 0 16px var(--glow);transform:scale(1.1)}
+#pip-btn{position:absolute;bottom:12px;left:12px;z-index:60;width:38px;height:38px;display:none;align-items:center;justify-content:center;background:rgba(0,10,20,.85);border:1px solid var(--border-2);color:var(--cyan);cursor:pointer;font-size:16px}
+#pip-btn:hover{background:rgba(0,229,255,.25);transform:scale(1.1)}
 #pip-btn.active{background:var(--cyan);color:#02040a}
-
 .channels-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .ch-card{position:relative;padding:6px 4px 5px;cursor:pointer;transition:all .25s;background:var(--panel);border:1px solid var(--border);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);display:flex;flex-direction:column;align-items:center;gap:4px;overflow:hidden;text-align:center;min-height:78px}
-.ch-card:hover{border-color:var(--border-2);background:var(--panel-2);transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,229,255,.25)}
+.ch-card:hover{border-color:var(--border-2);background:var(--panel-2);transform:translateY(-2px)}
 .ch-card.active{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan);background:rgba(0,229,255,.08)}
-.ch-logo{width:32px;height:32px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;background:linear-gradient(135deg,var(--cyan),var(--violet));clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);box-shadow:0 0 14px rgba(0,229,255,.4);margin-top:2px}
+.ch-logo{width:32px;height:32px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;background:linear-gradient(135deg,var(--cyan),var(--violet));box-shadow:0 0 14px rgba(0,229,255,.4);margin-top:2px}
 .ch-name{font-weight:800;font-size:9px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%;padding:0 2px}
 .ch-cat{font-size:8px;color:var(--text-dim);width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
-.ch-open{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:rgba(0,10,20,.85);border:1px solid var(--border-2);color:var(--cyan);font-size:10px;display:flex;align-items:center;justify-content:center;z-index:6;text-decoration:none;opacity:1}
+.ch-open{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:rgba(0,10,20,.85);border:1px solid var(--border-2);color:var(--cyan);font-size:10px;display:flex;align-items:center;justify-content:center;z-index:6;text-decoration:none}
 .ch-open:hover{background:var(--cyan);color:#02040a;transform:scale(1.15)}
-
-.search-input{width:100%;padding:10px 14px;font-size:12px;background:var(--panel-2);border:1px solid var(--border);color:var(--text);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);outline:none}
-.search-input:focus{border-color:var(--cyan);box-shadow:0 0 16px rgba(0,229,255,.2)}
+.search-input{width:100%;padding:10px 14px;font-size:12px;background:var(--panel-2);border:1px solid var(--border);color:var(--text);outline:none}
+.search-input:focus{border-color:var(--cyan)}
 .cats{display:flex;flex-wrap:wrap;gap:5px}
-.cat{padding:5px 10px;font-size:10px;font-weight:800;cursor:pointer;background:rgba(0,229,255,.06);border:1px solid var(--border);color:var(--text-dim);clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px);transition:all .2s}
+.cat{padding:5px 10px;font-size:10px;font-weight:800;cursor:pointer;background:rgba(0,229,255,.06);border:1px solid var(--border);color:var(--text-dim);transition:all .2s}
 .cat:hover{color:var(--cyan);border-color:var(--border-2)}
 .cat.active{background:linear-gradient(135deg,var(--cyan),var(--violet));color:#02040a;border-color:transparent;font-weight:900}
-
 .ticker-bar{background:rgba(0,10,20,.85);border-bottom:1px solid var(--border);overflow:hidden;white-space:nowrap;position:relative;z-index:15}
 .ticker-track{display:inline-block;padding:7px 0;font-size:11px;font-weight:700;color:var(--cyan);letter-spacing:1px;animation:tick 28s linear infinite}
 @keyframes tick{0%{transform:translateX(100%)}100%{transform:translateX(-100%)}}
-
 #toast-root{position:fixed;bottom:16px;left:16px;z-index:9999;display:flex;flex-direction:column;gap:8px;max-width:90vw}
-.toast-item{background:rgba(0,10,20,.92);color:var(--cyan);border:1px solid var(--border-2);padding:10px 14px;font-size:11px;font-weight:700;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);box-shadow:0 0 24px rgba(0,229,255,.3);animation:fadeIn .25s;border-right:3px solid var(--cyan)}
+.toast-item{background:rgba(0,10,20,.92);color:var(--cyan);border:1px solid var(--border-2);padding:10px 14px;font-size:11px;font-weight:700;box-shadow:0 0 24px rgba(0,229,255,.3);border-right:3px solid var(--cyan)}
 .toast-item.success{color:var(--lime);border-right-color:var(--lime)}
 .toast-item.error{color:#ff6b81;border-right-color:#ff6b81}
-
-/* ==== إشعار داخل الصفحة (In-page Notification) ==== */
-#notification-banner{
-  position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-100px);
-  z-index:9998;
-  display:flex;align-items:center;gap:10px;
-  padding:12px 18px;
-  background:linear-gradient(135deg,rgba(0,229,255,.15),rgba(139,92,246,.15));
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border:1px solid var(--accent);
-  border-radius:8px;
-  box-shadow:0 0 32px rgba(0,229,255,.4),0 8px 32px rgba(0,0,0,.5);
-  min-width:280px;max-width:90vw;
-  transition:all .5s cubic-bezier(.2,.8,.2,1);
-  opacity:0;pointer-events:none;
-}
-#notification-banner.show{
-  transform:translateX(-50%) translateY(0);
-  opacity:1;pointer-events:auto;
-}
-#notification-banner .icon{
-  width:40px;height:40px;flex-shrink:0;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(135deg,var(--cyan),var(--violet));
-  font-size:20px;color:#02040a;
-}
+#notification-banner{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-100px);z-index:9998;display:flex;align-items:center;gap:10px;padding:12px 18px;background:rgba(4,10,20,.95);backdrop-filter:blur(20px);border:1px solid var(--accent);min-width:280px;max-width:90vw;transition:all .5s cubic-bezier(.2,.8,.2,1);opacity:0;pointer-events:none;box-shadow:0 0 32px rgba(0,229,255,.4)}
+#notification-banner.show{transform:translateX(-50%) translateY(0);opacity:1;pointer-events:auto}
+#notification-banner .icon{width:40px;height:40px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--cyan),var(--violet));font-size:20px;color:#02040a}
 #notification-banner .content{flex:1;min-width:0}
-#notification-banner .title{
-  font-size:13px;font-weight:900;color:var(--accent);
-  margin-bottom:2px;
-}
-#notification-banner .body{
-  font-size:11px;color:var(--text);font-weight:700;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
-#notification-banner .close{
-  width:24px;height:24px;border-radius:50%;
-  background:rgba(255,255,255,.1);border:0;
-  color:var(--text);cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  font-size:14px;flex-shrink:0;
-}
-#notification-banner .close:hover{background:rgba(255,255,255,.2)}
-
-/* ==== مؤشر الإشعارات ==== */
-#notif-indicator{
-  position:fixed;bottom:16px;right:16px;z-index:9999;
-  padding:6px 12px;font-size:10px;font-weight:800;
-  background:rgba(0,10,20,.92);border:1px solid var(--border);
-  color:var(--cyan);border-radius:99px;
-  display:none;align-items:center;gap:6px;
-  font-family:var(--font-tech);
-}
-#notif-indicator.show{display:flex}
-#notif-indicator .dot{width:6px;height:6px;border-radius:50%;background:var(--lime);animation:blink 1s infinite}
-
-/* لوحة الإدارة */
+#notification-banner .title{font-size:13px;font-weight:900;color:var(--accent);margin-bottom:2px}
+#notification-banner .body{font-size:11px;color:var(--text);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#notification-banner .close{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.1);border:0;color:var(--text);cursor:pointer;font-size:14px;flex-shrink:0}
+#floating-badges{position:fixed;inset:0;z-index:60;pointer-events:none}
+.floating-badge{position:fixed;pointer-events:auto;padding:8px 14px;font-size:12px;font-weight:800;background:rgba(0,10,20,.9);color:var(--cyan);border:1px solid var(--cyan);box-shadow:0 0 24px rgba(0,229,255,.4);cursor:pointer;transition:all .3s;text-decoration:none;display:inline-flex;align-items:center;gap:6px;animation:badgeFloat 3s ease-in-out infinite}
+.floating-badge:hover{transform:scale(1.08)}
+@keyframes badgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.floating-badge.pos-tr{top:80px;right:16px}
+.floating-badge.pos-tl{top:80px;left:16px}
+.floating-badge.pos-br{bottom:80px;right:16px}
+.floating-badge.pos-bl{bottom:80px;left:16px}
+.floating-badge.pos-mr{top:50%;right:8px;transform:translateY(-50%)}
+.floating-badge.pos-ml{top:50%;left:8px;transform:translateY(-50%)}
 #admin-drawer{background:rgba(2,4,10,.97);backdrop-filter:blur(16px)}
 .admin-top{background:rgba(8,16,30,.95);border-bottom:1px solid var(--border);padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .admin-tabs{background:#050810;border-left:1px solid var(--border);padding:8px;display:flex;flex-direction:row;gap:5px;overflow-x:auto;flex-shrink:0}
 @media(min-width:768px){.admin-tabs{flex-direction:column;width:200px;overflow-x:visible}}
-.admin-tab{padding:8px 12px;font-size:11px;font-weight:800;cursor:pointer;background:transparent;border:1px solid transparent;color:var(--text-dim);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);text-align:right;white-space:nowrap}
+.admin-tab{padding:8px 12px;font-size:11px;font-weight:800;cursor:pointer;background:transparent;border:1px solid transparent;color:var(--text-dim);text-align:right;white-space:nowrap}
 .admin-tab:hover{color:var(--cyan);border-color:var(--border)}
 .admin-tab.active{background:linear-gradient(135deg,rgba(0,229,255,.15),rgba(139,92,246,.15));color:var(--cyan);border-color:var(--cyan);font-weight:900}
 .admin-body{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:14px}
-.admin-input,.admin-textarea,.admin-select{width:100%;padding:8px 10px;font-size:12px;background:var(--panel-2);border:1px solid var(--border);color:var(--text);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);outline:none}
+.admin-input,.admin-textarea,.admin-select{width:100%;padding:8px 10px;font-size:12px;background:var(--panel-2);border:1px solid var(--border);color:var(--text);outline:none}
 .admin-input:focus,.admin-textarea:focus,.admin-select:focus{border-color:var(--cyan);box-shadow:0 0 12px rgba(0,229,255,.2)}
 .admin-label{font-size:10px;font-weight:800;color:var(--cyan);margin-bottom:4px;display:block}
-.admin-row{background:var(--panel);border:1px solid var(--border);padding:10px;display:flex;flex-direction:column;gap:6px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.admin-row{background:var(--panel);border:1px solid var(--border);padding:10px;display:flex;flex-direction:column;gap:6px}
 .admin-row-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
 .admin-mini{display:flex;align-items:center;justify-content:center;width:30px;height:30px;background:var(--panel-2);border:1px solid var(--border);color:var(--cyan);cursor:pointer;font-size:12px}
 .admin-mini:hover{border-color:var(--cyan);background:rgba(0,229,255,.1)}
-
-/* المعاينة */
+.color-template{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.ct-btn{padding:8px;display:flex;flex-direction:column;gap:6px;cursor:pointer;background:var(--panel);border:1px solid var(--border);font-size:10px;font-weight:800;color:var(--text)}
+.ct-btn:hover{border-color:var(--cyan)}
+.ct-btn.active{border-color:var(--cyan);box-shadow:0 0 12px rgba(0,229,255,.3)}
+.ct-preview{width:100%;height:36px;border-radius:3px;display:flex;overflow:hidden}
+.ct-preview > div{flex:1}
+.ct-name{text-align:center;font-size:9px;letter-spacing:1px}
+.layout-template{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.lt-btn{padding:8px;display:flex;flex-direction:column;gap:6px;cursor:pointer;background:var(--panel);border:1px solid var(--border);font-size:10px;font-weight:800;color:var(--text);text-align:center}
+.lt-btn:hover{border-color:var(--cyan)}
+.lt-btn.active{border-color:var(--cyan);box-shadow:0 0 12px rgba(0,229,255,.3)}
+.lt-preview{width:100%;height:40px;background:var(--panel-2);border:1px solid var(--border);display:flex;flex-direction:column;gap:2px;padding:4px}
+.lt-preview .bar{flex:1;background:var(--cyan);opacity:.5}
+.font-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.font-btn{padding:8px 6px;text-align:center;font-size:12px;font-weight:700;cursor:pointer;background:var(--panel);border:1px solid var(--border);color:var(--text)}
+.font-btn:hover{border-color:var(--cyan)}
+.font-btn.active{border-color:var(--cyan);background:rgba(0,229,255,.1)}
+.wm-position-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--panel-2);padding:10px;border:1px solid var(--border)}
+.wm-pos-btn{aspect-ratio:16/10;border:1px solid var(--border);background:var(--panel);color:var(--text-dim);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;font-size:9px;font-weight:800}
+.wm-pos-btn:hover{border-color:var(--cyan);color:var(--cyan)}
+.wm-pos-btn.active{border-color:var(--cyan);background:rgba(0,229,255,.15);color:var(--cyan)}
+.wm-pos-btn .dot{width:12px;height:12px;border-radius:2px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.wm-preview-box{position:relative;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#0a1020,#040810);border:1px solid var(--border);overflow:hidden;margin-top:8px}
+.wm-preview-logo{position:absolute;transition:all .3s;max-width:22%;max-height:22%;object-fit:contain}
+.wm-preview-logo.pos-tr{top:8px;right:8px}
+.wm-preview-logo.pos-tl{top:8px;left:8px}
+.wm-preview-logo.pos-br{bottom:8px;right:8px}
+.wm-preview-logo.pos-bl{bottom:8px;left:8px}
+.wm-preview-logo.pos-center{top:50%;left:50%;transform:translate(-50%,-50%)}
 #preview-section{background:rgba(4,10,20,.95);border-top:2px solid var(--border-2);padding:12px;box-shadow:0 -8px 32px rgba(0,229,255,.2);position:sticky;bottom:0;z-index:95}
 .preview-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .preview-title{font-size:11px;font-weight:800;color:var(--cyan);display:flex;align-items:center;gap:6px}
-.preview-iframe{width:100%;height:280px;border:1px solid var(--border);background:#000;border-radius:4px}
+.preview-iframe{width:100%;height:280px;border:1px solid var(--border);background:#000}
 .preview-actions{display:flex;gap:4px}
-.preview-actions button{padding:4px 8px;font-size:9px;font-weight:800;background:var(--panel-2);border:1px solid var(--border);color:var(--cyan);cursor:pointer;font-family:var(--font-tech)}
-.preview-actions button:hover{border-color:var(--cyan);background:rgba(0,229,255,.15)}
-
+.preview-actions button{padding:4px 8px;font-size:9px;font-weight:800;background:var(--panel-2);border:1px solid var(--border);color:var(--cyan);cursor:pointer}
+.preview-actions button:hover{border-color:var(--cyan)}
 #sync-indicator{position:fixed;bottom:16px;right:16px;z-index:9999;padding:6px 12px;font-size:10px;font-weight:800;background:rgba(0,10,20,.92);border:1px solid var(--lime);color:var(--lime);border-radius:99px;display:none;align-items:center;gap:6px}
 #sync-indicator.show{display:flex}
 #sync-indicator .dot{width:6px;height:6px;border-radius:50%;background:var(--lime);animation:blink 1s infinite}
-
 .hidden{display:none!important}
 .flex{display:flex}.flex-col{flex-direction:column}.flex-1{flex:1}
 .items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}
@@ -230,21 +195,17 @@ body{margin:0;min-height:100vh;color:var(--text);overflow-x:hidden;position:rela
   <div id="bg-scan"></div>
 </div>
 
-<!-- إشعار منبثق داخل الصفحة -->
 <div id="notification-banner">
   <div class="icon" id="notif-icon">📺</div>
   <div class="content">
-    <div class="title" id="notif-title">قناة جديدة</div>
-    <div class="body" id="notif-body">الآن يُبث: اسم القناة</div>
+    <div class="title" id="notif-title">إشعار</div>
+    <div class="body" id="notif-body"></div>
   </div>
   <button class="close" onclick="hideNotificationBanner()">✕</button>
 </div>
 
-<!-- مؤشر المزامنة -->
-<div id="sync-indicator"><span class="dot"></span><span>متصل</span></div>
-
-<!-- مؤشر الإشعارات -->
-<div id="notif-indicator"><span class="dot"></span><span>الإشعارات مفعّلة</span></div>
+<div id="floating-badges"></div>
+<div id="sync-indicator"><span class="dot"></span><span>متصل • تحديث تلقائي</span></div>
 
 <div id="live-ticker" class="ticker-bar">
   <div id="live-ticker-text" class="ticker-track">● ALMOGHANI LIVE ● STREAMING ● ULTRA HD ●</div>
@@ -252,6 +213,7 @@ body{margin:0;min-height:100vh;color:var(--text);overflow-x:hidden;position:rela
 
 <div class="content-layer">
   <div class="max-shell">
+    <div id="top-promo-banner" class="hidden hud hud-card text-center" style="margin-bottom:10px;border-color:var(--border-2)"></div>
 
     <header class="topbar">
       <div class="brand">
@@ -264,15 +226,15 @@ body{margin:0;min-height:100vh;color:var(--text);overflow-x:hidden;position:rela
           <div class="brand-sub" id="header-brand-sub">STREAMING PLATFORM</div>
         </div>
       </div>
-      <div class="live-pill"><span class="live-dot"></span><span id="viewer-count">LIVE</span></div>
+      <div class="live-pill"><span class="live-dot"></span><span>LIVE</span></div>
     </header>
 
     <div id="header-buttons" class="btn-row" style="margin-bottom:12px"></div>
 
     <div class="text-center" style="margin:8px 0 12px">
-      <div class="kicker">ALMOGHANI LIVE</div>
+      <div class="kicker" id="hero-kicker">ALMOGHANI LIVE</div>
       <div class="h-main" id="hero-main-heading">شاهد قنواتك المفضلة</div>
-      <div class="h-sub" id="hero-sub-caption">بث مباشر بجودة عالية</div>
+      <div class="h-sub" id="hero-sub-caption">بث مباشر بجودة عالية — رياضة، أخبار، ترفيه</div>
     </div>
 
     <div class="hud hud-card" style="margin-bottom:12px">
@@ -280,9 +242,7 @@ body{margin:0;min-height:100vh;color:var(--text);overflow-x:hidden;position:rela
         <div class="stage-corner tl"></div><div class="stage-corner tr"></div><div class="stage-corner bl"></div><div class="stage-corner br"></div>
         <div class="stage-scan"></div>
         <div id="stage-watermark" class="pos-tr"><img id="stage-watermark-img" src="" alt=""></div>
-
-        <button id="pip-btn" onclick="togglePiP()" title="تصغير (PiP)"><span id="pip-icon">◱</span></button>
-
+        <button id="pip-btn" onclick="togglePiP()"><span id="pip-icon">◱</span></button>
         <div class="stage-hud-top">
           <button class="stage-btn" onclick="toggleMuteStage()"><span id="stage-top-audio-icon">🔊</span></button>
           <div class="flex gap-2">
@@ -290,16 +250,13 @@ body{margin:0;min-height:100vh;color:var(--text);overflow-x:hidden;position:rela
             <button class="stage-btn" onclick="expandStage()">⤢</button>
           </div>
         </div>
-
         <div id="stage-idle-overlay" class="stage-idle">
           <div class="ring">▶</div>
           <div class="t">ALMOGHANI LIVE</div>
           <div class="s">اختر قناة من القائمة — أو شارك شاشتك للبث المباشر</div>
         </div>
-
         <video id="stage-video" class="hidden" playsinline controls style="width:100%;height:100%;object-fit:contain;background:#000"></video>
         <iframe id="stage-iframe" class="hidden" allow="autoplay; fullscreen" allowfullscreen style="width:100%;height:100%;border:0;background:#000"></iframe>
-
         <div class="stage-hud-bottom">
           <span id="stage-source-label" class="src-label">READY</span>
           <div class="flex gap-2">
@@ -308,7 +265,6 @@ body{margin:0;min-height:100vh;color:var(--text);overflow-x:hidden;position:rela
           </div>
         </div>
       </div>
-
       <div id="stage-buttons" class="btn-row" style="margin-top:10px"></div>
       <div id="active-channel-banner"></div>
     </div>
@@ -317,7 +273,7 @@ body{margin:0;min-height:100vh;color:var(--text);overflow-x:hidden;position:rela
       <div class="flex items-center justify-between" style="margin-bottom:10px">
         <div>
           <div style="font-weight:900;font-size:13px;color:#fff">📺 القنوات المتاحة</div>
-          <div class="text-xs" style="color:var(--text-dim);margin-top:2px;font-size:10px">اضغط على البطاقة للمشاهدة — أو ↗ لفتح القناة في متصفح جديد</div>
+          <div class="text-xs" style="color:var(--text-dim);margin-top:2px;font-size:10px">اضغط للمشاهدة — أو ↗ للفتح في متصفح جديد</div>
         </div>
         <span id="channels-badge" class="live-pill" style="font-size:9px">0</span>
       </div>
@@ -326,7 +282,9 @@ body{margin:0;min-height:100vh;color:var(--text);overflow-x:hidden;position:rela
       <div id="channels-grid" class="channels-grid"></div>
     </div>
 
-    <footer class="text-center" style="padding:6px 0;font-size:10px;color:var(--text-dim);letter-spacing:1px">
+    <div id="bottom-promo-banner" class="hidden hud hud-card text-center" style="margin-bottom:12px"></div>
+
+    <footer class="text-center" style="padding:6px 0;font-size:10px;color:var(--text-dim)">
       ◈ ALMOGHANI LIVE ◈ <a href="https://almoghani.net" target="_blank" style="color:var(--cyan)">almoghani.net</a> ◈
     </footer>
   </div>
@@ -334,7 +292,22 @@ body{margin:0;min-height:100vh;color:var(--text);overflow-x:hidden;position:rela
 
 <div id="toast-root"></div>
 
-<!-- PIN -->
+<div id="maintenance-screen" class="hidden fixed inset-0" style="z-index:90;background:rgba(2,4,10,.97);display:none;align-items:center;justify-content:center;padding:20px">
+  <div class="hud hud-card" style="max-width:400px;text-align:center">
+    <div style="font-size:36px;margin-bottom:12px">🛠️</div>
+    <div class="h-main" style="font-size:20px">الموقع قيد التجهيز</div>
+    <button class="btn sm" onclick="openAdminDrawer()">لوحة الإدارة</button>
+  </div>
+</div>
+
+<div id="popup-modal" class="hidden fixed inset-0" style="z-index:80;background:rgba(0,0,0,.8);align-items:center;justify-content:center;padding:16px">
+  <div class="hud hud-card" style="max-width:380px;text-align:center">
+    <div style="font-size:20px;font-weight:900;color:var(--cyan);margin-bottom:10px;font-family:var(--font-en)">NOTICE</div>
+    <div id="popup-modal-body" class="text-xs" style="color:var(--text-dim);margin-bottom:16px">مرحباً</div>
+    <button class="btn primary sm" onclick="closePopupModal()">حسناً</button>
+  </div>
+</div>
+
 <div id="pin-gate-modal" class="fixed inset-0 hidden" style="z-index:110;background:rgba(2,4,10,.92);backdrop-filter:blur(16px);align-items:center;justify-content:center;padding:16px">
   <div class="hud hud-card" style="max-width:320px;width:100%;text-align:center">
     <div style="width:52px;height:52px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:22px;border:2px solid var(--cyan);color:var(--cyan);box-shadow:0 0 24px var(--glow)">🔐</div>
@@ -348,7 +321,6 @@ body{margin:0;min-height:100vh;color:var(--text);overflow-x:hidden;position:rela
   </div>
 </div>
 
-<!-- لوحة الإدارة -->
 <div id="admin-drawer" class="fixed inset-0 hidden" style="z-index:100;display:flex;flex-direction:column">
   <div class="admin-top">
     <div class="flex items-center gap-3">
@@ -363,6 +335,7 @@ body{margin:0;min-height:100vh;color:var(--text);overflow-x:hidden;position:rela
       <button class="btn purple sm" onclick="testNotification()">🔔 تجربة إشعار</button>
       <button class="btn primary sm" onclick="saveAndApplyAll()">💾 حفظ</button>
       <button class="btn sm" onclick="copyInviteLink()" style="border-color:var(--lime);color:var(--lime)">🔗 رابط</button>
+      <button class="btn danger sm" onclick="lockAdminNow()">🔒</button>
       <button class="btn sm" onclick="closeAdminDrawer()">✕</button>
     </div>
   </div>
@@ -371,15 +344,17 @@ body{margin:0;min-height:100vh;color:var(--text);overflow-x:hidden;position:rela
     <aside class="admin-tabs">
       <button class="admin-tab active" onclick="switchAdminTab('atab-channels',this)">📺 القنوات</button>
       <button class="admin-tab" onclick="switchAdminTab('atab-notifs',this)">🔔 الإشعارات</button>
-      <button class="admin-tab" onclick="switchAdminTab('atab-share',this)">🖥️ مشاركة الشاشة</button>
-      <button class="admin-tab" onclick="switchAdminTab('atab-sync',this)">🌐 المزامنة</button>
       <button class="admin-tab" onclick="switchAdminTab('atab-watermark',this)">💧 الشعار</button>
-      <button class="admin-tab" onclick="switchAdminTab('atab-colors',this)">🎨 الألوان</button>
+      <button class="admin-tab" onclick="switchAdminTab('atab-buttons',this)">🎯 الأزرار</button>
+      <button class="admin-tab" onclick="switchAdminTab('atab-badges',this)">🏷️ العلامات</button>
+      <button class="admin-tab" onclick="switchAdminTab('atab-colors',this)">🎨 القوالب والألوان</button>
+      <button class="admin-tab" onclick="switchAdminTab('atab-fonts',this)">✒️ الخطوط</button>
+      <button class="admin-tab" onclick="switchAdminTab('atab-titles',this)">📝 العناوين</button>
+      <button class="admin-tab" onclick="switchAdminTab('atab-share',this)">🖥️ المشاركة</button>
+      <button class="admin-tab" onclick="switchAdminTab('atab-publish',this)">🚀 النشر</button>
     </aside>
 
     <div class="admin-body">
-
-      <!-- القنوات -->
       <div id="atab-channels" class="admin-tab-panel">
         <div class="hud hud-card">
           <div class="flex items-center justify-between" style="margin-bottom:10px">
@@ -397,85 +372,187 @@ body{margin:0;min-height:100vh;color:var(--text);overflow-x:hidden;position:rela
         </div>
       </div>
 
-      <!-- الإشعارات -->
       <div id="atab-notifs" class="admin-tab-panel hidden">
         <div class="hud hud-card" style="margin-bottom:12px">
-          <div style="font-weight:900;font-size:13px;color:var(--cyan);margin-bottom:8px">🔔 إعدادات الإشعارات الحقيقية</div>
-          <div class="text-xs" style="color:var(--text-dim);margin-bottom:12px;line-height:1.6">
-            الإشعارات الحقيقية تستخدم <b>Web Notifications API</b> — تظهر على سطح المكتب والجوال حتى لو كان المتصفح في الخلفية.
-          </div>
-
-          <div id="notif-permission-status" style="padding:12px;background:var(--panel-2);border:1px solid var(--border);margin-bottom:10px;text-align:center">
-            <div style="font-size:13px;font-weight:800;color:var(--cyan);margin-bottom:4px">حالة الإذن</div>
-            <div id="notif-status-detail" style="font-size:10px;color:var(--text-dim)">—</div>
-          </div>
-
+          <div style="font-weight:900;font-size:13px;color:var(--cyan);margin-bottom:8px">🔔 الإشعارات الحقيقية</div>
+          <div id="notif-status-detail" style="padding:10px;background:var(--panel-2);border:1px solid var(--border);margin-bottom:10px;text-align:center;font-size:12px;font-weight:800;color:var(--cyan)">—</div>
           <div class="btn-row" style="margin-bottom:10px">
-            <button class="btn primary sm" onclick="requestNotificationPermission()">🔔 طلب إذن الإشعارات</button>
+            <button class="btn primary sm" onclick="requestNotificationPermission()">🔔 طلب إذن</button>
             <button class="btn sm" onclick="testNotification()">🧪 تجربة</button>
           </div>
-
-          <label class="flex items-center gap-2 text-xs" style="color:#fff;cursor:pointer;font-size:11px;margin-bottom:6px">
-            <input id="adm-notif-channels" type="checkbox" checked onchange="saveNotifSettings()">
-            <span>إشعار عند تشغيل قناة جديدة</span>
-          </label>
-          <label class="flex items-center gap-2 text-xs" style="color:#fff;cursor:pointer;font-size:11px;margin-bottom:6px">
-            <input id="adm-notif-share" type="checkbox" checked onchange="saveNotifSettings()">
-            <span>إشعار عند بدء مشاركة الشاشة</span>
-          </label>
-          <label class="flex items-center gap-2 text-xs" style="color:#fff;cursor:pointer;font-size:11px;margin-bottom:6px">
-            <input id="adm-notif-sound" type="checkbox" checked onchange="saveNotifSettings()">
-            <span>🔊 صوت مع الإشعار</span>
-          </label>
-          <label class="flex items-center gap-2 text-xs" style="color:#fff;cursor:pointer;font-size:11px;margin-bottom:6px">
-            <input id="adm-notif-inpage" type="checkbox" checked onchange="saveNotifSettings()">
-            <span>إشعار داخل الصفحة (Banner)</span>
-          </label>
-          <label class="flex items-center gap-2 text-xs" style="color:#fff;cursor:pointer;font-size:11px">
-            <input id="adm-notif-system" type="checkbox" checked onchange="saveNotifSettings()">
-            <span>إشعار نظام (Web Notification)</span>
-          </label>
+          <label class="flex items-center gap-2 text-xs" style="color:#fff;cursor:pointer;font-size:11px;margin-bottom:6px"><input id="adm-notif-channels" type="checkbox" checked onchange="saveNotifSettings()"><span>إشعار عند تشغيل قناة</span></label>
+          <label class="flex items-center gap-2 text-xs" style="color:#fff;cursor:pointer;font-size:11px;margin-bottom:6px"><input id="adm-notif-share" type="checkbox" checked onchange="saveNotifSettings()"><span>إشعار عند بدء مشاركة الشاشة</span></label>
+          <label class="flex items-center gap-2 text-xs" style="color:#fff;cursor:pointer;font-size:11px;margin-bottom:6px"><input id="adm-notif-sound" type="checkbox" checked onchange="saveNotifSettings()"><span>🔊 صوت</span></label>
+          <label class="flex items-center gap-2 text-xs" style="color:#fff;cursor:pointer;font-size:11px;margin-bottom:6px"><input id="adm-notif-inpage" type="checkbox" checked onchange="saveNotifSettings()"><span>إشعار داخل الصفحة</span></label>
+          <label class="flex items-center gap-2 text-xs" style="color:#fff;cursor:pointer;font-size:11px"><input id="adm-notif-system" type="checkbox" checked onchange="saveNotifSettings()"><span>إشعار نظام</span></label>
         </div>
-
         <div class="hud hud-card">
-          <div style="font-weight:900;font-size:13px;color:var(--cyan);margin-bottom:8px">✉️ إرسال إشعار مخصص للجميع</div>
+          <div style="font-weight:900;font-size:13px;color:var(--cyan);margin-bottom:8px">✉️ إشعار مخصص للجميع</div>
           <div style="display:flex;flex-direction:column;gap:6px;padding:10px;background:var(--panel-2)">
-            <input id="adm-custom-notif-title" class="admin-input" placeholder="العنوان (مثال: بث مباشر الآن)">
-            <input id="adm-custom-notif-body" class="admin-input" placeholder="النص (مثال: بي إن سبورت 1)">
-            <input id="adm-custom-notif-icon" class="admin-input" placeholder="أيقونة (📺)" value="📺">
-            <button class="btn primary sm" onclick="sendCustomNotification()" style="width:100%">📤 إرسال الإشعار للجميع</button>
-          </div>
-          <div class="text-xs" style="color:var(--text-dim);margin-top:8px;line-height:1.6">
-            💡 يُرسل الإشعار لجميع الزوار المتصلين (عبر BroadcastChannel + المزامنة).
+            <input id="adm-custom-notif-title" class="admin-input" placeholder="العنوان">
+            <input id="adm-custom-notif-body" class="admin-input" placeholder="النص">
+            <input id="adm-custom-notif-icon" class="admin-input" placeholder="أيقونة" value="📺">
+            <button class="btn primary sm" onclick="sendCustomNotification()">📤 إرسال</button>
           </div>
         </div>
       </div>
 
-      <!-- مشاركة الشاشة -->
-      <div id="atab-share" class="admin-tab-panel hidden">
+      <div id="atab-watermark" class="admin-tab-panel hidden">
         <div class="hud hud-card" style="margin-bottom:12px">
-          <div style="font-weight:900;font-size:13px;color:var(--lime);margin-bottom:8px">🖥️ مشاركة الشاشة — بث للجميع</div>
-          <div class="text-xs" style="color:var(--text-dim);margin-bottom:12px;line-height:1.6">
-            عند بدء المشاركة، سيتم بث شاشتك للجميع عبر WebRTC. يحتاج الموقع إلى <b>HTTPS</b>.
+          <div style="font-weight:900;font-size:13px;color:var(--cyan);margin-bottom:8px">💧 شعار البث</div>
+          <label class="btn sm" style="width:100%;cursor:pointer;margin-bottom:8px;border-color:var(--cyan)">📁 رفع صورة<input type="file" accept="image/*" onchange="uploadWatermarkFile(event)" class="hidden"></label>
+          <input id="adm-wm-url" class="admin-input" dir="ltr" placeholder="أو رابط صورة" oninput="syncWatermarkUrl()" style="margin-bottom:10px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
+            <label><span class="admin-label">الحجم</span><select id="adm-wm-size" class="admin-select" onchange="syncWatermarkSize()"><option value="8">صغير</option><option value="12" selected>متوسط</option><option value="18">كبير</option><option value="25">كبير جداً</option></select></label>
+            <label><span class="admin-label">الشفافية</span><input id="adm-wm-opacity" type="range" min="20" max="100" value="90" oninput="syncWatermarkOpacity()" style="width:100%"></label>
           </div>
+          <label class="flex items-center gap-2 text-xs" style="color:#fff;cursor:pointer;font-size:11px"><input id="adm-wm-enabled" type="checkbox" checked onchange="syncWatermarkEnabled()"><span>تفعيل</span></label>
+          <div style="font-weight:900;font-size:13px;color:var(--cyan);margin:10px 0 8px">📍 مكان الشعار</div>
+          <div class="wm-position-grid">
+            <button class="wm-pos-btn" data-pos="tl" onclick="setWatermarkPosition('tl')"><div class="dot"></div><span>أعلى يسار</span></button>
+            <button class="wm-pos-btn" data-pos="center" onclick="setWatermarkPosition('center')"><div class="dot"></div><span>وسط</span></button>
+            <button class="wm-pos-btn" data-pos="tr" onclick="setWatermarkPosition('tr')"><div class="dot"></div><span>أعلى يمين</span></button>
+            <button class="wm-pos-btn" data-pos="bl" onclick="setWatermarkPosition('bl')"><div class="dot"></div><span>أسفل يسار</span></button>
+            <button class="wm-pos-btn" data-pos="br" onclick="setWatermarkPosition('br')"><div class="dot"></div><span>أسفل يمين</span></button>
+            <button class="wm-pos-btn" data-pos="none" onclick="setWatermarkPosition('none')"><div class="dot" style="opacity:.3"></div><span>إخفاء</span></button>
+          </div>
+          <div class="wm-preview-box">
+            <img id="wm-preview-img" class="wm-preview-logo pos-tr" src="" alt="">
+            <div id="wm-preview-placeholder" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text-dim);font-size:10px">NO LOGO</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="atab-buttons" class="admin-tab-panel hidden">
+        <div class="hud hud-card" style="margin-bottom:12px">
+          <div style="font-weight:900;font-size:13px;color:var(--cyan);margin-bottom:8px">🎯 إضافة زر</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px;background:var(--panel-2)">
+            <input id="add-btn-label" class="admin-input" placeholder="نص الزر">
+            <select id="add-btn-loc" class="admin-select"><option value="header">هيدر</option><option value="stage">تحت المشغل</option><option value="floating">عائم</option></select>
+            <select id="add-btn-style" class="admin-select"><option value="default">عادي</option><option value="primary">أساسي</option><option value="green">أخضر</option><option value="danger">خطر</option></select>
+            <select id="add-btn-action" class="admin-select"><option value="scroll-channels">القنوات</option><option value="open-admin">لوحة الإدارة</option><option value="open-url">فتح رابط</option><option value="random-channel">عشوائي</option><option value="stop-channel">إيقاف</option><option value="mute">كتم</option><option value="screen-share">مشاركة الشاشة</option><option value="pip">PiP</option></select>
+            <input id="add-btn-url" class="admin-input" dir="ltr" placeholder="الرابط" style="grid-column:1/-1">
+            <button class="btn primary sm" onclick="createNewButton()" style="grid-column:1/-1">+ إضافة</button>
+          </div>
+        </div>
+        <div class="hud hud-card">
+          <div style="font-weight:900;font-size:13px;color:var(--cyan);margin-bottom:8px">✏️ إدارة الأزرار</div>
+          <div id="admin-buttons-editor" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+      </div>
+
+      <div id="atab-badges" class="admin-tab-panel hidden">
+        <div class="hud hud-card" style="margin-bottom:12px">
+          <div style="font-weight:900;font-size:13px;color:var(--cyan);margin-bottom:8px">🏷️ إضافة علامة عائمة</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px;background:var(--panel-2)">
+            <input id="add-badge-text" class="admin-input" placeholder="نص">
+            <input id="add-badge-icon" class="admin-input" placeholder="أيقونة">
+            <select id="add-badge-pos" class="admin-select"><option value="tr">أعلى يمين</option><option value="tl">أعلى يسار</option><option value="br">أسفل يمين</option><option value="bl">أسفل يسار</option><option value="mr">وسط يمين</option><option value="ml">وسط يسار</option></select>
+            <input id="add-badge-url" class="admin-input" dir="ltr" placeholder="الرابط">
+            <button class="btn primary sm" onclick="createNewBadge()" style="grid-column:1/-1">+ إضافة</button>
+          </div>
+        </div>
+        <div class="hud hud-card">
+          <div style="font-weight:900;font-size:13px;color:var(--cyan);margin-bottom:8px">🏷️ العلامات</div>
+          <div id="admin-badges-editor" style="display:flex;flex-direction:column;gap:8px"></div>
+        </div>
+      </div>
+
+      <div id="atab-colors" class="admin-tab-panel hidden">
+        <div class="hud hud-card" style="margin-bottom:12px">
+          <div class="flex items-center justify-between" style="margin-bottom:8px">
+            <div style="font-weight:900;font-size:13px;color:var(--cyan)">🎨 قوالب الألوان</div>
+            <button class="btn sm" onclick="saveCustomTemplate()">💾 حفظ كقالب</button>
+          </div>
+          <div id="color-templates" class="color-template"></div>
+          <div class="btn-row" style="margin-top:10px">
+            <button class="btn sm" onclick="exportTemplates()">⬇️ تصدير</button>
+            <label class="btn sm" style="cursor:pointer">⬆️ استيراد<input type="file" accept=".json" onchange="importTemplates(event)" class="hidden"></label>
+          </div>
+        </div>
+        <div class="hud hud-card" style="margin-bottom:12px">
+          <div style="font-weight:900;font-size:13px;color:var(--cyan);margin-bottom:8px">🎨 ألوان الأقسام</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <label><span class="admin-label">هيدر</span><input id="adm-color-header" type="color" onchange="applySectionColors()" style="width:100%;height:36px"></label>
+            <label><span class="admin-label">مشغل</span><input id="adm-color-stage" type="color" onchange="applySectionColors()" style="width:100%;height:36px"></label>
+            <label><span class="admin-label">قنوات</span><input id="adm-color-channels" type="color" onchange="applySectionColors()" style="width:100%;height:36px"></label>
+            <label><span class="admin-label">فوتر</span><input id="adm-color-footer" type="color" onchange="applySectionColors()" style="width:100%;height:36px"></label>
+          </div>
+        </div>
+        <div class="hud hud-card">
+          <div style="font-weight:900;font-size:13px;color:var(--cyan);margin-bottom:8px">📐 قوالب التصاميم</div>
+          <div id="layout-templates" class="layout-template"></div>
+        </div>
+      </div>
+
+      <div id="atab-fonts" class="admin-tab-panel hidden">
+        <div class="hud hud-card" style="margin-bottom:12px">
+          <div style="font-weight:900;font-size:13px;color:var(--cyan);margin-bottom:8px">✒️ 10 خطوط عربية</div>
+          <div id="fonts-grid" class="font-grid"></div>
+        </div>
+        <div class="hud hud-card">
+          <div style="font-weight:900;font-size:13px;color:var(--cyan);margin-bottom:8px">⚙️ تنسيق الخط</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <label><span class="admin-label">حجم الموقع</span><select id="adm-font-scale" class="admin-select" onchange="setScaleFactor(+this.value)"><option value="0.9">صغير</option><option value="1" selected>متوسط</option><option value="1.1">كبير</option><option value="1.2">كبير جداً</option></select></label>
+            <label><span class="admin-label">وزن العناوين</span><select id="adm-title-weight" class="admin-select" onchange="applyFontSettings()"><option value="600">عادي</option><option value="800">عريض</option><option value="900" selected>عريض جداً</option></select></label>
+            <label><span class="admin-label">تباعد الحروف</span><select id="adm-letter-spacing" class="admin-select" onchange="applyFontSettings()"><option value="-1px">ضيق</option><option value="0" selected>عادي</option><option value="1px">واسع</option><option value="2px">واسع جداً</option></select></label>
+            <label><span class="admin-label">ارتفاع السطر</span><select id="adm-line-height" class="admin-select" onchange="applyFontSettings()"><option value="1.2">ضيق</option><option value="1.4" selected>عادي</option><option value="1.6">واسع</option></select></label>
+          </div>
+        </div>
+      </div>
+
+      <div id="atab-titles" class="admin-tab-panel hidden">
+        <div class="hud hud-card" style="margin-bottom:12px">
+          <div style="font-weight:900;font-size:13px;color:var(--cyan);margin-bottom:8px">📝 العناوين</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <input id="adm-header-title" class="admin-input" placeholder="اسم الهيدر">
+            <input id="adm-header-sub" class="admin-input" placeholder="الوصف الفرعي">
+            <input id="adm-hero-heading" class="admin-input" placeholder="العنوان الرئيسي">
+            <input id="adm-hero-sub" class="admin-input" placeholder="النص الوصفي">
+            <input id="adm-badge-char" class="admin-input" maxlength="2" placeholder="أيقونة الشعار">
+            <input id="adm-logo-url" class="admin-input" dir="ltr" placeholder="رابط شعار الهيدر">
+          </div>
+        </div>
+        <div class="hud hud-card" style="margin-bottom:12px">
+          <div style="font-weight:900;font-size:13px;color:var(--cyan);margin-bottom:8px">🎨 ألوان الخطوط</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <label><span class="admin-label">العناوين</span><input id="adm-title-color" type="color" onchange="applyFontSettings()" style="width:100%;height:36px"></label>
+            <label><span class="admin-label">النصوص الفرعية</span><input id="adm-subtitle-color" type="color" onchange="applyFontSettings()" style="width:100%;height:36px"></label>
+            <label><span class="admin-label">الأزرار</span><input id="adm-btn-color" type="color" onchange="applyFontSettings()" style="width:100%;height:36px"></label>
+          </div>
+        </div>
+        <div class="hud hud-card">
+          <div style="font-weight:900;font-size:13px;color:var(--cyan);margin-bottom:8px">📢 البنرات والأوضاع</div>
+          <div class="flex flex-col gap-2">
+            <label class="flex items-center gap-2 text-xs" style="color:#fff;cursor:pointer;font-size:11px"><input id="adm-banners-on" type="checkbox" onchange="syncBannersField()"><span>تفعيل البنرات</span></label>
+            <input id="adm-banner-top" class="admin-input" placeholder="البنر العلوي" oninput="syncBannersField()">
+            <input id="adm-banner-bottom" class="admin-input" placeholder="البنر السفلي" oninput="syncBannersField()">
+            <label class="flex items-center gap-2 text-xs" style="color:#fff;cursor:pointer;font-size:11px"><input id="adm-popup-on" type="checkbox" onchange="syncModesField()"><span>نافذة منبثقة</span></label>
+            <input id="adm-popup-msg" class="admin-input" placeholder="نص النافذة" oninput="syncModesField()">
+            <label class="flex items-center gap-2 text-xs" style="color:#ff2bd6;font-weight:700;cursor:pointer;font-size:11px"><input id="adm-maint-on" type="checkbox" onchange="syncModesField()"><span>وضع الصيانة</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div id="atab-share" class="admin-tab-panel hidden">
+        <div class="hud hud-card">
+          <div style="font-weight:900;font-size:13px;color:var(--lime);margin-bottom:8px">🖥️ مشاركة الشاشة</div>
           <div id="share-status" style="padding:12px;background:var(--panel-2);border:1px solid var(--border);margin-bottom:10px;text-align:center">
-            <div style="font-size:13px;font-weight:800;color:var(--cyan);margin-bottom:4px">الحالة: غير نشط</div>
-            <div id="share-status-detail" style="font-size:10px;color:var(--text-dim)">لم تبدأ المشاركة</div>
+            <div style="font-size:13px;font-weight:800;color:var(--cyan)">الحالة: غير نشط</div>
           </div>
           <div class="btn-row">
-            <button class="btn green sm" onclick="startScreenShare()">🖥️ بدء المشاركة</button>
+            <button class="btn green sm" onclick="startScreenShare()">🖥️ بدء</button>
             <button class="btn danger sm" onclick="stopScreenShare()">⬛ إيقاف</button>
           </div>
         </div>
       </div>
 
-      <!-- المزامنة -->
-      <div id="atab-sync" class="admin-tab-panel hidden">
+      <div id="atab-publish" class="admin-tab-panel hidden">
         <div class="hud hud-card" style="margin-bottom:12px">
-          <div style="font-weight:900;font-size:13px;color:var(--lime);margin-bottom:8px">🌐 المزامنة التلقائية</div>
-          <label class="admin-label">رابط ملف JSON</label>
+          <div style="font-weight:900;font-size:13px;color:var(--lime);margin-bottom:8px">🌐 المزامنة</div>
+          <label class="admin-label">رابط JSON</label>
           <input id="adm-sync-url" class="admin-input" dir="ltr" placeholder="./site-config.json" style="margin-bottom:8px">
-          <label class="admin-label">فترة التحديث</label>
+          <label class="admin-label">الفترة</label>
           <select id="adm-sync-interval" class="admin-select" style="margin-bottom:10px">
             <option value="3">كل 3 ثوانٍ</option>
             <option value="5" selected>كل 5 ثوانٍ</option>
@@ -485,57 +562,29 @@ body{margin:0;min-height:100vh;color:var(--text);overflow-x:hidden;position:rela
           </select>
           <div class="btn-row">
             <button class="btn primary sm" onclick="saveSyncSettings()">💾 حفظ</button>
-            <button class="btn green sm" onclick="forceSyncNow()">🔄 مزامنة الآن</button>
+            <button class="btn green sm" onclick="forceSyncNow()">🔄 مزامنة</button>
           </div>
         </div>
         <div class="hud hud-card">
-          <div style="font-weight:900;font-size:13px;color:var(--cyan);margin-bottom:8px">💾 حفظ التعديلات</div>
+          <div style="font-weight:900;font-size:13px;color:var(--cyan);margin-bottom:8px">💾 حفظ</div>
           <div class="btn-row" style="flex-wrap:wrap">
-            <button class="btn primary sm" onclick="saveAndApplyAll()">💾 حفظ للجميع</button>
+            <button class="btn primary sm" onclick="saveAndApplyAll()">💾 حفظ</button>
             <button class="btn sm" onclick="exportConfigJsonFile()">⬇️ JSON</button>
             <button class="btn sm" onclick="copyInviteLink()">🔗 رابط</button>
+            <label class="btn sm" style="cursor:pointer">⬆️ استيراد<input type="file" accept=".json" onchange="importConfigJsonFile(event)" class="hidden"></label>
+            <button class="btn danger sm" onclick="resetEverythingToDefault()">↺ ضبط</button>
           </div>
         </div>
-      </div>
-
-      <!-- الشعار -->
-      <div id="atab-watermark" class="admin-tab-panel hidden">
-        <div class="hud hud-card" style="margin-bottom:12px">
-          <div style="font-weight:900;font-size:13px;color:var(--cyan);margin-bottom:8px">💧 شعار البث</div>
-          <label class="btn sm" style="width:100%;cursor:pointer;margin-bottom:8px;border-color:var(--cyan)">
-            📁 رفع صورة
-            <input type="file" accept="image/*" onchange="uploadWatermarkFile(event)" class="hidden">
-          </label>
-          <input id="adm-wm-url" class="admin-input" dir="ltr" placeholder="أو رابط صورة" oninput="syncWatermarkUrl()" style="margin-bottom:10px">
-          <label class="admin-label">الموقع</label>
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
-            <button class="btn sm" onclick="setWatermarkPosition('tl')">أعلى يسار</button>
-            <button class="btn sm" onclick="setWatermarkPosition('center')">وسط</button>
-            <button class="btn sm" onclick="setWatermarkPosition('tr')">أعلى يمين</button>
-            <button class="btn sm" onclick="setWatermarkPosition('bl')">أسفل يسار</button>
-            <button class="btn sm" onclick="setWatermarkPosition('br')">أسفل يمين</button>
-            <button class="btn sm" onclick="setWatermarkPosition('none')">إخفاء</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- الألوان -->
-      <div id="atab-colors" class="admin-tab-panel hidden">
         <div class="hud hud-card">
-          <div style="font-weight:900;font-size:13px;color:var(--cyan);margin-bottom:8px">🎨 الألوان</div>
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px">
-            <button class="btn sm" onclick="selectThemeSwatch('cyan')" style="background:#00e5ff;color:#000">CYAN</button>
-            <button class="btn sm" onclick="selectThemeSwatch('magenta')" style="background:#ff2bd6;color:#000">MAGENTA</button>
-            <button class="btn sm" onclick="selectThemeSwatch('violet')" style="background:#8b5cf6;color:#fff">VIOLET</button>
-            <button class="btn sm" onclick="selectThemeSwatch('lime')" style="background:#a3ff12;color:#000">LIME</button>
-          </div>
+          <div style="font-weight:900;font-size:13px;color:var(--cyan);margin-bottom:8px">الشريط المتحرك</div>
+          <label class="flex items-center gap-2 text-xs" style="color:#fff;cursor:pointer;margin-bottom:6px;font-size:11px"><input id="adm-ticker-on" type="checkbox" onchange="syncTickerField()"><span>تفعيل</span></label>
+          <input id="adm-ticker-msg" class="admin-input" placeholder="النص" oninput="syncTickerField()">
         </div>
       </div>
 
     </div>
   </div>
 
-  <!-- المعاينة -->
   <div id="preview-section">
     <div class="preview-header">
       <div class="preview-title">👁️ معاينة الموقع</div>
@@ -544,16 +593,16 @@ body{margin:0;min-height:100vh;color:var(--text);overflow-x:hidden;position:rela
         <button onclick="togglePreview()">↕</button>
       </div>
     </div>
-    <iframe id="preview-iframe" class="preview-iframe" title="معاينة"></iframe>
+    <iframe id="preview-iframe" class="preview-iframe"></iframe>
   </div>
 </div>
 
 <script>
-const STORAGE_KEY='almoghani_v8';
-const SYNC_CHANNEL='almoghani_sync_v8';
+const STORAGE_KEY='almoghani_v9';
+const SYNC_CHANNEL='almoghani_sync_v9';
 const PEER_PREFIX='almoghani-live-';
+const PIN_ENABLED=false; /* ⬅️ لوحة الإدارة مفتوحة بدون PIN حالياً — اجعلها true لتفعيل الرمز */
 
-/* ==== البيانات الافتراضية ==== */
 const DEFAULT_CHANNELS=[
   {id:'c1',logo:'🏆',name:'beIN SPORTS 1',category:'رياضة',url:'http://tag-los.shop/0552525337/4964779153/219736.m3u8',hidden:false},
   {id:'c2',logo:'🏆',name:'beIN SPORTS 2',category:'رياضة',url:'http://tag-los.shop/0552525337/4964779153/219737.m3u8',hidden:false},
@@ -569,8 +618,27 @@ const PALETTES={
   cyan:{accent:'#00e5ff',accent2:'#ff2bd6',glow:'rgba(0,229,255,.5)',glow2:'rgba(255,43,214,.5)',bg:'#02040a'},
   magenta:{accent:'#ff2bd6',accent2:'#8b5cf6',glow:'rgba(255,43,214,.5)',glow2:'rgba(139,92,246,.5)',bg:'#0a0210'},
   violet:{accent:'#8b5cf6',accent2:'#00e5ff',glow:'rgba(139,92,246,.5)',glow2:'rgba(0,229,255,.5)',bg:'#04021a'},
-  lime:{accent:'#a3ff12',accent2:'#00e5ff',glow:'rgba(163,255,18,.5)',glow2:'rgba(0,229,255,.5)',bg:'#050a02'}
+  lime:{accent:'#a3ff12',accent2:'#00e5ff',glow:'rgba(163,255,18,.5)',glow2:'rgba(0,229,255,.5)',bg:'#050a02'},
+  amber:{accent:'#ffb020',accent2:'#ff2bd6',glow:'rgba(255,176,32,.5)',glow2:'rgba(255,43,214,.5)',bg:'#0a0602'},
+  red:{accent:'#ff3838',accent2:'#ffb020',glow:'rgba(255,56,56,.5)',glow2:'rgba(255,176,32,.5)',bg:'#0a0202'},
+  emerald:{accent:'#10b981',accent2:'#00e5ff',glow:'rgba(16,185,129,.5)',glow2:'rgba(0,229,255,.5)',bg:'#020a06'},
+  sunset:{accent:'#ff6b35',accent2:'#ff2bd6',glow:'rgba(255,107,53,.5)',glow2:'rgba(255,43,214,.5)',bg:'#0a0502'}
 };
+
+const LAYOUTS={'layout-grid':{name:'شبكة فاخرة'},'layout-compact':{name:'مضغوط'},'layout-theater':{name:'مسرح واسع'},'layout-list':{name:'قائمة'}};
+
+const FONTS=[
+  {family:"'Cairo', sans-serif",name:'Cairo (كايرو)'},
+  {family:"'IBM Plex Sans Arabic', sans-serif",name:'IBM Plex'},
+  {family:"'Tajawal', sans-serif",name:'Tajawal'},
+  {family:"'Almarai', sans-serif",name:'Almarai'},
+  {family:"'Amiri', serif",name:'Amiri'},
+  {family:"'Changa', sans-serif",name:'Changa'},
+  {family:"'El Messiri', sans-serif",name:'El Messiri'},
+  {family:"'Lalezar', cursive",name:'Lalezar'},
+  {family:"'Reem Kufi', sans-serif",name:'Reem Kufi'},
+  {family:"'Noto Kufi Arabic', sans-serif",name:'Noto Kufi'}
+];
 
 const DEFAULT_BUTTONS=[
   {id:'b1',label:'⚙️ الإدارة',location:'header',style:'default',action:'open-admin',url:''},
@@ -581,27 +649,27 @@ const DEFAULT_BUTTONS=[
   {id:'b6',label:'◱ PiP',location:'stage',style:'purple',action:'pip',url:''}
 ];
 
+const DEFAULT_BADGES=[{id:'bd1',icon:'💬',text:'تواصل',position:'br',url:'',visible:true}];
+
 const BASE_STATE={
   pin:'1234',
   palette:{...PALETTES.cyan},
-  identity:{
-    siteTitle:'ALMOGHANI LIVE',
-    headerTitle:'ALMOGHANI LIVE',headerSub:'STREAMING PLATFORM',
-    badgeLetter:'📡',logoUrl:'',
-    heroHeading:'شاهد قنواتك المفضلة',
-    heroSub:'بث مباشر بجودة عالية'
-  },
+  sectionColors:{header:'',stage:'',channels:'',footer:''},
+  layoutTemplate:'layout-grid',
+  font:{family:"'Cairo', sans-serif",scale:1,titleWeight:900,letterSpacing:'0px',lineHeight:'1.4',titleColor:'#ffffff',subtitleColor:'#7a8ba3',btnColor:'#e8f6ff'},
+  identity:{siteTitle:'ALMOGHANI LIVE',headerTitle:'ALMOGHANI LIVE',headerSub:'STREAMING PLATFORM',badgeLetter:'📡',logoUrl:'',heroKicker:'ALMOGHANI LIVE',heroHeading:'شاهد قنواتك المفضلة',heroSub:'بث مباشر بجودة عالية'},
   watermark:{enabled:true,url:'',position:'tr',size:12,opacity:90},
-  ticker:{enabled:true,text:'● ALMOGHANI LIVE ● STREAMING ●'},
+  banners:{enabled:false,topText:'',bottomText:''},
+  ticker:{enabled:true,text:'● ALMOGHANI LIVE ● STREAMING ● ULTRA HD ●'},
+  modes:{popupEnabled:false,popupText:'مرحباً بك',maintenanceEnabled:false},
+  liveSync:{url:'./site-config.json',intervalSec:5},
   channels:JSON.parse(JSON.stringify(DEFAULT_CHANNELS)),
   buttons:JSON.parse(JSON.stringify(DEFAULT_BUTTONS)),
+  badges:JSON.parse(JSON.stringify(DEFAULT_BADGES)),
+  customTemplates:{},
+  notifications:{channels:true,share:true,sound:true,inpage:true,system:true,lastCustom:{title:'',body:'',icon:'',ts:0}},
   activeCategory:'الكل',lastChannelId:null,
-  sync:{url:'./site-config.json',intervalSec:5},
-  liveBroadcast:{active:false,url:'',title:''},
-  notifications:{
-    channels:true,share:true,sound:true,inpage:true,system:true,
-    lastCustom:{title:'',body:'',icon:'',ts:0}
-  }
+  liveBroadcast:{active:false,url:'',title:''}
 };
 
 let appState=JSON.parse(JSON.stringify(BASE_STATE));
@@ -610,44 +678,41 @@ let screenShareStream=null,peer=null,peerConnections=[],broadcastActive=false;
 let liveSyncTimer=null,previewVisible=true;
 let syncChannel=null,lastSyncTime=0;
 let notificationPermission='default';
-let audioCtx=null;
-let notifBannerTimeout=null;
-let lastCustomNotifTs=0;
+let audioCtx=null,notifBannerTimeout=null,lastCustomNotifTs=0;
 
-/* ==== تحميل الحالة ==== */
 function mergeState(incoming){
   if(!incoming||typeof incoming!=='object')return;
   appState={...JSON.parse(JSON.stringify(BASE_STATE)),...incoming,
     palette:{...BASE_STATE.palette,...(incoming.palette||{})},
+    sectionColors:{...BASE_STATE.sectionColors,...(incoming.sectionColors||{})},
+    font:{...BASE_STATE.font,...(incoming.font||{})},
     identity:{...BASE_STATE.identity,...(incoming.identity||{})},
     watermark:{...BASE_STATE.watermark,...(incoming.watermark||{})},
+    banners:{...BASE_STATE.banners,...(incoming.banners||{})},
     ticker:{...BASE_STATE.ticker,...(incoming.ticker||{})},
-    sync:{...BASE_STATE.sync,...(incoming.sync||{})},
+    modes:{...BASE_STATE.modes,...(incoming.modes||{})},
+    liveSync:{...BASE_STATE.liveSync,...(incoming.liveSync||{})},
+    notifications:{...BASE_STATE.notifications,...(incoming.notifications||{})},
     liveBroadcast:{...BASE_STATE.liveBroadcast,...(incoming.liveBroadcast||{})},
-    notifications:{...BASE_STATE.notifications,...(incoming.notifications||{})}};
+    customTemplates:{...BASE_STATE.customTemplates,...(incoming.customTemplates||{})}};
   if(!Array.isArray(appState.channels)||!appState.channels.length)appState.channels=JSON.parse(JSON.stringify(DEFAULT_CHANNELS));
   if(!Array.isArray(appState.buttons))appState.buttons=JSON.parse(JSON.stringify(DEFAULT_BUTTONS));
+  if(!Array.isArray(appState.badges))appState.badges=JSON.parse(JSON.stringify(DEFAULT_BADGES));
 }
 
 (function initLoad(){
   try{const h=window.location.hash||'';
-    if(h.startsWith('#room=')){
-      const b64=decodeURIComponent(h.slice(6));
-      mergeState(JSON.parse(decodeURIComponent(escape(atob(b64)))));return;
-    }
+    if(h.startsWith('#room=')){const b64=decodeURIComponent(h.slice(6));mergeState(JSON.parse(decodeURIComponent(escape(atob(b64)))));return}
   }catch(e){}
   try{const s=localStorage.getItem(STORAGE_KEY);if(s)mergeState(JSON.parse(s))}catch(e){}
 })();
 
-/* ==== Toast ==== */
 function showToast(msg,type='',ms=2400){
   const root=document.getElementById('toast-root');
-  const el=document.createElement('div');el.className='toast-item '+(type||'');
-  el.textContent='◈ '+msg;root.appendChild(el);
+  const el=document.createElement('div');el.className='toast-item '+(type||'');el.textContent='◈ '+msg;root.appendChild(el);
   setTimeout(()=>{el.style.opacity='0';setTimeout(()=>el.remove(),200)},ms);
 }
 
-/* ==== خلفية ==== */
 const bgCanvas=document.getElementById('bg-canvas');
 const bgCtx=bgCanvas.getContext('2d');
 let particles=[];
@@ -661,13 +726,11 @@ function drawParticles(){
   const w=bgCanvas.width,h=bgCanvas.height;
   bgCtx.clearRect(0,0,w,h);
   const accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#00e5ff';
-  for(let i=0;i<particles.length;i++){const p=particles[i];for(let j=i+1;j<particles.length;j++){const q=particles[j];const dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);if(d<130){bgCtx.strokeStyle=accent;bgCtx.globalAlpha=.15*(1-d/130);bgCtx.lineWidth=.5;bgCtx.beginPath();bgCtx.moveTo(p.x,p.y);bgCtx.lineTo(q.x,q.y);bgCtx.stroke()}}}
   particles.forEach(p=>{bgCtx.globalAlpha=p.alpha;bgCtx.fillStyle=accent;bgCtx.shadowColor=accent;bgCtx.shadowBlur=8;bgCtx.beginPath();bgCtx.arc(p.x,p.y,p.r,0,Math.PI*2);bgCtx.fill();p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1});
   bgCtx.globalAlpha=1;bgCtx.shadowBlur=0;
   requestAnimationFrame(drawParticles);
 }
 
-/* ==== تطبيق ==== */
 function applyPalette(){
   const r=document.documentElement;
   r.style.setProperty('--accent',appState.palette.accent);
@@ -677,21 +740,51 @@ function applyPalette(){
   r.style.setProperty('--cyan',appState.palette.accent);
   r.style.setProperty('--bg-0',appState.palette.bg||'#02040a');
   r.style.setProperty('--border-2',appState.palette.accent+'88');
+  r.style.setProperty('--scale',appState.font.scale);
+  r.style.setProperty('--font-ar',appState.font.family);
+  r.style.setProperty('--title-color',appState.font.titleColor);
+  r.style.setProperty('--subtitle-color',appState.font.subtitleColor);
+  r.style.setProperty('--btn-color',appState.font.btnColor);
+  document.body.className=appState.layoutTemplate;
+  document.body.style.letterSpacing=appState.font.letterSpacing;
+  document.body.style.lineHeight=appState.font.lineHeight;
+  const sc=appState.sectionColors;
+  const header=document.querySelector('header.topbar');
+  header.style.background=sc.header||'';
+  const stage=document.getElementById('player-stage');stage.style.borderColor=sc.stage||'';
+  const ch=document.getElementById('channels-section');ch.style.borderColor=sc.channels||'';
+  const footer=document.querySelector('footer');footer.style.color=sc.footer||'';
 }
 function applyIdentity(){
   const i=appState.identity;
   document.title=i.siteTitle;
   document.getElementById('header-brand-title').textContent=i.headerTitle;
   document.getElementById('header-brand-sub').textContent=i.headerSub;
+  document.getElementById('hero-kicker').textContent=i.heroKicker;
   document.getElementById('hero-main-heading').textContent=i.heroHeading;
   document.getElementById('hero-sub-caption').textContent=i.heroSub;
   const l=document.getElementById('header-badge-letter'),img=document.getElementById('header-badge-img');
   if(i.logoUrl){l.classList.add('hidden');img.classList.remove('hidden');img.src=i.logoUrl}
   else{l.classList.remove('hidden');img.classList.add('hidden');l.textContent=i.badgeLetter}
 }
+function applyBanners(){
+  const b=appState.banners;
+  const top=document.getElementById('top-promo-banner'),bot=document.getElementById('bottom-promo-banner');
+  if(b.enabled&&b.topText){top.classList.remove('hidden');top.textContent=b.topText}else top.classList.add('hidden');
+  if(b.enabled&&b.bottomText){bot.classList.remove('hidden');bot.textContent=b.bottomText}else bot.classList.add('hidden');
+}
 function applyTicker(){
   const t=appState.ticker,bar=document.getElementById('live-ticker'),txt=document.getElementById('live-ticker-text');
   if(t.enabled){bar.style.display='block';txt.textContent=t.text}else bar.style.display='none';
+}
+function applyModes(){
+  const m=appState.modes,maint=document.getElementById('maintenance-screen');
+  maint.style.display=m.maintenanceEnabled?'flex':'none';
+  if(m.popupEnabled&&!sessionStorage.getItem('popup_shown')){
+    document.getElementById('popup-modal-body').textContent=m.popupText;
+    const pm=document.getElementById('popup-modal');pm.classList.remove('hidden');pm.style.display='flex';
+    sessionStorage.setItem('popup_shown','1');
+  }
 }
 function applyWatermark(){
   const w=appState.watermark,el=document.getElementById('stage-watermark'),img=document.getElementById('stage-watermark-img');
@@ -702,19 +795,22 @@ function applyWatermark(){
   const sw=document.getElementById('player-stage').offsetWidth||300;
   img.style.width=Math.max(24,Math.round(sw*(w.size/100)))+'px';
   img.style.opacity=(w.opacity/100);
+  const prevImg=document.getElementById('wm-preview-img'),prevPh=document.getElementById('wm-preview-placeholder');
+  if(prevImg){
+    prevImg.src=w.url;prevImg.style.display='block';prevImg.style.opacity=(w.opacity/100);
+    prevImg.classList.remove('pos-tr','pos-tl','pos-br','pos-bl','pos-center');
+    if(w.position!=='none')prevImg.classList.add('pos-'+w.position);
+    if(prevPh)prevPh.style.display='none';
+  }
 }
 function applyButtons(){
   const header=document.getElementById('header-buttons'),stage=document.getElementById('stage-buttons');
-  const buildBtn=b=>{
-    const cls=b.style==='primary'?'btn primary sm':(b.style==='green'?'btn green sm':(b.style==='danger'?'btn danger sm':(b.style==='purple'?'btn purple sm':'btn sm')));
-    return `<button class="${cls}" onclick="runButtonAction('${b.action}','${b.url}')">${b.label}</button>`;
-  };
+  const buildBtn=b=>{const cls=b.style==='primary'?'btn primary sm':(b.style==='green'?'btn green sm':(b.style==='danger'?'btn danger sm':(b.style==='purple'?'btn purple sm':'btn sm')));return `<button class="${cls}" onclick="runButtonAction('${b.action}','${b.url}')">${b.label}</button>`};
   const hb=appState.buttons.filter(b=>b.location==='header');
-  header.innerHTML=hb.map(buildBtn).join('');
-  header.style.display=hb.length?'flex':'none';
+  header.innerHTML=hb.map(buildBtn).join('');header.style.display=hb.length?'flex':'none';
   const sb=appState.buttons.filter(b=>b.location==='stage');
-  stage.innerHTML=sb.map(buildBtn).join('');
-  stage.style.display=sb.length?'flex':'none';
+  stage.innerHTML=sb.map(buildBtn).join('');stage.style.display=sb.length?'flex':'none';
+  applyBadges();
 }
 function runButtonAction(action,url){
   switch(action){
@@ -728,84 +824,56 @@ function runButtonAction(action,url){
     case 'pip':togglePiP();break;
   }
 }
-
-/* ================================================
-   🔔 نظام الإشعارات الحقيقية
-================================================ */
-
-function initNotifications(){
-  if(!('Notification' in window)){
-    console.warn('Notification API not supported');
-    return;
-  }
-  notificationPermission=Notification.permission;
-  updateNotifStatus();
-  document.getElementById('notif-indicator').classList.add('show');
+function applyBadges(){
+  const container=document.getElementById('floating-badges');
+  container.innerHTML='';
+  appState.badges.filter(b=>b.visible).forEach(b=>{
+    const el=b.url?document.createElement('a'):document.createElement('div');
+    if(b.url){el.href=b.url;el.target='_blank';el.rel='noopener noreferrer'}
+    el.className='floating-badge pos-'+b.position;
+    el.innerHTML=`${b.icon||'💬'} ${b.text||''}`;
+    container.appendChild(el);
+  });
+  appState.buttons.filter(b=>b.location==='floating').forEach(b=>{
+    const el=document.createElement('div');
+    el.className='floating-badge pos-br';el.innerHTML=`${b.label}`;
+    el.onclick=()=>runButtonAction(b.action,b.url);
+    container.appendChild(el);
+  });
 }
 
+/* ==== الإشعارات ==== */
+function initNotifications(){
+  if(!('Notification' in window))return;
+  notificationPermission=Notification.permission;updateNotifStatus();
+}
 function updateNotifStatus(){
   const s=document.getElementById('notif-status-detail');
   if(!s)return;
   const labels={granted:'✅ مفعّلة',denied:'❌ مرفوضة',default:'⚠️ لم يُطلب بعد'};
   s.textContent=labels[notificationPermission]||'—';
 }
-
 async function requestNotificationPermission(){
-  if(!('Notification' in window)){
-    showToast('المتصفح لا يدعم الإشعارات','error');
-    return;
-  }
+  if(!('Notification' in window)){showToast('غير مدعوم','error');return}
   try{
-    const result=await Notification.requestPermission();
-    notificationPermission=result;
-    updateNotifStatus();
-    if(result==='granted'){
-      showToast('تم تفعيل الإشعارات ✓','success');
-      showNotification({
-        title:'مرحباً!',
-        body:'الإشعارات مفعّلة — ستصلك تنبيهات القنوات والبث المباشر.',
-        icon:'✅'
-      });
-    }else{
-      showToast('لم يُسمح بالإشعارات','error');
-    }
-  }catch(e){showToast('خطأ في طلب الإذن','error')}
+    const r=await Notification.requestPermission();
+    notificationPermission=r;updateNotifStatus();
+    if(r==='granted'){showToast('تم تفعيل الإشعارات ✓','success');showNotification({title:'مرحباً!',body:'الإشعارات مفعّلة',icon:'✅'})}
+    else showToast('لم يُسمح','error');
+  }catch(e){}
 }
-
 function showNotification(opts){
-  // opts: {title, body, icon, url}
   if(!appState.notifications.inpage&&!appState.notifications.system)return;
-  
-  // 1) إشعار داخل الصفحة (Banner)
-  if(appState.notifications.inpage){
-    showNotificationBanner(opts);
-  }
-  
-  // 2) إشعار النظام (Web Notification)
-  if(appState.notifications.system && notificationPermission==='granted'){
+  if(appState.notifications.inpage)showNotificationBanner(opts);
+  if(appState.notifications.system&&notificationPermission==='granted'){
     try{
-      const n=new Notification(opts.title,{
-        body:opts.body,
-        icon:opts.icon||'📺',
-        tag:'almoghani-live',
-        requireInteraction:false,
-        silent:!appState.notifications.sound
-      });
-      n.onclick=()=>{
-        window.focus();
-        if(opts.url)window.open(opts.url,'_blank');
-        n.close();
-      };
+      const n=new Notification(opts.title,{body:opts.body,icon:opts.icon||'📺',tag:'almoghani-live',silent:!appState.notifications.sound});
+      n.onclick=()=>{window.focus();if(opts.url)window.open(opts.url,'_blank');n.close()};
       setTimeout(()=>n.close(),8000);
-    }catch(e){console.warn('Notification failed:',e)}
+    }catch(e){}
   }
-  
-  // 3) صوت تنبيه
-  if(appState.notifications.sound){
-    playNotifSound();
-  }
+  if(appState.notifications.sound)playNotifSound();
 }
-
 function showNotificationBanner(opts){
   const banner=document.getElementById('notification-banner');
   document.getElementById('notif-icon').textContent=opts.icon||'📺';
@@ -813,101 +881,50 @@ function showNotificationBanner(opts){
   document.getElementById('notif-body').textContent=opts.body||'';
   banner.classList.add('show');
   if(notifBannerTimeout)clearTimeout(notifBannerTimeout);
-  notifBannerTimeout=setTimeout(()=>{banner.classList.remove('show')},5000);
+  notifBannerTimeout=setTimeout(()=>banner.classList.remove('show'),5000);
 }
-
-function hideNotificationBanner(){
-  document.getElementById('notification-banner').classList.remove('show');
-  if(notifBannerTimeout)clearTimeout(notifBannerTimeout);
-}
-
+function hideNotificationBanner(){document.getElementById('notification-banner').classList.remove('show');if(notifBannerTimeout)clearTimeout(notifBannerTimeout)}
 function playNotifSound(){
   try{
     if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-    // نغمة تنبيه بسيطة (beep)
-    const osc=audioCtx.createOscillator();
-    const gain=audioCtx.createGain();
+    const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
     osc.connect(gain);gain.connect(audioCtx.destination);
-    osc.type='sine';
-    osc.frequency.setValueAtTime(880,audioCtx.currentTime);
+    osc.type='sine';osc.frequency.setValueAtTime(880,audioCtx.currentTime);
     osc.frequency.setValueAtTime(1100,audioCtx.currentTime+0.08);
     gain.gain.setValueAtTime(0.15,audioCtx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.3);
-    osc.start(audioCtx.currentTime);
-    osc.stop(audioCtx.currentTime+0.3);
+    osc.start(audioCtx.currentTime);osc.stop(audioCtx.currentTime+0.3);
   }catch(e){}
 }
-
 function testNotification(){
   requestNotificationPermission().then(()=>{
-    if(notificationPermission==='granted'){
-      showNotification({
-        title:'🔔 إشعار تجريبي',
-        body:'هذا إشعار تجريبي من ALMOGHANI LIVE',
-        icon:'🧪'
-      });
-    }
+    if(notificationPermission==='granted')showNotification({title:'🔔 إشعار تجريبي',body:'ALMOGHANI LIVE',icon:'🧪'});
   });
 }
-
 function saveNotifSettings(){
-  appState.notifications.channels=document.getElementById('adm-notif-channels')?.checked??true;
-  appState.notifications.share=document.getElementById('adm-notif-share')?.checked??true;
-  appState.notifications.sound=document.getElementById('adm-notif-sound')?.checked??true;
-  appState.notifications.inpage=document.getElementById('adm-notif-inpage')?.checked??true;
-  appState.notifications.system=document.getElementById('adm-notif-system')?.checked??true;
+  ['channels','share','sound','inpage','system'].forEach(k=>{
+    const el=document.getElementById('adm-notif-'+k);
+    if(el)appState.notifications[k]=el.checked;
+  });
   saveState();
 }
-
 function sendCustomNotification(){
   const title=document.getElementById('adm-custom-notif-title').value.trim();
   const body=document.getElementById('adm-custom-notif-body').value.trim();
   const icon=document.getElementById('adm-custom-notif-icon').value.trim()||'📺';
-  if(!title){showToast('أدخل عنوان الإشعار','error');return}
-  
-  const ts=Date.now();
-  appState.notifications.lastCustom={title,body,icon,ts};
+  if(!title){showToast('أدخل عنواناً','error');return}
+  appState.notifications.lastCustom={title,body,icon,ts:Date.now()};
   saveState();broadcastState();
-  
-  // عرض محلي
   showNotification({title,body,icon});
-  
-  showToast('تم إرسال الإشعار للجميع ✓','success');
-  
+  showToast('تم الإرسال للجميع ✓','success');
   document.getElementById('adm-custom-notif-title').value='';
   document.getElementById('adm-custom-notif-body').value='';
 }
-
-/* ==== إشعار عند تشغيل قناة ==== */
-function notifyChannelPlaying(channel){
-  if(!appState.notifications.channels)return;
-  showNotification({
-    title:'📺 الآن يُبث',
-    body:channel.name+(channel.category?' • '+channel.category:''),
-    icon:channel.logo||'📺',
-    url:channel.url
-  });
-}
-
-/* ==== إشعار عند بدء مشاركة الشاشة ==== */
-function notifyShareStarted(){
-  if(!appState.notifications.share)return;
-  showNotification({
-    title:'🔴 بث مباشر',
-    body:'بدأت مشاركة الشاشة — يمكنك المشاهدة الآن',
-    icon:'🖥️'
-  });
-}
-
-/* ==== مراقبة تغييرات الحالة (لإشعارات المزامنة) ==== */
+function notifyChannelPlaying(c){if(!appState.notifications.channels)return;showNotification({title:'📺 الآن يُبث',body:c.name+(c.category?' • '+c.category:''),icon:c.logo||'📺',url:c.url})}
+function notifyShareStarted(){if(!appState.notifications.share)return;showNotification({title:'🔴 بث مباشر',body:'بدأت مشاركة الشاشة',icon:'🖥️'})}
 function checkForNewCustomNotif(){
   const last=appState.notifications.lastCustom;
-  if(last&&last.ts>lastCustomNotifTs){
-    lastCustomNotifTs=last.ts;
-    if(last.title){
-      showNotification({title:last.title,body:last.body||'',icon:last.icon||'📢'});
-    }
-  }
+  if(last&&last.ts>lastCustomNotifTs){lastCustomNotifTs=last.ts;if(last.title)showNotification({title:last.title,body:last.body||'',icon:last.icon||'📢'})}
 }
 
 /* ==== القنوات ==== */
@@ -924,11 +941,10 @@ function renderChannels(){
   if(appState.activeCategory!=='الكل')vis=vis.filter(c=>c.category===appState.activeCategory);
   if(search)vis=vis.filter(c=>c.name.toLowerCase().includes(search)||(c.category||'').toLowerCase().includes(search));
   document.getElementById('channels-badge').textContent=vis.length+' LIVE';
-  grid.innerHTML=vis.map((c,idx)=>{
-    const i=appState.channels.indexOf(c);
-    const active=appState.lastChannelId===c.id;
+  grid.innerHTML=vis.map(c=>{
+    const i=appState.channels.indexOf(c),active=appState.lastChannelId===c.id;
     return `<div class="ch-card ${active?'active':''}" onclick="playChannel(${i})">
-      <a class="ch-open" href="${c.url}" target="_blank" rel="noopener noreferrer" title="فتح في متصفح جديد" onclick="event.stopPropagation();showToast('فتح في متصفح جديد')">↗</a>
+      <a class="ch-open" href="${c.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();showToast('فتح في متصفح جديد')">↗</a>
       <div class="ch-logo">${c.logo||'📺'}</div>
       <div class="ch-name">${c.name}</div>
       <div class="ch-cat">${c.category||'عام'}</div>
@@ -948,36 +964,28 @@ function destroyPlayers(){
 }
 function playChannel(idx){
   const c=appState.channels[idx];if(!c)return;
-  activeChannelIndex=idx;appState.lastChannelId=c.id;
-  saveState();broadcastState();
-  destroyPlayers();
+  activeChannelIndex=idx;appState.lastChannelId=c.id;saveState();broadcastState();destroyPlayers();
   document.getElementById('stage-source-label').textContent='◈ '+c.name;
   const url=c.url;
   if(/\.m3u8/i.test(url)){
-    showStageVideo();
-    const v=document.getElementById('stage-video');
+    showStageVideo();const v=document.getElementById('stage-video');
     if(Hls.isSupported()){
       activeHls=new Hls({enableWorker:true,lowLatencyMode:true});
       activeHls.loadSource(url);activeHls.attachMedia(v);
-      activeHls.on(Hls.Events.MANIFEST_PARSED,()=>{v.play().catch(()=>{})});
+      activeHls.on(Hls.Events.MANIFEST_PARSED,()=>v.play().catch(()=>{}));
       activeHls.on(Hls.Events.ERROR,(_,d)=>{if(d.fatal&&d.type==='networkError')showToast('تعذر التحميل','error')});
     }else if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=url;v.play().catch(()=>{})}
     else showToast('HLS غير مدعوم','error');
   }else if(/\.mpd/i.test(url)&&window.dashjs){
     showStageVideo();activeDash=dashjs.MediaPlayer().create();activeDash.initialize(document.getElementById('stage-video'),url,true);
   }else if(/\.(mp4|webm|mkv|mov|ts)/i.test(url)){
-    showStageVideo();const v=document.getElementById('stage-video');v.src=url;v.play().catch(()=>{});
+    showStageVideo();document.getElementById('stage-video').src=url;document.getElementById('stage-video').play().catch(()=>{});
   }else{
     showStageIframe();document.getElementById('stage-iframe').src=url;
   }
-  renderChannels();showActiveBanner(c);
-  showToast('تشغيل: '+c.name);
-  // 🔔 إشعار حقيقي
-  notifyChannelPlaying(c);
+  renderChannels();showActiveBanner(c);showToast('تشغيل: '+c.name);notifyChannelPlaying(c);
 }
-function showActiveBanner(c){
-  document.getElementById('active-channel-banner').innerHTML=`<div style="display:flex;justify-content:space-between;padding:8px 12px;margin-top:10px;background:rgba(0,229,255,.08);border:1px solid var(--border-2);font-size:11px;color:var(--cyan)"><span>◈ الآن: <b>${c.name}</b></span><span>${c.category||''}</span></div>`;
-}
+function showActiveBanner(c){document.getElementById('active-channel-banner').innerHTML=`<div style="display:flex;justify-content:space-between;padding:8px 12px;margin-top:10px;background:rgba(0,229,255,.08);border:1px solid var(--border-2);font-size:11px;color:var(--cyan)"><span>◈ الآن: <b>${c.name}</b></span><span>${c.category||''}</span></div>`}
 function hideActiveBanner(){document.getElementById('active-channel-banner').innerHTML=''}
 function playRandomChannel(){const vis=appState.channels.filter(c=>!c.hidden);if(!vis.length)return;playChannel(appState.channels.indexOf(vis[Math.floor(Math.random()*vis.length)]))}
 function stopChannel(){destroyPlayers();appState.lastChannelId=null;saveState();broadcastState();document.getElementById('stage-source-label').textContent='READY';showStageIdle();hideActiveBanner();renderChannels();showToast('إيقاف')}
@@ -987,236 +995,156 @@ function expandStage(){const el=document.getElementById('player-stage');if(el.re
 
 /* ==== PiP ==== */
 async function togglePiP(){
-  const v=document.getElementById('stage-video');
-  const btn=document.getElementById('pip-btn');
-  const icon=document.getElementById('pip-icon');
+  const v=document.getElementById('stage-video'),btn=document.getElementById('pip-btn'),icon=document.getElementById('pip-icon');
   try{
-    if(document.pictureInPictureElement){
-      await document.exitPictureInPicture();
-      btn.classList.remove('active');
-      icon.textContent='◱';
-      showToast('خرج من PiP');
-    }else{
-      if(v.readyState<2){showToast('الفيديو غير جاهز','error');return}
-      await v.requestPictureInPicture();
-      btn.classList.add('active');
-      icon.textContent='◰';
-      showToast('تم التصغير ✓');
-      v.addEventListener('leavepictureinpicture',()=>{
-        btn.classList.remove('active');icon.textContent='◱';
-      },{once:true});
-    }
-  }catch(e){
-    showToast('PiP غير مدعوم','error');
-  }
+    if(document.pictureInPictureElement){await document.exitPictureInPicture();btn.classList.remove('active');icon.textContent='◱';showToast('خرج من PiP')}
+    else{if(v.readyState<2){showToast('الفيديو غير جاهز','error');return}await v.requestPictureInPicture();btn.classList.add('active');icon.textContent='◰';showToast('تم التصغير ✓');v.addEventListener('leavepictureinpicture',()=>{btn.classList.remove('active');icon.textContent='◱'},{once:true})}
+  }catch(e){showToast('PiP غير مدعوم','error')}
 }
 
-/* ==== مشاركة الشاشة + WebRTC ==== */
-const ROOM_ID = PEER_PREFIX+'room-1';
-
+/* ==== مشاركة الشاشة ==== */
+const ROOM_ID=PEER_PREFIX+'room-1';
 async function startScreenShare(){
   try{
     const stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:true});
-    screenShareStream=stream;
-    const v=document.getElementById('stage-video');
-    showStageVideo();hideActiveBanner();
-    v.srcObject=stream;v.muted=false;v.play();
+    screenShareStream=stream;const v=document.getElementById('stage-video');
+    showStageVideo();hideActiveBanner();v.srcObject=stream;v.muted=false;v.play();
     document.getElementById('stage-source-label').textContent='◈ مشاركة الشاشة';
-    broadcastActive=true;
-    startWebRTCBroadcast(stream);
+    broadcastActive=true;startWebRTCBroadcast(stream);
     appState.liveBroadcast={active:true,url:'',title:'مشاركة الشاشة'};
-    saveState();broadcastState();
-    updateShareStatus('active','يبث للجميع عبر WebRTC');
+    saveState();broadcastState();showToast('بدأت المشاركة + البث للجميع','success');notifyShareStarted();
     stream.getTracks().forEach(t=>t.onended=()=>stopScreenShare());
-    showToast('بدأت مشاركة الشاشة + البث للجميع','success');
-    // 🔔 إشعار حقيقي
-    notifyShareStarted();
     if(document.getElementById('admin-drawer').style.display==='flex')closeAdminDrawer();
-  }catch(e){
-    showToast('تم إلغاء المشاركة أو غير مدعوم','error');
-  }
+  }catch(e){showToast('تم الإلغاء','error')}
 }
-
 function stopScreenShare(){
   if(screenShareStream){screenShareStream.getTracks().forEach(t=>t.stop());screenShareStream=null}
-  stopWebRTCBroadcast();
-  broadcastActive=false;
-  const v=document.getElementById('stage-video');
-  v.pause();v.srcObject=null;v.removeAttribute('src');v.load();
-  document.getElementById('stage-source-label').textContent='READY';
-  showStageIdle();
-  appState.liveBroadcast={active:false,url:'',title:''};
-  saveState();broadcastState();
-  updateShareStatus('inactive','لم تبدأ المشاركة');
-  showToast('تم إيقاف المشاركة');
+  stopWebRTCBroadcast();broadcastActive=false;
+  const v=document.getElementById('stage-video');v.pause();v.srcObject=null;v.removeAttribute('src');v.load();
+  document.getElementById('stage-source-label').textContent='READY';showStageIdle();
+  appState.liveBroadcast={active:false,url:'',title:''};saveState();broadcastState();showToast('تم الإيقاف');
 }
-
 function startWebRTCBroadcast(stream){
-  if(!window.Peer){showToast('PeerJS غير محمّل','error');return}
+  if(!window.Peer)return;
   try{
     peer=new Peer(ROOM_ID,{debug:0});
-    peer.on('open',(id)=>{console.log('Broadcaster ready:',id)});
     peer.on('connection',(conn)=>{
       peerConnections.push(conn);
-      conn.on('open',()=>{
-        try{
-          const call=peer.call(conn.peer,stream);
-          conn.send({type:'broadcast-info',title:'مشاركة الشاشة'});
-        }catch(e){}
-      });
+      conn.on('open',()=>{try{peer.call(conn.peer,stream);conn.send({type:'broadcast-info'})}catch(e){}});
       conn.on('close',()=>{peerConnections=peerConnections.filter(c=>c!==conn)});
     });
-    peer.on('error',(err)=>{console.warn('Peer error:',err.type)});
-  }catch(e){console.warn('WebRTC broadcast failed:',e)}
+    peer.on('error',e=>console.warn('Peer error:',e.type));
+  }catch(e){}
 }
-function stopWebRTCBroadcast(){
-  peerConnections.forEach(c=>{try{c.close()}catch(e){}});
-  peerConnections=[];
-  if(peer){try{peer.destroy()}catch(e){} peer=null}
-}
+function stopWebRTCBroadcast(){peerConnections.forEach(c=>{try{c.close()}catch(e){}});peerConnections=[];if(peer){try{peer.destroy()}catch(e){}peer=null}}
 function startWebRTCReceiver(){
   if(!window.Peer||peer)return;
   try{
     peer=new Peer(undefined,{debug:0});
-    peer.on('open',(id)=>{
-      const conn=peer.connect(ROOM_ID);
-      conn.on('open',()=>{console.log('Connected to broadcaster')});
-      conn.on('data',(data)=>{
-        if(data&&data.type==='broadcast-info')showToast('بدأ بث مباشر','success');
-      });
-    });
-    peer.on('call',(call)=>{
-      call.answer();
-      call.on('stream',(remoteStream)=>{
-        const v=document.getElementById('stage-video');
-        showStageVideo();
-        v.srcObject=remoteStream;v.muted=false;v.play().catch(()=>{});
-        document.getElementById('stage-source-label').textContent='◈ بث مباشر مشترك';
-        hideActiveBanner();
-        showToast('يتم الآن مشاهدة البث المباشر','success');
-      });
-    });
-    peer.on('error',(err)=>{console.warn('Receiver error:',err.type)});
+    peer.on('open',()=>{const conn=peer.connect(ROOM_ID);conn.on('open',()=>{});conn.on('data',d=>{if(d&&d.type==='broadcast-info')showToast('بدأ بث مباشر','success')})});
+    peer.on('call',call=>{call.answer();call.on('stream',rs=>{const v=document.getElementById('stage-video');showStageVideo();v.srcObject=rs;v.muted=false;v.play().catch(()=>{});document.getElementById('stage-source-label').textContent='◈ بث مباشر مشترك';hideActiveBanner();showToast('مشاهدة البث المباشر','success')})});
+    peer.on('error',e=>console.warn('Receiver error:',e.type));
   }catch(e){}
 }
 
 /* ==== المزامنة ==== */
-function saveState(){
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(appState));lastSyncTime=Date.now()}catch(e){}
-}
+function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(appState));lastSyncTime=Date.now()}catch(e){}}
 function broadcastState(){
-  if(syncChannel){
-    try{syncChannel.postMessage({type:'state-update',state:appState,ts:Date.now()})}catch(e){}
-  }
-  saveState();
-  updatePreview();
-  pushToLiveSync();
+  if(syncChannel){try{syncChannel.postMessage({type:'state-update',state:appState,ts:Date.now()})}catch(e){}}
+  saveState();updatePreview();pushToLiveSync();
 }
-function pushToLiveSync(){
-  try{
-    const b64=btoa(unescape(encodeURIComponent(JSON.stringify(appState))));
-    history.replaceState(null,'','#room='+encodeURIComponent(b64));
-  }catch(e){}
-}
+function pushToLiveSync(){try{const b64=btoa(unescape(encodeURIComponent(JSON.stringify(appState))));history.replaceState(null,'','#room='+encodeURIComponent(b64))}catch(e){}}
 async function pullFromLiveSync(){
-  const url=appState.sync.url;
-  if(!url)return;
+  const url=appState.liveSync.url;if(!url)return;
   try{
-    const r=await fetch(url+'?t='+Date.now(),{cache:'no-store'});
-    if(!r.ok)return;
-    const incoming=await r.json();
-    if(incoming._ts&&incoming._ts<=lastSyncTime)return;
-    mergeState(incoming);
-    saveState();
-    applyAll();
-    checkForNewCustomNotif();
-    showToast('تمت مزامنة التعديلات','success');
+    const r=await fetch(url+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;
+    const inc=await r.json();if(inc._ts&&inc._ts<=lastSyncTime)return;
+    mergeState(inc);saveState();applyAll();checkForNewCustomNotif();showToast('تمت المزامنة','success');
   }catch(e){}
 }
 function startLiveSync(){
   if(liveSyncTimer)clearInterval(liveSyncTimer);
-  const s=appState.sync.intervalSec;
-  if(s>0){
-    liveSyncTimer=setInterval(()=>{
-      pullFromLiveSync();
-      document.getElementById('sync-indicator').classList.add('show');
-    },s*1000);
-    document.getElementById('sync-indicator').classList.add('show');
-  }
+  const s=appState.liveSync.intervalSec;
+  if(s>0){liveSyncTimer=setInterval(()=>{pullFromLiveSync();document.getElementById('sync-indicator').classList.add('show')},s*1000);document.getElementById('sync-indicator').classList.add('show')}
 }
 
 /* ==== تطبيق ==== */
 function applyAll(){
-  applyPalette();applyIdentity();applyTicker();applyWatermark();applyButtons();
-  renderCategories();renderChannels();
-  updateShareStatus(broadcastActive?'active':'inactive',broadcastActive?'يبث':'لم تبدأ');
-  loadAdminFields();
-  // تحميل إعدادات الإشعارات
-  const n=appState.notifications;
-  ['channels','share','sound','inpage','system'].forEach(k=>{
-    const el=document.getElementById('adm-notif-'+k);
-    if(el)el.checked=n[k];
-  });
-  updateNotifStatus();
+  applyPalette();applyIdentity();applyBanners();applyTicker();applyModes();applyWatermark();applyButtons();
+  renderCategories();renderChannels();loadAdminFields();updateNotifStatus();
 }
-function updateShareStatus(status,detail){
-  const s=document.getElementById('share-status');
-  if(!s)return;
-  s.innerHTML=`<div style="font-size:13px;font-weight:800;color:${status==='active'?'var(--lime)':'var(--cyan)'};margin-bottom:4px">الحالة: ${status==='active'?'نشط ✓':'غير نشط'}</div><div style="font-size:10px;color:var(--text-dim)">${detail}</div>`;
-}
-
-/* ==== المعاينة ==== */
 function updatePreview(){
-  const iframe=document.getElementById('preview-iframe');
-  if(!iframe||!previewVisible)return;
-  try{
-    const b64=btoa(unescape(encodeURIComponent(JSON.stringify(appState))));
-    iframe.src=window.location.origin+window.location.pathname+'#room='+encodeURIComponent(b64);
-  }catch(e){}
+  const iframe=document.getElementById('preview-iframe');if(!iframe||!previewVisible)return;
+  try{const b64=btoa(unescape(encodeURIComponent(JSON.stringify(appState))));iframe.src=window.location.origin+window.location.pathname+'#room='+encodeURIComponent(b64)}catch(e){}
 }
-function togglePreview(){
-  previewVisible=!previewVisible;
-  const f=document.getElementById('preview-iframe');
-  if(previewVisible){f.style.display='block';setTimeout(updatePreview,100)}
-  else f.style.display='none';
-}
+function togglePreview(){previewVisible=!previewVisible;const f=document.getElementById('preview-iframe');if(previewVisible){f.style.display='block';setTimeout(updatePreview,100)}else f.style.display='none'}
 
 /* ==== الأدمن ==== */
 function saveAndApplyAll(){
-  appState.sync.url=document.getElementById('adm-sync-url')?.value.trim()||appState.sync.url;
-  appState.sync.intervalSec=+(document.getElementById('adm-sync-interval')?.value||appState.sync.intervalSec);
-  saveNotifSettings();
-  saveState();broadcastState();applyAll();startLiveSync();
-  showToast('تم الحفظ + مزامنة للجميع','success');
+  appState.liveSync.url=document.getElementById('adm-sync-url')?.value.trim()||appState.liveSync.url;
+  appState.liveSync.intervalSec=+(document.getElementById('adm-sync-interval')?.value||appState.liveSync.intervalSec);
+  saveNotifSettings();saveState();broadcastState();applyAll();startLiveSync();
+  showToast('تم الحفظ + مزامنة','success');
 }
-function openAdminGate(){document.getElementById('pin-gate-modal').classList.remove('hidden');document.getElementById('pin-gate-modal').style.display='flex';document.getElementById('pin-gate-input').focus()}
+function openAdminGate(){
+  if(!PIN_ENABLED){openAdminDrawer();return}
+  document.getElementById('pin-gate-modal').classList.remove('hidden');document.getElementById('pin-gate-modal').style.display='flex';
+  document.getElementById('pin-gate-input').focus();
+}
 function closePinGate(){document.getElementById('pin-gate-modal').classList.add('hidden');document.getElementById('pin-gate-modal').style.display='none';document.getElementById('pin-gate-input').value=''}
 function submitPinGate(){const v=document.getElementById('pin-gate-input').value;if(v===appState.pin){closePinGate();openAdminDrawer()}else{showToast('رمز خطأ','error');document.getElementById('pin-gate-input').value=''}}
 function openAdminDrawer(){
   const d=document.getElementById('admin-drawer');d.classList.remove('hidden');d.style.display='flex';
-  renderAdminChannels();loadAdminFields();
+  renderAdminChannels();renderAdminButtons();renderAdminBadges();renderColorTemplates();renderLayoutTemplates();renderFonts();loadAdminFields();
   setTimeout(updatePreview,200);
 }
 function closeAdminDrawer(){const d=document.getElementById('admin-drawer');d.classList.add('hidden');d.style.display='none'}
+function lockAdminNow(){closeAdminDrawer();showToast('قفل')}
 function switchAdminTab(id,btn){document.querySelectorAll('.admin-tab-panel').forEach(p=>p.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.admin-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
 function loadAdminFields(){
   const i=appState.identity;
-  ['adm-header-title','adm-header-sub','adm-badge-char','adm-logo-url','adm-hero-heading','adm-hero-sub'].forEach(id=>{
-    const el=document.getElementById(id);if(el)el.value=i[id.replace('adm-','').replace('header-','').replace('hero-','')]||'';
-  });
-  const ss=document.getElementById('adm-sync-url');if(ss)ss.value=appState.sync.url;
-  const si=document.getElementById('adm-sync-interval');if(si)si.value=appState.sync.intervalSec;
-  const wu=document.getElementById('adm-wm-url');if(wu)wu.value=appState.watermark.url;
-  updateNotifStatus();
+  document.getElementById('adm-header-title').value=i.headerTitle;
+  document.getElementById('adm-header-sub').value=i.headerSub;
+  document.getElementById('adm-badge-char').value=i.badgeLetter;
+  document.getElementById('adm-logo-url').value=i.logoUrl;
+  document.getElementById('adm-hero-heading').value=i.heroHeading;
+  document.getElementById('adm-hero-sub').value=i.heroSub;
+  document.getElementById('adm-banners-on').checked=appState.banners.enabled;
+  document.getElementById('adm-banner-top').value=appState.banners.topText;
+  document.getElementById('adm-banner-bottom').value=appState.banners.bottomText;
+  document.getElementById('adm-popup-on').checked=appState.modes.popupEnabled;
+  document.getElementById('adm-popup-msg').value=appState.modes.popupText;
+  document.getElementById('adm-maint-on').checked=appState.modes.maintenanceEnabled;
+  document.getElementById('adm-ticker-on').checked=appState.ticker.enabled;
+  document.getElementById('adm-ticker-msg').value=appState.ticker.text;
+  document.getElementById('adm-sync-url').value=appState.liveSync.url;
+  document.getElementById('adm-sync-interval').value=appState.liveSync.intervalSec;
+  document.getElementById('adm-font-scale').value=appState.font.scale;
+  document.getElementById('adm-title-weight').value=appState.font.titleWeight;
+  document.getElementById('adm-letter-spacing').value=appState.font.letterSpacing;
+  document.getElementById('adm-line-height').value=appState.font.lineHeight;
+  document.getElementById('adm-title-color').value=appState.font.titleColor;
+  document.getElementById('adm-subtitle-color').value=appState.font.subtitleColor;
+  document.getElementById('adm-btn-color').value=appState.font.btnColor;
+  document.getElementById('adm-color-header').value=appState.sectionColors.header||'#050810';
+  document.getElementById('adm-color-stage').value=appState.sectionColors.stage||'#00e5ff';
+  document.getElementById('adm-color-channels').value=appState.sectionColors.channels||'#00e5ff';
+  document.getElementById('adm-color-footer').value=appState.sectionColors.footer||'#7a8ba3';
+  document.getElementById('adm-wm-url').value=appState.watermark.url;
+  document.getElementById('adm-wm-size').value=appState.watermark.size;
+  document.getElementById('adm-wm-opacity').value=appState.watermark.opacity;
+  document.getElementById('adm-wm-enabled').checked=appState.watermark.enabled;
+  ['channels','share','sound','inpage','system'].forEach(k=>{const el=document.getElementById('adm-notif-'+k);if(el)el.checked=appState.notifications[k]});
+  syncWatermarkUI();
 }
 function saveSyncSettings(){
-  appState.sync.url=document.getElementById('adm-sync-url').value.trim();
-  appState.sync.intervalSec=+document.getElementById('adm-sync-interval').value;
-  saveState();startLiveSync();showToast('تم حفظ إعدادات المزامنة','success');
+  appState.liveSync.url=document.getElementById('adm-sync-url').value.trim();
+  appState.liveSync.intervalSec=+document.getElementById('adm-sync-interval').value;
+  saveState();startLiveSync();showToast('تم','success');
 }
 function forceSyncNow(){pullFromLiveSync();pushToLiveSync();showToast('مزامنة','success')}
 
-/* ==== إدارة القنوات ==== */
+/* ==== القنوات ==== */
 function renderAdminChannels(){
   const el=document.getElementById('admin-channels-editor');
   el.innerHTML=appState.channels.map((c,i)=>`
@@ -1224,14 +1152,14 @@ function renderAdminChannels(){
       <div class="admin-row-top">
         <input class="admin-input" style="width:44px;text-align:center;padding:6px" value="${c.logo||'📺'}" onchange="mutateChannel(${i},'logo',this.value)">
         <input class="admin-input" style="flex:1;min-width:100px" value="${c.name}" onchange="mutateChannel(${i},'name',this.value)">
-        <input class="admin-input" style="width:80px" value="${c.category||''}" placeholder="تصنيف" onchange="mutateChannel(${i},'category',this.value)">
+        <input class="admin-input" style="width:80px" value="${c.category||''}" onchange="mutateChannel(${i},'category',this.value)">
         <div class="flex gap-1">
           <button class="admin-mini" onclick="reorderChannel(${i},-1)">⬆</button>
           <button class="admin-mini" onclick="reorderChannel(${i},1)">⬇</button>
-          <button class="admin-mini" onclick="removeChannelAt(${i})" style="color:#ff2bd6">✕</button>
+          <button class="admin-mini" style="color:#ff2bd6" onclick="removeChannelAt(${i})">✕</button>
         </div>
       </div>
-      <input class="admin-input" dir="ltr" value="${c.url}" placeholder="https://.../stream.m3u8" onchange="mutateChannel(${i},'url',this.value)">
+      <input class="admin-input" dir="ltr" value="${c.url}" onchange="mutateChannel(${i},'url',this.value)">
     </div>`).join('');
 }
 function mutateChannel(i,key,val){if(appState.channels[i]){appState.channels[i][key]=val;saveState();renderCategories();renderChannels();broadcastState()}}
@@ -1243,87 +1171,209 @@ function createNewChannel(){
   const cat=document.getElementById('add-ch-cat').value.trim()||'عام';
   const url=document.getElementById('add-ch-url').value.trim();
   if(!name||!url){showToast('أكمل','error');return}
-  const newCh={id:'c'+Date.now(),logo,name,category:cat,url,hidden:false};
-  appState.channels.push(newCh);
+  appState.channels.push({id:'c'+Date.now(),logo,name,category:cat,url,hidden:false});
   saveState();renderCategories();renderChannels();renderAdminChannels();broadcastState();
   ['add-ch-logo','add-ch-name','add-ch-cat','add-ch-url'].forEach(id=>document.getElementById(id).value='');
   showToast('تمت الإضافة','success');
-  // 🔔 إشعار عند إضافة قناة جديدة
-  showNotification({title:'✨ قناة جديدة',body:name+(cat?' • '+cat:''),icon:logo});
+  showNotification({title:'✨ قناة جديدة',body:name,icon:logo});
 }
 function restoreDefaultChannels(){appState.channels=JSON.parse(JSON.stringify(DEFAULT_CHANNELS));saveState();renderCategories();renderChannels();renderAdminChannels();broadcastState();showToast('تمت الاستعادة','success')}
 
-/* ==== الألوان والشعار ==== */
-function selectThemeSwatch(name){if(!PALETTES[name])return;appState.palette={...PALETTES[name]};applyPalette();saveState();broadcastState();showToast('لون جديد')}
-function uploadWatermarkFile(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{appState.watermark.url=r.result;appState.watermark.enabled=true;saveState();applyWatermark();broadcastState();showToast('تم رفع الشعار','success')};r.readAsDataURL(f)}
+/* ==== الأزرار ==== */
+function renderAdminButtons(){
+  const el=document.getElementById('admin-buttons-editor');
+  el.innerHTML=appState.buttons.map((b,i)=>`
+    <div class="admin-row">
+      <div class="admin-row-top">
+        <input class="admin-input" style="flex:1;min-width:100px" value="${b.label}" onchange="mutateButton(${i},'label',this.value)">
+        <select class="admin-select" style="width:110px" onchange="mutateButton(${i},'location',this.value)"><option value="header" ${b.location==='header'?'selected':''}>هيدر</option><option value="stage" ${b.location==='stage'?'selected':''}>تحت المشغل</option><option value="floating" ${b.location==='floating'?'selected':''}>عائم</option></select>
+        <div class="flex gap-1">
+          <button class="admin-mini" onclick="reorderButton(${i},-1)">⬆</button>
+          <button class="admin-mini" onclick="reorderButton(${i},1)">⬇</button>
+          <button class="admin-mini" style="color:#ff2bd6" onclick="removeButtonAt(${i})">✕</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        <select class="admin-select" onchange="mutateButton(${i},'action',this.value)">
+          <option value="scroll-channels" ${b.action==='scroll-channels'?'selected':''}>القنوات</option>
+          <option value="open-admin" ${b.action==='open-admin'?'selected':''}>لوحة الإدارة</option>
+          <option value="open-url" ${b.action==='open-url'?'selected':''}>فتح رابط</option>
+          <option value="random-channel" ${b.action==='random-channel'?'selected':''}>عشوائي</option>
+          <option value="stop-channel" ${b.action==='stop-channel'?'selected':''}>إيقاف</option>
+          <option value="mute" ${b.action==='mute'?'selected':''}>كتم</option>
+          <option value="screen-share" ${b.action==='screen-share'?'selected':''}>مشاركة الشاشة</option>
+          <option value="pip" ${b.action==='pip'?'selected':''}>PiP</option>
+        </select>
+        <input class="admin-input" dir="ltr" value="${b.url||''}" onchange="mutateButton(${i},'url',this.value)">
+      </div>
+    </div>`).join('');
+}
+function mutateButton(i,key,val){if(appState.buttons[i]){appState.buttons[i][key]=val;saveState();applyButtons();broadcastState()}}
+function reorderButton(i,d){const j=i+d;if(j<0||j>=appState.buttons.length)return;[appState.buttons[i],appState.buttons[j]]=[appState.buttons[j],appState.buttons[i]];saveState();renderAdminButtons();applyButtons()}
+function removeButtonAt(i){appState.buttons.splice(i,1);saveState();renderAdminButtons();applyButtons();broadcastState()}
+function createNewButton(){
+  const label=document.getElementById('add-btn-label').value.trim();
+  const location=document.getElementById('add-btn-loc').value;
+  const style=document.getElementById('add-btn-style').value;
+  const action=document.getElementById('add-btn-action').value;
+  const url=document.getElementById('add-btn-url').value.trim();
+  if(!label){showToast('أدخل النص','error');return}
+  appState.buttons.push({id:'b'+Date.now(),label,location,style,action,url});
+  saveState();renderAdminButtons();applyButtons();broadcastState();
+  ['add-btn-label','add-btn-url'].forEach(id=>document.getElementById(id).value='');
+  showToast('تمت الإضافة','success');
+}
+
+/* ==== العلامات العائمة ==== */
+function renderAdminBadges(){
+  const el=document.getElementById('admin-badges-editor');
+  el.innerHTML=appState.badges.map((b,i)=>`
+    <div class="admin-row">
+      <div class="admin-row-top">
+        <input class="admin-input" style="width:44px;text-align:center;padding:6px" value="${b.icon||'💬'}" onchange="mutateBadge(${i},'icon',this.value)">
+        <input class="admin-input" style="flex:1;min-width:100px" value="${b.text||''}" onchange="mutateBadge(${i},'text',this.value)">
+        <select class="admin-select" style="width:100px" onchange="mutateBadge(${i},'position',this.value)"><option value="tr" ${b.position==='tr'?'selected':''}>أعلى يمين</option><option value="tl" ${b.position==='tl'?'selected':''}>أعلى يسار</option><option value="br" ${b.position==='br'?'selected':''}>أسفل يمين</option><option value="bl" ${b.position==='bl'?'selected':''}>أسفل يسار</option><option value="mr" ${b.position==='mr'?'selected':''}>وسط يمين</option><option value="ml" ${b.position==='ml'?'selected':''}>وسط يسار</option></select>
+        <div class="flex gap-1">
+          <button class="admin-mini" onclick="toggleBadgeVisibility(${i})">${b.visible?'👁':'🚫'}</button>
+          <button class="admin-mini" style="color:#ff2bd6" onclick="removeBadgeAt(${i})">✕</button>
+        </div>
+      </div>
+      <input class="admin-input" dir="ltr" value="${b.url||''}" onchange="mutateBadge(${i},'url',this.value)">
+    </div>`).join('');
+}
+function mutateBadge(i,key,val){if(appState.badges[i]){appState.badges[i][key]=val;saveState();applyBadges();broadcastState()}}
+function toggleBadgeVisibility(i){if(appState.badges[i]){appState.badges[i].visible=!appState.badges[i].visible;saveState();renderAdminBadges();applyBadges();broadcastState()}}
+function removeBadgeAt(i){appState.badges.splice(i,1);saveState();renderAdminBadges();applyBadges();broadcastState()}
+function createNewBadge(){
+  const text=document.getElementById('add-badge-text').value.trim();
+  const icon=document.getElementById('add-badge-icon').value.trim()||'💬';
+  const position=document.getElementById('add-badge-pos').value;
+  const url=document.getElementById('add-badge-url').value.trim();
+  if(!text){showToast('أدخل النص','error');return}
+  appState.badges.push({id:'bd'+Date.now(),icon,text,position,url,visible:true});
+  saveState();renderAdminBadges();applyBadges();broadcastState();
+  ['add-badge-text','add-badge-icon','add-badge-url'].forEach(id=>document.getElementById(id).value='');
+  showToast('تمت الإضافة','success');
+}
+
+/* ==== القوالب والألوان ==== */
+function renderColorTemplates(){
+  const el=document.getElementById('color-templates');
+  const all={...PALETTES,...appState.customTemplates};
+  el.innerHTML=Object.entries(all).map(([k,p])=>`<button class="ct-btn" onclick="selectThemeSwatch('${k}')"><span class="ct-preview"><div style="background:${p.accent}"></div><div style="background:${p.accent2}"></div><div style="background:${p.bg}"></div></span><span class="ct-name">${k.toUpperCase()}</span></button>`).join('');
+}
+function renderLayoutTemplates(){
+  const el=document.getElementById('layout-templates');
+  el.innerHTML=Object.entries(LAYOUTS).map(([k,l])=>`<button class="lt-btn ${appState.layoutTemplate===k?'active':''}" onclick="setLayout('${k}')"><span class="lt-preview"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;flex:1"><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div></div></span><span>${l.name}</span></button>`).join('');
+}
+function selectThemeSwatch(name){
+  const all={...PALETTES,...appState.customTemplates};if(!all[name])return;
+  appState.palette={...all[name]};applyPalette();saveState();broadcastState();showToast('لون: '+name);
+}
+function setLayout(name){appState.layoutTemplate=name;applyPalette();renderLayoutTemplates();saveState();broadcastState();showToast('تصميم: '+LAYOUTS[name].name)}
+function applySectionColors(){
+  appState.sectionColors={header:document.getElementById('adm-color-header').value,stage:document.getElementById('adm-color-stage').value,channels:document.getElementById('adm-color-channels').value,footer:document.getElementById('adm-color-footer').value};
+  applyPalette();saveState();broadcastState();
+}
+function saveCustomTemplate(){
+  const name=prompt('اسم القالب:');if(!name)return;
+  appState.customTemplates[name.toLowerCase()]={accent:appState.palette.accent,accent2:appState.palette.accent2,glow:appState.palette.glow,glow2:appState.palette.glow2,bg:appState.palette.bg};
+  saveState();renderColorTemplates();showToast('تم حفظ القالب','success');
+}
+function exportTemplates(){const blob=new Blob([JSON.stringify(appState.customTemplates,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='templates.json';a.click();showToast('تم','success')}
+function importTemplates(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{appState.customTemplates={...appState.customTemplates,...JSON.parse(r.result)};saveState();renderColorTemplates();showToast('تم','success')}catch(err){showToast('خطأ','error')}};r.readAsText(f)}
+
+/* ==== الخطوط ==== */
+function renderFonts(){
+  const el=document.getElementById('fonts-grid');
+  el.innerHTML=FONTS.map((f,idx)=>`<button class="font-btn ${appState.font.family===f.family?'active':''}" style="font-family:${f.family}" onclick="selectFont(${idx})">${f.name}</button>`).join('');
+}
+function selectFont(idx){if(!FONTS[idx])return;appState.font.family=FONTS[idx].family;applyPalette();renderFonts();saveState();broadcastState();showToast('خط: '+FONTS[idx].name)}
+function applyFontSettings(){
+  appState.font.titleWeight=+document.getElementById('adm-title-weight').value;
+  appState.font.letterSpacing=document.getElementById('adm-letter-spacing').value;
+  appState.font.lineHeight=document.getElementById('adm-line-height').value;
+  appState.font.titleColor=document.getElementById('adm-title-color').value;
+  appState.font.subtitleColor=document.getElementById('adm-subtitle-color').value;
+  appState.font.btnColor=document.getElementById('adm-btn-color').value;
+  applyPalette();saveState();broadcastState();
+  document.querySelectorAll('.h-main,.brand-title,.stage-idle .t').forEach(el=>el.style.fontWeight=appState.font.titleWeight);
+}
+function setScaleFactor(v){appState.font.scale=v;applyPalette();saveState();broadcastState()}
+
+/* ==== الهوية والعناوين ==== */
+function syncIdentityFields(){
+  const i=appState.identity;
+  i.headerTitle=document.getElementById('adm-header-title').value;
+  i.headerSub=document.getElementById('adm-header-sub').value;
+  i.badgeLetter=document.getElementById('adm-badge-char').value||'📡';
+  i.logoUrl=document.getElementById('adm-logo-url').value;
+  i.heroHeading=document.getElementById('adm-hero-heading').value;
+  i.heroSub=document.getElementById('adm-hero-sub').value;
+  applyIdentity();saveState();broadcastState();
+}
+function syncBannersField(){appState.banners.enabled=document.getElementById('adm-banners-on').checked;appState.banners.topText=document.getElementById('adm-banner-top').value;appState.banners.bottomText=document.getElementById('adm-banner-bottom').value;applyBanners();saveState();broadcastState()}
+function syncModesField(){appState.modes.popupEnabled=document.getElementById('adm-popup-on').checked;appState.modes.popupText=document.getElementById('adm-popup-msg').value;appState.modes.maintenanceEnabled=document.getElementById('adm-maint-on').checked;applyModes();saveState();broadcastState()}
+function syncTickerField(){appState.ticker.enabled=document.getElementById('adm-ticker-on').checked;appState.ticker.text=document.getElementById('adm-ticker-msg').value;applyTicker();saveState();broadcastState()}
+
+/* ==== الشعار ==== */
+function uploadWatermarkFile(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{appState.watermark.url=r.result;appState.watermark.enabled=true;saveState();applyWatermark();syncWatermarkUI();broadcastState();showToast('تم رفع الشعار','success')};r.readAsDataURL(f)}
 function syncWatermarkUrl(){appState.watermark.url=document.getElementById('adm-wm-url').value.trim();appState.watermark.enabled=!!appState.watermark.url;saveState();applyWatermark();broadcastState()}
-function setWatermarkPosition(pos){appState.watermark.position=pos;if(pos!=='none')appState.watermark.enabled=true;saveState();applyWatermark();broadcastState();showToast('مكان: '+pos)}
+function syncWatermarkSize(){appState.watermark.size=+document.getElementById('adm-wm-size').value;saveState();applyWatermark();broadcastState()}
+function syncWatermarkOpacity(){appState.watermark.opacity=+document.getElementById('adm-wm-opacity').value;saveState();applyWatermark();broadcastState()}
+function syncWatermarkEnabled(){appState.watermark.enabled=document.getElementById('adm-wm-enabled').checked;saveState();applyWatermark();broadcastState()}
+function setWatermarkPosition(pos){appState.watermark.position=pos;if(pos!=='none')appState.watermark.enabled=true;saveState();applyWatermark();syncWatermarkUI();broadcastState();showToast('مكان: '+pos)}
+function syncWatermarkUI(){
+  const w=appState.watermark;
+  const urlIn=document.getElementById('adm-wm-url');if(urlIn&&!w.url.startsWith('data:'))urlIn.value=w.url;
+  document.querySelectorAll('.wm-pos-btn').forEach(b=>b.classList.toggle('active',b.dataset.pos===w.position));
+}
 
 /* ==== النشر ==== */
 function copyInviteLink(){
   try{
     const b64=btoa(unescape(encodeURIComponent(JSON.stringify(appState))));
     const url=window.location.origin+window.location.pathname+'#room='+encodeURIComponent(b64);
-    navigator.clipboard.writeText(url).then(()=>showToast('تم نسخ الرابط','success')).catch(()=>prompt('انسخ:',url));
+    navigator.clipboard.writeText(url).then(()=>showToast('تم النسخ','success')).catch(()=>prompt('انسخ:',url));
   }catch(e){showToast('تعذر','error')}
 }
 function exportConfigJsonFile(){
   const blob=new Blob([JSON.stringify({...appState,_ts:Date.now()},null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='site-config.json';a.click();
-  showToast('تم التحميل','success');
+  showToast('تم','success');
 }
+function importConfigJsonFile(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{mergeState(JSON.parse(r.result));saveState();applyAll();renderAdminChannels();renderAdminButtons();renderAdminBadges();renderColorTemplates();renderLayoutTemplates();renderFonts();broadcastState();showToast('تم الاستيراد','success')}catch(err){showToast('خطأ','error')}};
+  r.readAsText(f);
+}
+function resetEverythingToDefault(){
+  if(!confirm('ضبط المصنع؟'))return;
+  appState=JSON.parse(JSON.stringify(BASE_STATE));localStorage.removeItem(STORAGE_KEY);
+  applyAll();renderAdminChannels();renderAdminButtons();renderAdminBadges();renderColorTemplates();renderLayoutTemplates();renderFonts();broadcastState();showToast('تم','success');
+}
+function closePopupModal(){document.getElementById('popup-modal').classList.add('hidden');document.getElementById('popup-modal').style.display='none'}
 
 /* ==== التهيئة ==== */
 window.addEventListener('DOMContentLoaded',()=>{
-  rebuildParticles();drawParticles();applyAll();
-  initNotifications();
-  
-  // BroadcastChannel
-  try{
-    syncChannel=new BroadcastChannel(SYNC_CHANNEL);
-    syncChannel.onmessage=(e)=>{
-      if(e.data&&e.data.type==='state-update'){
-        mergeState(e.data.state);saveState();applyAll();
-        checkForNewCustomNotif();
-      }
-    };
-  }catch(e){}
-  
-  // WebRTC Receiver
+  rebuildParticles();drawParticles();applyAll();initNotifications();
+  try{syncChannel=new BroadcastChannel(SYNC_CHANNEL);syncChannel.onmessage=(e)=>{if(e.data&&e.data.type==='state-update'){mergeState(e.data.state);saveState();applyAll();checkForNewCustomNotif()}}}catch(e){}
   setTimeout(()=>{if(!broadcastActive)startWebRTCReceiver()},1000);
-  
-  // مزامنة
   startLiveSync();
-  
-  // استئناف آخر قناة
-  if(appState.lastChannelId){
-    const i=appState.channels.findIndex(c=>c.id===appState.lastChannelId);
-    if(i>=0)setTimeout(()=>playChannel(i),400);
-  }
-  
+  if(appState.lastChannelId){const i=appState.channels.findIndex(c=>c.id===appState.lastChannelId);if(i>=0)setTimeout(()=>playChannel(i),400)}
   window.addEventListener('resize',()=>applyWatermark());
-  
-  // حفظ تلقائي كل 10 ثوانٍ
-  setInterval(()=>{
-    if(Date.now()-lastSyncTime>10000){saveState();lastSyncTime=Date.now()}
-  },10000);
-  
-  // طلب الإذن تلقائياً بعد 3 ثوانٍ (إذا لم يُطلب)
-  if(notificationPermission==='default'){
-    setTimeout(()=>{
-      if(notificationPermission==='default')requestNotificationPermission();
-    },3000);
-  }
+  setInterval(()=>{if(Date.now()-lastSyncTime>10000){saveState();lastSyncTime=Date.now()}},10000);
+  // ربط حقول الإدخال
+  ['adm-header-title','adm-header-sub','adm-badge-char','adm-logo-url','adm-hero-heading','adm-hero-sub'].forEach(id=>document.getElementById(id)?.addEventListener('input',syncIdentityFields));
+  ['adm-title-color','adm-subtitle-color','adm-btn-color'].forEach(id=>document.getElementById(id)?.addEventListener('input',applyFontSettings));
+  // طلب إذن الإشعارات تلقائياً بعد 3 ثوانٍ
+  if(notificationPermission==='default'){setTimeout(()=>{if(notificationPermission==='default')requestNotificationPermission()},3000)}
 });
-
 window.addEventListener('resize',()=>rebuildParticles());
 document.getElementById('pin-gate-input')?.addEventListener('keydown',e=>{if(e.key==='Enter')submitPinGate()});
 window.addEventListener('beforeunload',()=>{try{saveState()}catch(e){}});
-window.addEventListener('storage',(e)=>{
-  if(e.key===STORAGE_KEY&&e.newValue){
-    try{mergeState(JSON.parse(e.newValue));applyAll();checkForNewCustomNotif()}catch(err){}
-  }
-});
+window.addEventListener('storage',(e)=>{if(e.key===STORAGE_KEY&&e.newValue){try{mergeState(JSON.parse(e.newValue));applyAll();checkForNewCustomNotif()}catch(err){}}});
 </script>
 </body>
 </html>
